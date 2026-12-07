@@ -292,9 +292,7 @@ final class SSHVault: ObservableObject {
         context.localizedReason = L10n.tr("Enable Touch ID or Mac password unlock for your Ion SSH vault")
         authenticationContexts[operation] = context
         defer { authenticationContexts.removeValue(forKey: operation); context.invalidate() }
-        try await withTaskCancellationHandler {
-            if let authenticate { try await authenticate(context) } else if keys.requiresUserPresence { try await SSHVaultLocalAuthentication.authorize(context) }
-        } onCancel: { context.invalidate() }
+        try await authorizeLocalUnlock(context, authenticate: authenticate)
         try Task.checkCancellation()
         guard unlocked, generation == token, try read() == bytes else { throw CancellationError() }
         let keys = self.keys, wasEnabled = try keys.contains(id: envelope.id)
@@ -314,6 +312,13 @@ final class SSHVault: ObservableObject {
             throw error
         }
         notify()
+    }
+    // Keep the optional async callback out of the key-write/rollback control flow:
+    // Xcode 26.6 crashes in ClosureLifetimeFixup when they share a function.
+    private func authorizeLocalUnlock(_ context: LAContext, authenticate: ((LAContext) async throws -> Void)?) async throws {
+        try await withTaskCancellationHandler {
+            if let authenticate { try await authenticate(context) } else if keys.requiresUserPresence { try await SSHVaultLocalAuthentication.authorize(context) }
+        } onCancel: { context.invalidate() }
     }
     func disableLocalUnlock() throws {
         guard unlocked, let envelope else { throw SSHVaultError.locked }

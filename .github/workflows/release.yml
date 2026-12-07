@@ -102,6 +102,11 @@ jobs:
           python3 test/macos/release-signing-tests.py
           python3 test/macos/ci-signing-tests.py
           python3 test/updates/test_release_assets.py
+      - name: Test optimized vault authentication and rollback
+        env:
+          ION_TEST_FILTER: SSHVaultTests
+          ION_TEST_CONFIGURATION: release
+        run: python3 test/macos/sftp-unit-tests.py
       - name: Install temporary signing certificate and Ion profile
         env:
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
