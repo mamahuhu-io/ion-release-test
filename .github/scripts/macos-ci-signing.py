@@ -116,6 +116,13 @@ def setup(state_path):
         selected = '\n'.join(line for line in identities.splitlines() if f'"{identity}"' in line)
         errors = profile_errors(profile, 'io.mamahuhu.ion', team, selected)
         if errors:
+            # Certificate fingerprints are public identifiers, never private key material.
+            import hashlib
+            imported = re.findall(r'\b[0-9A-Fa-f]{40}\b', identities)
+            expected = [hashlib.sha1(cert).hexdigest().upper() for cert in profile.get('DeveloperCertificates', [])]
+            print('Valid imported certificate fingerprints: ' + (', '.join(imported) or 'none'))
+            print('Profile certificate fingerprints: ' + ', '.join(expected))
+            print('Configured identity name matched: ' + str(bool(selected)))
             raise ValueError('Imported signing identity does not match Ion profile: ' + '; '.join(errors))
         preflight_signing(team)
         preflight_profile(profile_uuid, 'io.mamahuhu.ion', team)

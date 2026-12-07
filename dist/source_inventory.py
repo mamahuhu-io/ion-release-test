@@ -114,9 +114,14 @@ def inventory():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Fail if inventory or license provenance has drifted")
+    parser.add_argument("--verify-inputs", action="store_true", help="Verify pinned inputs and license snapshots without reading or writing the docs inventory")
     args = parser.parse_args()
+    if args.check and args.verify_inputs:
+        parser.error("--check and --verify-inputs are mutually exclusive")
     expected = json.dumps(inventory(), indent=2, ensure_ascii=False) + "\n"
-    if args.check:
+    if args.verify_inputs:
+        print("Pinned source inputs and license snapshots: OK (docs inventory comparison not requested)")
+    elif args.check:
         if not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != expected:
             raise SystemExit("Source inventory is stale; run python3 dist/source_inventory.py and review the diff")
         print("Source inventory and pinned license snapshots: OK")

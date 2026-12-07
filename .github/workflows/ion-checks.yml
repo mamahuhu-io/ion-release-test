@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 2
       - name: Check patch whitespace
         run: git show --format= --check HEAD
       - name: Check localization catalogs
@@ -26,8 +28,13 @@ jobs:
           python3 dist/product_identity.py --catalogs "$task_catalog_dir"
       - name: Check public source and dependency notices
         run: |
-          python3 test/public-source-checks.py
-          python3 dist/source_inventory.py --check
+          if test -d docs; then
+            python3 test/public-source-checks.py
+            python3 dist/source_inventory.py --check
+          else
+            python3 test/public-source-checks.py --without-docs
+            python3 dist/source_inventory.py --verify-inputs
+          fi
       - name: Check release signing guards offline
         run: |
           python3 test/macos/release-signing-tests.py

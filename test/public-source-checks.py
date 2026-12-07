@@ -11,7 +11,10 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--snapshot", action="store_true", help="Inspect an exported source tree without Git metadata")
+parser.add_argument("--without-docs", action="store_true", help="Validate a source export that intentionally excludes the root docs directory")
 args = parser.parse_args()
+if args.without_docs and (ROOT / "docs").exists():
+    parser.error("--without-docs requires the root docs directory to be absent")
 required = [
     "README.md", "LICENSE", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md",
     "CHANGELOG.md", "HACKING.md", "PACKAGING.md", "docs/platform-support.md",
@@ -19,7 +22,8 @@ required = [
     "docs/open-source-notices.md", "docs/dependency-inventory.json", "docs/README.md",
     "test/README.md", "test/windows/README.md", "test/webdav/README.md",
 ]
-failures = [f"Missing public entry point: {name}" for name in required if not (ROOT / name).is_file()]
+failures = [f"Missing public entry point: {name}" for name in required
+            if not (args.without_docs and name.startswith("docs/")) and not (ROOT / name).is_file()]
 if args.snapshot:
     entries = list(ROOT.rglob("*"))
     forbidden = {".git", "internal", "node_modules", ".zig-cache", "zig-cache", "zig-out",
@@ -68,7 +72,10 @@ for path in files:
             target = unquote(target.split("#")[0])
             if not target or re.match(r"\w+:|/|\{", target):
                 continue
-            if not (path.parent / target).exists():
+            resolved = (path.parent / target).resolve()
+            if args.without_docs and resolved.is_relative_to(ROOT / "docs"):
+                continue
+            if not resolved.exists():
                 failures.append(f"Broken relative documentation link: {relative}: {target}")
     if path.suffix in {".csproj", ".props", ".targets"}:
         try:

@@ -146,11 +146,15 @@ jobs:
 
   windows-native:
     needs: preflight
-    runs-on: [self-hosted, macOS, ion-release]
+    runs-on: macos-26
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           submodules: recursive
+          persist-credentials: false
+      - name: Prepare pinned Windows cross-compilers and dependencies
+        run: bash .github/scripts/windows-native-ci-tools.sh
       - name: Build native Windows dependencies for both architectures
         run: |
           bash windows/scripts/build-native.sh
@@ -164,7 +168,8 @@ jobs:
           if-no-files-found: error
   windows:
     needs: [preflight, windows-native]
-    runs-on: [self-hosted, Windows, ion-release]
+    runs-on: windows-2025
+    timeout-minutes: 120
     environment: release
     strategy:
       matrix:
@@ -180,6 +185,16 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: windows/global.json
+      - name: Verify packaging tools
+        shell: pwsh
+        run: |
+          dotnet --info
+          python --version
+          openssl version
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: windows-native
