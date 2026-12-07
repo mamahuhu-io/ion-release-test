@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <Version Condition="'$(IonReleaseVersion)' != ''">$(IonReleaseVersion)</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RuntimeIdentifier>win-arm64</RuntimeIdentifier>
+    <Platforms>ARM64;x64</Platforms>
+    <Platform>ARM64</Platform>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <NuGetLockFilePath>packages.$(RuntimeIdentifier).lock.json</NuGetLockFilePath>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NativeDir>../artifacts/$(IonArch)/bin</NativeDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.6.4" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4654" />
+    <ProjectReference Include="../Ion.NativeBridge/Ion.NativeBridge.csproj" />
+    <ProjectReference Include="../Ion.Platform/Ion.Platform.csproj" />
+    <ProjectReference Include="../Ion.SSHHelper/Ion.SSHHelper.csproj" ReferenceOutputAssembly="false" />
+    <None Include="$(NativeDir)/ion-windows-core.dll;$(NativeDir)/ion-windows-renderer.dll;$(NativeDir)/ion-session-launcher.exe" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="VerifyWindowsPublish" AfterTargets="Publish">
+    <ItemGroup><_IonPri Include="$(PublishDir)*.pri" /></ItemGroup>
+    <Error Condition="!Exists('$(PublishDir)coreclr.dll') Or !Exists('$(PublishDir)hostpolicy.dll')" Text="Self-contained .NET runtime missing" />
+    <Error Condition="!Exists('$(PublishDir)Microsoft.UI.Xaml.dll') Or '@(_IonPri)' == ''" Text="WinUI runtime or PRI resources missing" />
+    <Error Condition="!Exists('$(PublishDir)ion-windows-core.dll') Or !Exists('$(PublishDir)ion-windows-renderer.dll') Or !Exists('$(PublishDir)ion-session-launcher.exe')" Text="Ion native runtime missing" />
+    <Error Condition="!Exists('$(PublishDir)ion-ssh.exe') Or !Exists('$(PublishDir)ion-ssh.runtimeconfig.json')" Text="SSH helper runtime missing" />
+  </Target>
+<ItemGroup><None Include="../artifacts/$(IonArch)/bin/ion-windows-ssh.dll" Link="ion-windows-ssh.dll" CopyToOutputDirectory="PreserveNewest" /><None Include="../artifacts/$(IonArch)/bin/ion-product-core.dll" Link="ion-product-core.dll" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+<Import Project="../SSHHelper.Deploy.targets" />
+<Import Project="../WebDAV.Deploy.targets" />
+  <ItemGroup>
+    <AssemblyMetadata Include="IonUpdateRepository" Value="$(IonUpdateRepository)" />
+    <AssemblyMetadata Include="IonUpdatePublicKey" Value="$(IonUpdatePublicKey)" />
+  </ItemGroup>
+  <Target Name="PublishUpdateInstaller" AfterTargets="Publish" Condition="'$(IonUpdateRepository)' != ''">
+    <MSBuild Projects="../Ion.Updater/Ion.Updater.csproj" Targets="Restore;Publish"
+      Properties="Configuration=$(Configuration);RuntimeIdentifier=$(RuntimeIdentifier);PublishDir=$(PublishDir)updater/;IonUpdateRepository=$(IonUpdateRepository);IonUpdatePublicKey=$(IonUpdatePublicKey)" />
+    <Error Condition="!Exists('$(PublishDir)updater/Ion.Updater.exe')" Text="Update installer missing" />
+  </Target>
+</Project>

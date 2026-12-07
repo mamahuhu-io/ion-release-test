@@ -1,0 +1,9 @@
+<Project>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)artifacts/$(IonArch)/bin/ion-webdav.dll" Link="ion-webdav.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(MSBuildThisFileDirectory)artifacts/$(IonArch)/bin/IonDAV-XML-COPYRIGHT.txt" Link="IonDAV-XML-COPYRIGHT.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="VerifyWebDAVPublish" AfterTargets="Publish">
+    <Error Condition="!Exists('$(PublishDir)ion-webdav.dll') Or !Exists('$(PublishDir)IonDAV-XML-COPYRIGHT.txt')" Text="IonDAV runtime or copyright missing; run windows/scripts/build-webdav.sh" />
+  </Target>
+</Project>

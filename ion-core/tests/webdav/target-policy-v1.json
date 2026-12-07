@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "scope": "Canonical WebDAV target and binding vectors",
+  "cases": [
+    {
+      "id": "basic",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/dav/Backups/",
+      "canonical_binding": "d2db47bc86723a9ce39b19a80f3146bcb5a906344e1a5398a4b651a2d6a62044"
+    },
+    {
+      "id": "host-case",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/dav/Backups/",
+      "canonical_binding": "d2db47bc86723a9ce39b19a80f3146bcb5a906344e1a5398a4b651a2d6a62044"
+    },
+    {
+      "id": "scheme-case",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/dav/Backups/",
+      "canonical_binding": "d2db47bc86723a9ce39b19a80f3146bcb5a906344e1a5398a4b651a2d6a62044"
+    },
+    {
+      "id": "default-port",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/dav/Backups/",
+      "canonical_binding": "d2db47bc86723a9ce39b19a80f3146bcb5a906344e1a5398a4b651a2d6a62044"
+    },
+    {
+      "id": "custom-port",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test:8443/dav/Backups/",
+      "canonical_binding": "7c81f7d9537658a8350952b6f7e657976b5f60012769a8cb759abdc8c945c4f6"
+    },
+    {
+      "id": "zero-port",
+      "canonical_accepted": false
+    },
+    {
+      "id": "large-port",
+      "canonical_accepted": false
+    },
+    {
+      "id": "ipv6",
+      "canonical_accepted": true,
+      "canonical_base": "https://[2001:db8::1]/dav/Backups/",
+      "canonical_binding": "3dfea482968ba3f51617bcd2b0bfeb1ae98984599d0d14ef3a955ae5500c00b0"
+    },
+    {
+      "id": "ipv6-case",
+      "canonical_accepted": true,
+      "canonical_base": "https://[2001:db8::ab]/dav/Backups/",
+      "canonical_binding": "d2969e4907fb9ee190b53e099efce71f25d7c6a0b861a33cb7d09f707b595a13"
+    },
+    {
+      "id": "idn",
+      "canonical_accepted": false
+    },
+    {
+      "id": "punycode",
+      "canonical_accepted": true,
+      "canonical_base": "https://xn--fsqu00a.xn--0zwm56d/dav/Backups/",
+      "canonical_binding": "295724d6d01463280e9f8b904f8969e189ae8239fe1179a05bcffbbddf433923"
+    },
+    {
+      "id": "root",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/",
+      "canonical_binding": "e9b61486b7ef90ac6d0448f6f44a184e3e2e0a51077b3cf4589457fe3561bb97"
+    },
+    {
+      "id": "empty-directory",
+      "canonical_accepted": false
+    },
+    {
+      "id": "relative-directory",
+      "canonical_accepted": false
+    },
+    {
+      "id": "unicode",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/dav/%E5%A4%87%E4%BB%BD/%F0%9F%98%80/",
+      "canonical_binding": "41d71f5b38121f8e94fc2daf1b79c8966bd93fe03c43b8ec998a5e108a5bc8ec"
+    },
+    {
+      "id": "space",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/a%20b/x%20y/",
+      "canonical_binding": "d72e27a459b69c5969dc11136ea6e4c41699444fdf211c821604a100d0cfaaf8"
+    },
+    {
+      "id": "encoded-space",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/a%20b/Backups/",
+      "canonical_binding": "c983527dd3db6c242f9fad7c06c38322a9f705b665966813faea070f3cc9d247"
+    },
+    {
+      "id": "unreserved",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/a~/%21%24%26%27%28%29%2B%2C%3B%3D%40/",
+      "canonical_binding": "2e0aad0faef2e6a40fd8fd1c3ea58fe78afd5a06a88a33eb62ba0433ba49aea4"
+    },
+    {
+      "id": "reserved",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/dav/a%3Ab%40c/",
+      "canonical_binding": "a4e05a783edcd9844a4eba5d4b73f86e43b9d18d9b4e6664fdfd8ee5fa9d4b06"
+    },
+    {
+      "id": "percent-directory",
+      "canonical_accepted": false
+    },
+    {
+      "id": "traversal",
+      "canonical_accepted": false
+    },
+    {
+      "id": "encoded-traversal",
+      "canonical_accepted": false
+    },
+    {
+      "id": "dot-directory",
+      "canonical_accepted": false
+    },
+    {
+      "id": "double-slash",
+      "canonical_accepted": false
+    },
+    {
+      "id": "slash-encoded",
+      "canonical_accepted": false
+    },
+    {
+      "id": "backslash-encoded",
+      "canonical_accepted": false
+    },
+    {
+      "id": "double-encoding",
+      "canonical_accepted": false
+    },
+    {
+      "id": "backslash",
+      "canonical_accepted": false
+    },
+    {
+      "id": "query",
+      "canonical_accepted": false
+    },
+    {
+      "id": "empty-query",
+      "canonical_accepted": false
+    },
+    {
+      "id": "fragment",
+      "canonical_accepted": false
+    },
+    {
+      "id": "userinfo",
+      "canonical_accepted": false
+    },
+    {
+      "id": "http",
+      "canonical_accepted": false
+    },
+    {
+      "id": "empty-user",
+      "canonical_accepted": false
+    },
+    {
+      "id": "colon-user",
+      "canonical_accepted": false
+    },
+    {
+      "id": "control-user",
+      "canonical_accepted": false
+    },
+    {
+      "id": "zero-uuid",
+      "canonical_accepted": false
+    },
+    {
+      "id": "development",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/dav/Backups/",
+      "canonical_binding": "6976011adfcd786fb08e16808d65b9674e4e920c8ce3408d4b0fa90f26e41bc2"
+    },
+    {
+      "id": "bad-namespace",
+      "canonical_accepted": false
+    },
+    {
+      "id": "unicode-composed",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/dav/%C3%A9/",
+      "canonical_binding": "316cbc5d3da833d6dd5483bdabe08ae43f6fbcd5df2521db9a0a0475cd3dc71d"
+    },
+    {
+      "id": "unicode-decomposed",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/dav/e%CC%81/",
+      "canonical_binding": "9027e3111b2bfb060ab9e289f606fa68531ad63d9f5787e45afd37dd164cd9f0"
+    },
+    {
+      "id": "escaped-question",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/a%3Fb/Backups/",
+      "canonical_binding": "a68b5a129a5915a227b6d9e403116d3dceb64116e2ff90d9bafd19427140bd83"
+    },
+    {
+      "id": "escaped-hash",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/a%23b/Backups/",
+      "canonical_binding": "82f4fa37b56600391296babb8d0783c5c6822ce70a9298ca1ddaa075aaf7eb42"
+    },
+    {
+      "id": "username-slash",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/dav/Backups/",
+      "canonical_binding": "ccc53f911982e24ebffb75bdc857550aee041a4df6e9dc91a53d575ec7c73a7e"
+    },
+    {
+      "id": "username-quote",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/dav/Backups/",
+      "canonical_binding": "b2967e63b10c615908f74016f7efd99d8bc010f02d48a37ad8e21e4c562d3673"
+    },
+    {
+      "id": "username-emoji",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/dav/Backups/",
+      "canonical_binding": "6f3cec4ed550c440e915a3d6cd3f1174cc4f1f675ca1945503ac711b957ef7cc"
+    },
+    {
+      "id": "lowercase-uuid",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/dav/Backups/",
+      "canonical_binding": "d2db47bc86723a9ce39b19a80f3146bcb5a906344e1a5398a4b651a2d6a62044"
+    },
+    {
+      "id": "endpoint-newline",
+      "canonical_accepted": false
+    },
+    {
+      "id": "path-brackets",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/dav/%5Ba%5D/",
+      "canonical_binding": "843a08a149e9e5c07ef00b30c79e68094a86ec087cb7c068caf7ae930b525db9"
+    },
+    {
+      "id": "trailing-dot-host",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test./dav/Backups/",
+      "canonical_binding": "832a26e50047ec3c0db5cd161ab54f8878b700b2a03f2e4c98c964ffc52a2bd6"
+    },
+    {
+      "id": "escaped-unicode",
+      "canonical_accepted": true,
+      "canonical_base": "https://dav.example.test/%E5%A4%87%E4%BB%BD/Backups/",
+      "canonical_binding": "0340e6682d87313b03a04f8ffd7f466cd76606566cd0fcb0dbd81c41c3277ff9"
+    }
+  ]
+}

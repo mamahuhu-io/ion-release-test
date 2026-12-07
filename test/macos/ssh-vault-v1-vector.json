@@ -1,0 +1,15 @@
+{
+  "notice": "PUBLIC TEST VECTOR. Never use these keys or fixed nonces for real data. Generated independently using Python cryptography AESGCM.",
+  "password": "fixture-only-password",
+  "recovery_key": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+  "data_key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "envelope": {
+    "version": 1,
+    "id": "11111111-2222-4333-8444-555555555555",
+    "salt": "QEFCQ0RFRkdISUpLTE1OTw==",
+    "iterations": 600000,
+    "passwordWrap": "UFFSU1RVVldYWVpbypTix5GTWOqiwG6iH2MEXXr3KVJLoOUUKT1bDy8jUcj1UQTeZpPf9Jt2ow73VqwD",
+    "recoveryWrap": "YGFiY2RlZmdoaWpr4pWvqPfVfVLxTW23GUd9dmIWiRFVGE7eE76jc5PMrSLlGdRWPjKq4zOsrLNErCox",
+    "ciphertext": "cHFyc3R1dnd4eXp7bKXZRseo8FsjCAyp8zbUpd5equMmoX2Wh+ddZn6VV38uVzuQipkbfNOjMVIGwauq1cX0D7oxQvIJgEWoql7kCHCeZYJqwi0pf7PjVZbbrZ4gaey+jXr/jU0+DlD5nF9QIk3YNtyuS0oSekRGlBaG/skIVAZ7MCNaPViERo6/fqWXyOzUeAWErK9zs92l8DWLYLpGjnTK2qn1Gk5jgkcXLz9b82OhNc7X9Omv0CwvW1xcLjHTgrQ9K31WlF+Whi8jXXg="
+  }
+}

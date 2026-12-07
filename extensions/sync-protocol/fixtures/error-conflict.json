@@ -1,0 +1,10 @@
+{
+  "protocol": "ion-vault-sync",
+  "version": 1,
+  "id": "00000000-0000-0000-0000-000000000001",
+  "status": "error",
+  "error": {
+    "code": "remote_changed",
+    "retry_after": null
+  }
+}

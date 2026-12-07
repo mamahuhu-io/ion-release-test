@@ -1,0 +1,614 @@
+[
+  {
+    "id": "basic",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "host-case",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://DAV.Example.Test/dav/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "scheme-case",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "HTTPS://dav.example.test/dav/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "default-port",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test:443/dav/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "custom-port",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test:8443/dav/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "zero-port",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test:0/dav/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "large-port",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test:65536/dav/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "ipv6",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://[2001:db8::1]:443/dav/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "ipv6-case",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://[2001:DB8::AB]/dav/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "idn",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://例子.测试/dav/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "punycode",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://xn--fsqu00a.xn--0zwm56d/dav/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "root",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test",
+      "username": "user",
+      "directory": "/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "empty-directory",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "user",
+      "directory": "",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "relative-directory",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "user",
+      "directory": "a",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "unicode",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "用户",
+      "directory": "/备份/😀/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "space",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/a b/",
+      "username": "user",
+      "directory": "/x y/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "encoded-space",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/a%20b/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "unreserved",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/%61%7e/",
+      "username": "user",
+      "directory": "/!$&'()+,;=@/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "reserved",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "user",
+      "directory": "/a:b@c/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "percent-directory",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "user",
+      "directory": "/a%20b/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "traversal",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/a/../b/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "encoded-traversal",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/a/%2e%2e/b/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "dot-directory",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "user",
+      "directory": "/./",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "double-slash",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/a//b/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "slash-encoded",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/a%2fb/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "backslash-encoded",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/a%5cb/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "double-encoding",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/a%252fb/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "backslash",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "user",
+      "directory": "/a\\b/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "query",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/?x=1",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "empty-query",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/?",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "fragment",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/#a",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "userinfo",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://u:p@dav.example.test/dav/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "http",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "http://dav.example.test/dav/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "empty-user",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "colon-user",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "u:p",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "control-user",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "a\nb",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "zero-uuid",
+    "input": {
+      "profile_id": "00000000-0000-0000-0000-000000000000",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "development",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "development",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "bad-namespace",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "staging",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "unicode-composed",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "user",
+      "directory": "/é/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "unicode-decomposed",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "user",
+      "directory": "/é/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "escaped-question",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/a%3fb/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "escaped-hash",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/a%23b/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "username-slash",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "a/b",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "username-quote",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "a\"b",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "username-emoji",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "😀",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "lowercase-uuid",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789abc",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "endpoint-newline",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/a\nb/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "path-brackets",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/dav/",
+      "username": "user",
+      "directory": "/[a]/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "trailing-dot-host",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test./dav/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  },
+  {
+    "id": "escaped-unicode",
+    "input": {
+      "profile_id": "12345678-1234-4234-9234-123456789ABC",
+      "provider_id": "io.mamahuhu.ion.sync.webdav",
+      "endpoint": "https://dav.example.test/%E5%A4%87%E4%BB%BD/",
+      "username": "user",
+      "directory": "/Backups/",
+      "namespace": "production",
+      "authentication": "password"
+    }
+  }
+]

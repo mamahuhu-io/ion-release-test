@@ -1,0 +1,290 @@
+---
+import { androidRoadmap, href, platforms, type Locale } from "../data/site";
+import type { CollectionEntry } from "astro:content";
+interface Props {
+  locale: Locale;
+  route: string;
+  pages: CollectionEntry<"pages">[];
+}
+const { locale, route, pages } = Astro.props;
+const zh = locale === "zh";
+const guides = pages
+  .filter((p) => p.data.locale === locale && p.data.section === "docs")
+  .sort((a, b) => a.data.order - b.data.order);
+const releases = pages
+  .filter((p) => p.data.locale === locale && p.data.section === "releases")
+  .sort((a, b) => b.data.order - a.data.order);
+const questions = zh
+  ? [
+      [
+        "桌面版和移动版各适合做什么？",
+        "Mac 和 Windows 上可以使用本地终端、SSH 和 SFTP。iPhone 和 iPad 适合远程 SSH，命令在你连接的服务器上执行。",
+      ],
+      [
+        "三端如何使用同一份主机列表？",
+        "在每台设备上选择同一个 HTTPS WebDAV 目标，并加入同一份加密 SSH 保险库。各设备上的本地私钥需要分别配置。",
+      ],
+      [
+        "锁定保险库会断开连接吗？",
+        "不会。锁库保护凭据访问，已建立的 SSH/SFTP 会话可以继续。它不是断开服务器连接的开关。",
+      ],
+      [
+        "关闭 iCloud 同步会删除云端数据吗？",
+        "不会。关闭同步与删除云端数据是不同操作，删除已同步主机则可能传播到关联设备。",
+      ],
+      [
+        "应用重启后，能恢复未完成的传输吗？",
+        "当前不能。单文件续传限原 SSH 会话，传输记录保存在内存中。异常中断可能留下临时文件，需核验后处理。",
+      ],
+      [
+        "如何提供诊断信息？",
+        "先提供版本、系统版本、复现步骤和去敏后的错误信息。诊断包和 Crash 不会自动上传；只在你检查内容并主动选择后发送。不要发送密码、私钥或恢复密钥。",
+      ],
+    ]
+  : [
+      [
+        "What can I do on desktop and mobile?",
+        "On Mac and Windows, use your local shell, SSH, and SFTP. On iPhone and iPad, use SSH to run commands on the server you connect to.",
+      ],
+      [
+        "How do I use the same host list across devices?",
+        "Choose the same HTTPS WebDAV destination on each device and join the same encrypted SSH vault. Set up local private keys on each device.",
+      ],
+      [
+        "Does locking the vault disconnect sessions?",
+        "No. Locking protects access to stored credentials. Established SSH/SFTP sessions can continue; vault locking is not a disconnect switch.",
+      ],
+      [
+        "Does turning off iCloud sync delete cloud data?",
+        "No. Disabling sync and deleting cloud data are separate actions. Deleting synchronized hosts may propagate to other joined devices.",
+      ],
+      [
+        "Can unfinished transfers resume after restarting?",
+        "Not currently. Single-file resume is limited to the original SSH session, and task records stay in memory. Interrupted connections may leave temporary files that need verification before cleanup.",
+      ],
+      [
+        "How should I share diagnostics?",
+        "Start with your app and OS versions, reproduction steps, and redacted error messages. Diagnostics and crashes are not uploaded automatically. Review anything you choose to send, and never send passwords, private keys, or recovery keys.",
+      ],
+    ];
+---
+
+{route === "download" && (
+  <>
+    <div class="page-hero wrap">
+      <p class="eyebrow">Ion / {zh ? "获取" : "Download"}</p>
+      <h1>{zh ? "获取 Ion" : "Get Ion"}</h1>
+      <p class="lede">
+        {zh
+          ? "选择平台，查看系统要求与安装指南。"
+          : "Choose your platform for system requirements and setup instructions."}
+      </p>
+    </div>
+    <section
+      class="wrap download-platforms"
+      aria-label={zh ? "选择平台" : "Choose a platform"}
+    >
+      {platforms.map((platform, index) => (
+        <article class="download-platform" id={platform.id}>
+          <div class="platform-top">
+            <h2>{platform.name}</h2>
+            <span class="platform-index">0{index + 1}</span>
+          </div>
+          <p class="platform-system">{platform.systems}</p>
+          <p class="platform-summary">{platform.summary[locale]}</p>
+          <div class="platform-links">
+            {platform.downloads.map((download) => (
+              <div>
+                <a
+                  class="button primary small"
+                  data-platform-download="true"
+                  href={download.url}
+                >
+                  {download.label[locale]}
+                </a>
+                {download.version && <p>{download.version}</p>}
+                {download.sha256 && (
+                  <p class="checksum">
+                    SHA-256 <code>{download.sha256}</code>
+                  </p>
+                )}
+              </div>
+            ))}
+            <a
+              class="quiet-link"
+              href={`${href(locale, "docs/getting-started")}#${platform.guide}`}
+            >
+              {zh ? "查看入门指南" : "Read the setup guide"} ↗
+            </a>
+          </div>
+        </article>
+      ))}
+    </section>
+    <p class="wrap planned-platform">
+      <strong>{androidRoadmap.name}</strong>
+      <span class="pill">{androidRoadmap.status[locale]}</span>
+    </p>
+    <div class="wrap download-resources">
+      <a class="quiet-link" href={href(locale, "docs/release-notes")}>
+        {zh ? "版本记录" : "Release notes"} ↗
+      </a>
+      <a class="quiet-link" href={href(locale, "support")}>
+        {zh ? "获取帮助" : "Get help"} ↗
+      </a>
+    </div>
+  </>
+)}
+{route === "docs" && (
+  <>
+    <div class="page-hero wrap">
+      <p class="eyebrow">Ion / {zh ? "文档" : "Docs"}</p>
+      <h1>{zh ? "使用文档" : "Documentation"}</h1>
+      <p class="lede">
+        {zh
+          ? "从第一个连接开始，掌握终端、文件和凭据的工作方式。"
+          : "From your first connection to files and credentials — find your way around Ion."}
+      </p>
+    </div>
+    <section class="wrap docs-overview">
+      <div class="guide-grid">
+        {guides.map((p, index) => (
+          <a class="guide-card" href={href(locale, p.data.route)}>
+            <span class="guide-index">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h2>{p.data.title}</h2>
+            <p>{p.data.description}</p>
+            <span class="text-link">
+              {zh ? "打开指南" : "Read guide"}
+              <span class="arrow" aria-hidden="true">
+                →
+              </span>
+            </span>
+          </a>
+        ))}
+      </div>
+      <div class="help-strip">
+        <div>
+          <h3>{zh ? "遇到了问题？" : "Something not working?"}</h3>
+          <p>
+            {zh
+              ? "查看常见问题与反馈方式。"
+              : "Find common answers and ways to get help."}
+          </p>
+        </div>
+        <a class="button ghost" href={href(locale, "support")}>
+          {zh ? "前往支持中心" : "Visit support"} ↗
+        </a>
+      </div>
+    </section>
+  </>
+)}
+{route === "docs/release-notes" && (
+  <>
+    <div class="page-hero wrap">
+      <p class="eyebrow">Ion / {zh ? "版本" : "Releases"}</p>
+      <h1>{zh ? "版本记录" : "Release notes"}</h1>
+      <p class="lede">
+        {zh
+          ? "查看 Ion 的功能变化、修复和使用说明。"
+          : "See what changed in Ion, including features, fixes, and usage notes."}
+      </p>
+    </div>
+    <section class="wrap release-overview">
+      {releases.map((p, index) => (
+        <article class="release-row">
+          <div class="release-meta">
+            <span class="release-index">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+          </div>
+          <div>
+            <h2>
+              <a href={href(locale, p.data.route)}>
+                {p.data.title} <span aria-hidden="true">↗</span>
+              </a>
+            </h2>
+            <p>{p.data.description}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+  </>
+)}
+{route === "support" && (
+  <>
+    <div class="page-hero wrap">
+      <p class="eyebrow">Ion / {zh ? "支持" : "Support"}</p>
+      <h1>
+        {zh ? "让问题，" : "Get back"}
+        <span class="display">
+          {zh ? (
+            <em>止步于此。</em>
+          ) : (
+            <>
+              to your <em>flow</em>.
+            </>
+          )}
+        </span>
+      </h1>
+      <p class="lede">
+        {zh
+          ? "先找答案，或把问题告诉我们。"
+          : "Find an answer, or tell us what happened."}
+      </p>
+    </div>
+    <section class="wrap support-grid">
+      <div>
+        <h2>{zh ? "常见问题" : "Common questions"}</h2>
+        {questions.map(([q, a]) => (
+          <details>
+            <summary>
+              {q}
+              <span aria-hidden="true">＋</span>
+            </summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+      <aside class="contact-card">
+        <span class="eyebrow">Ion / {zh ? "联系" : "Contact"}</span>
+        <h2>{zh ? "联系我们" : "Contact Ion"}</h2>
+        <p>
+          {zh
+            ? "产品问题、隐私请求或安全问题，可以通过邮件联系 Mamahuhu。"
+            : "Contact Mamahuhu by email for product help, privacy requests, or security concerns."}
+        </p>
+        <a class="contact-email" href="mailto:support@mamahuhu.io">
+          support@mamahuhu.io ↗
+        </a>
+        <hr />
+        <h3>{zh ? "反馈时请附上" : "Helpful details"}</h3>
+        <ul>
+          <li>{zh ? "Ion 版本与构建号" : "Ion version and build number"}</li>
+          <li>{zh ? "系统版本与设备类型" : "OS version and device type"}</li>
+          <li>
+            {zh
+              ? "复现步骤、预期与实际行为"
+              : "Steps, expected and actual behavior"}
+          </li>
+          <li>
+            {zh
+              ? "去除敏感内容后的截图或错误信息"
+              : "Redacted screenshots or error messages"}
+          </li>
+        </ul>
+        <p class="small-copy">
+          {zh
+            ? "安全问题请先通过邮件私下反馈，不要在公开内容中附带凭据或可利用细节。"
+            : "Please report security concerns privately by email. Keep credentials and exploit details out of public posts."}
+        </p>
+        <a class="text-link" href={href(locale, "privacy")}>
+          {zh ? "了解数据处理方式" : "How data is handled"}
+          <span class="arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+      </aside>
+    </section>
+  </>
+)}

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=KonqPopupMenu/Plugin
+MimeType=inode/directory
+Actions=RunIonDir
+
+[Desktop Action RunIonDir]
+Name=Open @PRODUCT_NAME@ Here
+Icon=@ICON@
+Exec=@GHOSTTY@ --working-directory=%F --gtk-single-instance=false

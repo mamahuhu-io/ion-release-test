@@ -1,0 +1,46 @@
+{
+  "python": {
+    "filename": "sample.py",
+    "text": "# 中文😀\ndef greet(value):\n    return \"hello😀\", 42\n"
+  },
+  "java": {
+    "filename": "Sample.java",
+    "text": "// 中文😀\nclass Sample { String greet() { return \"hello😀\"; } int count = 42; }\n"
+  },
+  "rust": {
+    "filename": "sample.rs",
+    "text": "// 中文😀\nfn greet() -> i32 { let message = \"hello😀\"; 42 }\n"
+  },
+  "html": {
+    "filename": "sample.html",
+    "text": "<main title=\"中文😀\">Hello</main>\n"
+  },
+  "css": {
+    "filename": "sample.css",
+    "text": "/* 中文😀 */ body {color:red; width:42px;}\n"
+  },
+  "javascript": {
+    "filename": "sample.jsx",
+    "text": "// 中文😀\nfunction greet() {return <main title=\"hi\">Hello</main>;}\n"
+  },
+  "json": {
+    "filename": "sample.json",
+    "text": "{\"中文😀\":42,\"ok\":true}\n"
+  },
+  "shell": {
+    "filename": "sample.sh",
+    "text": "# 中文😀\nif true; then echo \"hello😀\"; fi\n"
+  },
+  "typescript": {
+    "filename": "sample.ts",
+    "text": "// 中文😀\ninterface User {name: string}\nconst count: number = 42;\n"
+  },
+  "tsx": {
+    "filename": "sample.tsx",
+    "text": "// 中文😀\nconst view = <main title=\"hello😀\">Hi</main>;\n"
+  },
+  "go": {
+    "filename": "sample.go",
+    "text": "// 中文😀\npackage main\nfunc greet() int {return 42}\n"
+  }
+}

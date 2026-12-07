@@ -1,0 +1,2831 @@
+{
+  "version": 1,
+  "scope": "P1 replay specification; no state machine executed in P0",
+  "scenarios": [
+    {
+      "id": "fetch-present",
+      "kind": "fetch",
+      "revision": null,
+      "trace": [
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$base",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$base"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$container",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$container"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$folder",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$folder"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$vault",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"v\""
+            },
+            "body": "ciphertext"
+          }
+        }
+      ],
+      "terminal": {
+        "result": "fetched",
+        "body": "ciphertext",
+        "etag": "\"v\""
+      }
+    },
+    {
+      "id": "fetch-absent",
+      "kind": "fetch",
+      "revision": null,
+      "trace": [
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$base",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$base"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$container",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$container"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$folder",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$folder"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$vault",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        }
+      ],
+      "terminal": {
+        "result": "absent"
+      }
+    },
+    {
+      "id": "probe-conditional-put",
+      "kind": "probe",
+      "revision": null,
+      "trace": [
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$base",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$base"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$container",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$container"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$folder",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$folder"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"missing\""
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-None-Match": "*"
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-None-Match": "*"
+            },
+            "body": "B"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"wrong\""
+            },
+            "body": "B"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"a\""
+            },
+            "body": "B"
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"a\""
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"b\""
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 204,
+            "headers": {},
+            "body": ""
+          }
+        }
+      ],
+      "terminal": {
+        "result": "probed"
+      }
+    },
+    {
+      "id": "save-create",
+      "kind": "save",
+      "revision": null,
+      "trace": [
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$base",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$base"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$container",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$container"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$folder",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$folder"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"missing\""
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-None-Match": "*"
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-None-Match": "*"
+            },
+            "body": "B"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"wrong\""
+            },
+            "body": "B"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"a\""
+            },
+            "body": "B"
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"a\""
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"b\""
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 204,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$vault",
+            "headers": {
+              "If-None-Match": "*"
+            },
+            "body": "ciphertext"
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "ETag": "\"v\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$vault",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"v\""
+            },
+            "body": "ciphertext"
+          }
+        }
+      ],
+      "terminal": {
+        "result": "saved",
+        "etag": "\"v\""
+      }
+    },
+    {
+      "id": "save-replace",
+      "kind": "save",
+      "revision": "\"old\"",
+      "trace": [
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$base",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$base"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$container",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$container"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$folder",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$folder"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"missing\""
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-None-Match": "*"
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"wrong\""
+            },
+            "body": "B"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"a\""
+            },
+            "body": "B"
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"a\""
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"b\""
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 204,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$vault",
+            "headers": {
+              "If-Match": "\"old\""
+            },
+            "body": "ciphertext"
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "ETag": "\"v\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$vault",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"v\""
+            },
+            "body": "ciphertext"
+          }
+        }
+      ],
+      "terminal": {
+        "result": "saved",
+        "etag": "\"v\""
+      }
+    },
+    {
+      "id": "stale-vault",
+      "kind": "save",
+      "revision": "\"old\"",
+      "trace": [
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$base",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$base"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$container",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$container"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$folder",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$folder"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"missing\""
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-None-Match": "*"
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"wrong\""
+            },
+            "body": "B"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"a\""
+            },
+            "body": "B"
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"a\""
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"b\""
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 204,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$vault",
+            "headers": {
+              "If-Match": "\"old\""
+            },
+            "body": "ciphertext"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        }
+      ],
+      "terminal": {
+        "error": "remote_changed"
+      }
+    },
+    {
+      "id": "readback-diverged",
+      "kind": "save",
+      "revision": "\"old\"",
+      "trace": [
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$base",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$base"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$container",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$container"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$folder",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$folder"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"missing\""
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-None-Match": "*"
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"wrong\""
+            },
+            "body": "B"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"a\""
+            },
+            "body": "B"
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"a\""
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"b\""
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 204,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$vault",
+            "headers": {
+              "If-Match": "\"old\""
+            },
+            "body": "ciphertext"
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "ETag": "\"v\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$vault",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"other\""
+            },
+            "body": "competitor"
+          }
+        }
+      ],
+      "terminal": {
+        "error": "remote_changed",
+        "write_uncertain": true
+      }
+    },
+    {
+      "id": "response-lost",
+      "kind": "save",
+      "revision": "\"old\"",
+      "trace": [
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$base",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$base"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$container",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$container"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$folder",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$folder"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"missing\""
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-None-Match": "*"
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"wrong\""
+            },
+            "body": "B"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"a\""
+            },
+            "body": "B"
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"a\""
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"b\""
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 204,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$vault",
+            "headers": {
+              "If-Match": "\"old\""
+            },
+            "body": "ciphertext"
+          },
+          "response": {
+            "transport_error": "timeout"
+          }
+        }
+      ],
+      "terminal": {
+        "error": "timeout",
+        "write_uncertain": true
+      }
+    },
+    {
+      "id": "missing-match-created",
+      "kind": "probe",
+      "revision": null,
+      "trace": [
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$base",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$base"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$container",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$container"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$folder",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$folder"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"missing\""
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"a\""
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 204,
+            "headers": {},
+            "body": ""
+          }
+        }
+      ],
+      "terminal": {
+        "error": "unsafe_replace"
+      }
+    },
+    {
+      "id": "rejection-mutated",
+      "kind": "probe",
+      "revision": null,
+      "trace": [
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$base",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$base"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$container",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$container"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$folder",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$folder"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"missing\""
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-None-Match": "*"
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-None-Match": "*"
+            },
+            "body": "B"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"changed\""
+            },
+            "body": "changed"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"changed\""
+            },
+            "body": "changed"
+          }
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"changed\""
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 204,
+            "headers": {},
+            "body": ""
+          }
+        }
+      ],
+      "terminal": {
+        "error": "unsafe_conditions"
+      }
+    },
+    {
+      "id": "unknown-probe-status",
+      "kind": "probe",
+      "revision": null,
+      "trace": [
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$base",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$base"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$container",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$container"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$folder",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$folder"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"missing\""
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-None-Match": "*"
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-None-Match": "*"
+            },
+            "body": "B"
+          },
+          "response": {
+            "status": 405,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"a\""
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 204,
+            "headers": {},
+            "body": ""
+          }
+        }
+      ],
+      "terminal": {
+        "error": "unsupported"
+      }
+    },
+    {
+      "id": "probe-safe-move-fallback",
+      "kind": "probe",
+      "revision": null,
+      "trace": [
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$base",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$base"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$container",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$container"
+          }
+        },
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "$folder",
+            "headers": {
+              "Depth": "0"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 207,
+            "headers": {},
+            "body": "$collection:$folder"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"missing\""
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-None-Match": "*"
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$probe",
+            "headers": {
+              "If-None-Match": "*"
+            },
+            "body": "B"
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$probe",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "$probe",
+            "headers": {
+              "If-Match": "\"b\""
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 204,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$move_source",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$move_source",
+            "headers": {
+              "If-None-Match": "*"
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$move_source",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$move_other",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$move_other",
+            "headers": {
+              "If-None-Match": "*"
+            },
+            "body": "B"
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$move_other",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$move_dest",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "MOVE",
+            "path": "$move_source",
+            "headers": {
+              "Destination": "$move_dest",
+              "Overwrite": "F"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 201,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$move_dest",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "MOVE",
+            "path": "$move_other",
+            "headers": {
+              "Destination": "$move_dest",
+              "Overwrite": "F"
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$move_dest",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$move_other",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$move_dest",
+            "headers": {
+              "If-Match": "\"wrong\""
+            },
+            "body": "C"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$move_dest",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"a\""
+            },
+            "body": "A"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$move_dest",
+            "headers": {
+              "If-Match": "\"a\""
+            },
+            "body": "C"
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "ETag": "\"c\""
+            },
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$move_dest",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"c\""
+            },
+            "body": "C"
+          }
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "$move_dest",
+            "headers": {
+              "If-Match": "\"a\""
+            },
+            "body": "A"
+          },
+          "response": {
+            "status": 412,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$move_dest",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"c\""
+            },
+            "body": "C"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$move_source",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 404,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$move_other",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"b\""
+            },
+            "body": "B"
+          }
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "$move_other",
+            "headers": {
+              "If-Match": "\"b\""
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 204,
+            "headers": {},
+            "body": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "$move_dest",
+            "headers": {},
+            "body": ""
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "ETag": "\"c\""
+            },
+            "body": "C"
+          }
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "$move_dest",
+            "headers": {
+              "If-Match": "\"c\""
+            },
+            "body": ""
+          },
+          "response": {
+            "status": 204,
+            "headers": {},
+            "body": ""
+          }
+        }
+      ],
+      "terminal": {
+        "result": "probed",
+        "creation": "conditional_move"
+      }
+    }
+  ]
+}

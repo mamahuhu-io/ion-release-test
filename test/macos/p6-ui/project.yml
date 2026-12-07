@@ -1,0 +1,31 @@
+name: P6Native
+options:
+  deploymentTarget:
+    iOS: '18.0'
+settings:
+  base:
+    GENERATE_INFOPLIST_FILE: YES
+    CODE_SIGNING_ALLOWED: NO
+targets:
+  Fixture:
+    type: application
+    platform: iOS
+    sources: [Dummy.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.mamahuhu.ion.p6.uirunner-fixture
+  FixtureUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [IOSVaultUITests.swift]
+    dependencies:
+      - target: Fixture
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.mamahuhu.ion.p6.uirunner
+schemes:
+  Fixture:
+    build:
+      targets: { Fixture: all, FixtureUITests: [test] }
+    test:
+      targets: [FixtureUITests]

@@ -1,0 +1,342 @@
+---
+import "../styles/global.css";
+import themeScript from "../scripts/theme.js?raw";
+import { href, labels, type Locale } from "../data/site";
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  path?: string;
+  section?: string;
+}
+const { locale, title, description, path = "", section = "" } = Astro.props;
+const t = labels[locale];
+const zh = locale === "zh";
+const other = zh ? "en" : "zh";
+const canonical = new URL(href(locale, path), Astro.site);
+---
+
+<!doctype html>
+<html lang={zh ? "zh-Hans" : "en"}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f7f8f3" />
+    <script is:inline set:html={themeScript} />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/png" href="/ion-icon.png" />
+    <link rel="canonical" href={canonical} />
+    <link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href={new URL(href("zh", path), Astro.site)}
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href={new URL(href("en", path), Astro.site)}
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(href("en", path), Astro.site)}
+    />
+    <meta property="og:title" content={`${title} — Ion`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta
+      property="og:image"
+      content={new URL("/og-image.png", Astro.site).href}
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content={
+        zh
+          ? "Ion — 终端、SSH 与远程文件"
+          : "Ion — terminal, SSH, and remote files"
+      }
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{title} — Ion</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      {t.skip}
+    </a>
+    <header class="site-header" data-menu-open="false">
+      <div class="nav-shell">
+        <a class="brand" href={href(locale)} aria-label={`Ion · ${t.home}`}>
+          <img src="/ion-icon.png" width="29" height="29" alt="" />
+          <span>
+            Ion<span class="brand-dot">.</span>
+          </span>
+        </a>
+        <nav id="navigation" class="site-nav" aria-label={t.menu}>
+          <a class="nav-link" href={`${href(locale)}#features`}>
+            {zh ? "功能" : "Features"}
+          </a>
+          <a
+            class="nav-link"
+            href={href(locale, "docs")}
+            aria-current={section === "docs" ? "page" : undefined}
+          >
+            {t.docs}
+          </a>
+          <a
+            class="nav-link"
+            href={href(locale, "support")}
+            aria-current={section === "support" ? "page" : undefined}
+          >
+            {t.support}
+          </a>
+          <a
+            class="language"
+            data-menu-label={zh ? "切换语言" : "Switch language"}
+            href={href(other, path)}
+            lang={other === "zh" ? "zh-Hans" : "en"}
+            aria-label={zh ? "Read this page in English" : "用中文阅读此页面"}
+          >
+            {zh ? "EN" : "中文"}
+          </a>
+          <a
+            class="button primary small nav-cta"
+            aria-current={section === "download" ? "page" : undefined}
+            href={href(locale, "download")}
+          >
+            {t.download}
+            <span class="arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+        </nav>
+        <div class="nav-tools">
+          <a
+            class="github-link"
+            href="https://github.com/mamahuhu-io/Ion"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={
+              zh ? "在 GitHub 查看 Ion 源码" : "View Ion source on GitHub"
+            }
+            title={zh ? "在 GitHub 查看源码" : "View source on GitHub"}
+          >
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M12 .75a11.25 11.25 0 0 0-3.558 21.923c.563.104.768-.244.768-.542 0-.267-.01-.975-.015-1.914-3.13.68-3.79-1.508-3.79-1.508-.512-1.3-1.25-1.646-1.25-1.646-1.022-.699.078-.685.078-.685 1.13.079 1.725 1.16 1.725 1.16 1.005 1.724 2.637 1.226 3.279.938.102-.729.393-1.226.715-1.508-2.499-.284-5.126-1.25-5.126-5.563 0-1.23.439-2.233 1.159-3.02-.116-.285-.503-1.429.11-2.978 0 0 .945-.303 3.094 1.154A10.78 10.78 0 0 1 12 6.183c.956.004 1.918.129 2.817.378 2.147-1.457 3.09-1.154 3.09-1.154.615 1.549.228 2.693.112 2.978.722.787 1.157 1.79 1.157 3.02 0 4.324-2.631 5.276-5.138 5.554.404.35.766 1.042.766 2.1 0 1.516-.014 2.739-.014 3.111 0 .301.203.652.774.542A11.252 11.252 0 0 0 12 .75Z"></path>
+            </svg>
+          </a>
+          <button
+            class="theme-control"
+            type="button"
+            data-theme-toggle
+            data-locale={locale}
+            aria-label={
+              zh
+                ? "当前：跟随系统；点击切换为浅色"
+                : "Current: System; switch to Light"
+            }
+            title={
+              zh
+                ? "当前：跟随系统；点击切换为浅色"
+                : "Current: System; switch to Light"
+            }
+          >
+            <svg
+              class="theme-icon theme-system"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="4" width="18" height="13" rx="2"></rect>
+              <path d="M8 21h8m-4-4v4"></path>
+            </svg>
+            <svg
+              class="theme-icon theme-light"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path>
+            </svg>
+            <svg
+              class="theme-icon theme-dark"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"></path>
+            </svg>
+          </button>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="navigation"
+            aria-label={t.menu}
+            title={t.menu}
+          >
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path class="menu-open-icon" d="M4 7h16M4 12h16M4 17h16"></path>
+              <path class="menu-close-icon" d="m6 6 12 12M6 18 18 6"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href={href(locale)} aria-label={`Ion · ${t.home}`}>
+            Ion<span class="brand-dot">.</span>
+          </a>
+          <p>{t.tagline}</p>
+        </div>
+        <nav
+          class="footer-nav"
+          aria-label={zh ? "页脚导航" : "Footer navigation"}
+        >
+          <div>
+            <p class="footer-label">{zh ? "产品" : "Product"}</p>
+            <a href={href(locale, "docs")}>{t.docs}</a>
+            <a href={href(locale, "docs/release-notes")}>{t.releases}</a>
+            <a href={href(locale, "download")}>{t.download}</a>
+          </div>
+          <div>
+            <p class="footer-label">{zh ? "资源" : "Resources"}</p>
+            <a href={href(locale, "support")}>{t.support}</a>
+            <a href={href(locale, "privacy")}>{t.privacy}</a>
+            <a href={href(locale, "open-source")}>{t.openSource}</a>
+          </div>
+          <div>
+            <p class="footer-label">{zh ? "联系" : "Contact"}</p>
+            <a
+              href="https://github.com/mamahuhu-io/Ion"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
+            <a href="mailto:support@mamahuhu.io">support@mamahuhu.io ↗</a>
+          </div>
+        </nav>
+      </div>
+      <div class="wrap footer-base">
+        <span>© 2026 Mamahuhu</span>
+        <span>
+          {zh ? "终端核心源自 Ghostty。" : "Terminal core built on Ghostty."}
+          <a href={href(locale, "open-source")}>
+            {zh ? "开源声明" : "Open source"} ↗
+          </a>
+        </span>
+      </div>
+    </footer>
+    <script>
+      const articleNavigation = document.querySelector<HTMLDetailsElement>(
+        ".article-navigation",
+      );
+      if (articleNavigation) {
+        const mobile = window.matchMedia("(max-width: 860px)");
+        const updateContents = () => {
+          articleNavigation.open = !mobile.matches;
+        };
+        updateContents();
+        mobile.addEventListener("change", updateContents);
+      }
+
+      const header = document.querySelector<HTMLElement>(".site-header");
+      const menuToggle =
+        header?.querySelector<HTMLButtonElement>(".menu-toggle");
+      const setMenu = (open: boolean) => {
+        if (!header || !menuToggle) return;
+        header.dataset.menuOpen = String(open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+      };
+      menuToggle?.addEventListener("click", () => {
+        setMenu(header?.dataset.menuOpen !== "true");
+      });
+      header?.querySelectorAll("#navigation a").forEach((link) => {
+        link.addEventListener("click", () => setMenu(false));
+      });
+      document.addEventListener("click", (event) => {
+        if (
+          event.target instanceof Node &&
+          header?.dataset.menuOpen === "true" &&
+          !header.contains(event.target)
+        ) {
+          setMenu(false);
+        }
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && header?.dataset.menuOpen === "true") {
+          setMenu(false);
+          menuToggle?.focus();
+        }
+      });
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 860) setMenu(false);
+      });
+
+      const reveals = document.querySelectorAll("[data-reveal]");
+      if (reveals.length) {
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.add("is-in");
+                observer.unobserve(entry.target);
+              }
+            },
+            { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+          );
+          reveals.forEach((element) => observer.observe(element));
+        } else {
+          reveals.forEach((element) => element.classList.add("is-in"));
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+/* Ion UI translation. Preserve positional placeholders and technical identifiers. */
+"NSAppleEventsUsageDescription" = "在 Ion 中執行的程式想要使用 AppleScript。";
+"NSAudioCaptureUsageDescription" = "Ion 中執行的程式想要存取您系統的音訊。";
+"NSBluetoothAlwaysUsageDescription" = "Ion 中執行的程式想要使用藍牙。";
+"NSCalendarsUsageDescription" = "Ion 中執行的程式想要存取您的行事曆。";
+"NSCameraUsageDescription" = "Ion 中執行的程式想要使用相機。";
+"NSContactsUsageDescription" = "Ion 中執行的程式想要存取您的聯絡人。";
+"NSLocalNetworkUsageDescription" = "Ion 需要存取區域網路，以執行終端機程式及建立 SSH 連線。";
+"NSLocationUsageDescription" = "Ion 中執行的程式想要存取您的位置資訊。";
+"NSMicrophoneUsageDescription" = "Ion 中執行的程式想要使用您的麥克風。";
+"NSMotionUsageDescription" = "Ion 中執行的程式想要存取運動資料。";
+"NSPhotoLibraryUsageDescription" = "Ion 中執行的程式想要存取您的照片庫。";
+"NSRemindersUsageDescription" = "Ion 中執行的程式想要存取您的提醒。";
+"NSSpeechRecognitionUsageDescription" = "Ion 中執行的程式想要使用語音辨識。";
+"NSSystemAdministrationUsageDescription" = "在 Ion 中執行的程式需要提升權限。";
+"NSFaceIDUsageDescription" = "解鎖此裝置的 Ion SSH 加密庫。";

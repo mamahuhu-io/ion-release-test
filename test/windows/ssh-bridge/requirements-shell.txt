@@ -1,0 +1,2 @@
+# Real PTY shell-hook checks (not a production dependency).
+pexpect==4.8.0

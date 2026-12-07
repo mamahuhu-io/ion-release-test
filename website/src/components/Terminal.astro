@@ -1,0 +1,116 @@
+---
+import type { Locale } from "../data/site";
+const { locale } = Astro.props as { locale: Locale };
+const zh = locale === "zh";
+---
+
+<figure class="workspace-figure">
+  <div class="workspace">
+    <div class="workspace-bar">
+      <span class="lights" aria-hidden="true">
+        <i></i>
+        <i></i>
+        <i></i>
+      </span>
+      <span class="workspace-title">
+        studio <span aria-hidden="true">—</span> Ion
+      </span>
+      <span class="workspace-state">
+        <i aria-hidden="true"></i>SSH
+      </span>
+    </div>
+    <div class="workspace-body">
+      <aside
+        class="hosts"
+        aria-label={zh ? "主机列表示意" : "Host list example"}
+      >
+        <p class="pane-label">{zh ? "主机" : "Hosts"}</p>
+        <div class="host-group">
+          <p class="host-group-label">{zh ? "开发环境" : "Development"}</p>
+          <span class="host active">studio</span>
+          <span class="host">staging</span>
+        </div>
+        <div class="host-group">
+          <p class="host-group-label">{zh ? "生产环境" : "Production"}</p>
+          <span class="host">edge-01</span>
+        </div>
+        <p class="vault-note">
+          <span aria-hidden="true">◆</span>
+          {zh ? "保险库 · 加密" : "Vault · encrypted"}
+        </p>
+      </aside>
+
+      <div class="shell">
+        <div class="pane-head">
+          <span>studio — zsh</span>
+          <span class="pane-tag">SSH</span>
+        </div>
+        <div class="shell-lines">
+          <p class="shell-meta">dev@studio ~</p>
+          <p>
+            <span class="sig">❯</span>ssh studio
+          </p>
+          <p class="shell-dim">
+            {zh ? "已连接 studio.internal" : "Connected to studio.internal"}
+          </p>
+          <p>
+            <span class="sig">❯</span>ls
+          </p>
+          <p class="shell-dim">deploy/ &nbsp; src/ &nbsp; README.md</p>
+          <p>
+            <span class="sig">❯</span>
+            <span class="caret" aria-hidden="true"></span>
+          </p>
+        </div>
+        <div class="shell-status">
+          <span>zsh</span>
+          <span>UTF-8</span>
+          <span>120 × 32</span>
+        </div>
+      </div>
+
+      <div class="files">
+        <div class="pane-head">
+          <span>{zh ? "远程文件" : "Remote files"}</span>
+          <span class="pane-tag">SFTP</span>
+        </div>
+        <div class="files-body">
+          <p class="files-path">~/workspace</p>
+          <ul>
+            <li>
+              <span>deploy/</span>
+              <span>—</span>
+            </li>
+            <li>
+              <span>src/</span>
+              <span>—</span>
+            </li>
+            <li>
+              <span>README.md</span>
+              <span>2 KB</span>
+            </li>
+          </ul>
+          <div class="transfer">
+            <p>
+              <span>README.md</span>
+              <span>2 KB</span>
+            </p>
+            <div class="transfer-bar" aria-hidden="true">
+              <i></i>
+            </div>
+            <small>{zh ? "传输完成" : "Transfer complete"}</small>
+          </div>
+          <p class="follow">
+            <span aria-hidden="true">✓</span>
+            {zh ? "跟随终端目录" : "Follows terminal directory"}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    {zh
+      ? "桌面工作区示意 · 虚构主机与文件，非实际截图"
+      : "Desktop workspace illustration · fictitious hosts and files, not an actual screenshot"}
+  </figcaption>
+</figure>

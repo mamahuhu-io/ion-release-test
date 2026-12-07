@@ -1,0 +1,9 @@
+{
+  "protocol": 1,
+  "id": "fixture-1",
+  "operation": "highlight",
+  "language": "rust",
+  "filename": "example.rs",
+  "text": "let 中文😀 = 1;\n",
+  "budget_ms": 500
+}

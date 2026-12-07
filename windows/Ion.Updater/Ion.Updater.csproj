@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><SelfContained>true</SelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Ion.App/ReleaseUpdate.cs" Link="ReleaseUpdate.cs" />
+    <Compile Include="../Ion.App/UpdateArchive.cs" Link="UpdateArchive.cs" />
+    <AssemblyMetadata Include="IonUpdateRepository" Value="$(IonUpdateRepository)" />
+    <AssemblyMetadata Include="IonUpdatePublicKey" Value="$(IonUpdatePublicKey)" />
+    <Compile Include="../Ion.App/UpdateHandoff.cs" Link="UpdateHandoff.cs" />
+    <Compile Include="../Ion.App/ReleaseArtifact.cs" Link="ReleaseArtifact.cs" />
+  </ItemGroup>
+</Project>

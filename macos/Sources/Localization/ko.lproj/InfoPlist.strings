@@ -1,0 +1,16 @@
+/* Ion UI translation. Preserve positional placeholders and technical identifiers. */
+"NSAppleEventsUsageDescription" = "Ion 내에서 실행되는 프로그램은 AppleScript를 사용하려고 합니다.";
+"NSAudioCaptureUsageDescription" = "Ion 내에서 실행되는 프로그램이 시스템 오디오에 액세스하려고 합니다.";
+"NSBluetoothAlwaysUsageDescription" = "Ion 내에서 실행되는 프로그램이 블루투스를 사용하려고 합니다.";
+"NSCalendarsUsageDescription" = "Ion 내에서 실행되는 프로그램이 귀하의 캘린더에 액세스하려고 합니다.";
+"NSCameraUsageDescription" = "Ion 내에서 실행되는 프로그램이 카메라를 사용하려고 합니다.";
+"NSContactsUsageDescription" = "Ion 내에서 실행되는 프로그램이 귀하의 연락처에 액세스하려고 합니다.";
+"NSLocalNetworkUsageDescription" = "Ion은 터미널 프로그램 및 SSH 연결을 위해 로컬 네트워크에 접근합니다.";
+"NSLocationUsageDescription" = "Ion 내에서 실행되는 프로그램이 귀하의 위치 정보에 액세스하려고 합니다.";
+"NSMicrophoneUsageDescription" = "Ion 내에서 실행되는 프로그램이 마이크를 사용하려고 합니다.";
+"NSMotionUsageDescription" = "Ion 내에서 실행되는 프로그램이 모션 데이터에 액세스하려고 합니다.";
+"NSPhotoLibraryUsageDescription" = "Ion 내에서 실행되는 프로그램이 사진 라이브러리에 액세스하려고 합니다.";
+"NSRemindersUsageDescription" = "Ion 내에서 실행되는 프로그램이 귀하의 알림에 액세스하려고 합니다.";
+"NSSpeechRecognitionUsageDescription" = "Ion 내에서 실행되는 프로그램은 음성 인식을 사용하려고 합니다.";
+"NSSystemAdministrationUsageDescription" = "Ion 내에서 실행되는 프로그램에는 높은 권한이 필요합니다.";
+"NSFaceIDUsageDescription" = "이 기기의 Ion SSH 보관함을 잠금 해제합니다.";

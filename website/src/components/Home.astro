@@ -1,0 +1,364 @@
+---
+import Terminal from "./Terminal.astro";
+import { androidRoadmap, href, platforms, type Locale } from "../data/site";
+
+const { locale } = Astro.props as { locale: Locale };
+const zh = locale === "zh";
+const marqueeItems = zh
+  ? [
+      "SSH 主机",
+      "SFTP 文件",
+      "加密保险库",
+      "WebDAV 同步",
+      "Ghostty 内核",
+      "主题与字体",
+      "iPhone & iPad",
+    ]
+  : [
+      "SSH hosts",
+      "SFTP files",
+      "Encrypted vault",
+      "WebDAV sync",
+      "Ghostty core",
+      "Themes & fonts",
+      "iPhone & iPad",
+    ];
+---
+
+<section class="masthead">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="wrap masthead-inner">
+    <p class="chip">
+      <span class="dot" aria-hidden="true"></span>
+      {zh ? "终端 · SSH · SFTP" : "Terminal · SSH · SFTP"}
+    </p>
+    <h1 class="masthead-title" id="landing-title">
+      <span class="line">{zh ? "所有服务器，" : "Every server."}</span>
+      {zh ? (
+        <span class="line accent">都在手边。</span>
+      ) : (
+        <span class="line serif">
+          within <em>reach</em>.
+        </span>
+      )}
+    </h1>
+    <p class="masthead-sub">
+      {zh
+        ? "原生终端、SSH 主机、SFTP 文件与加密保险库，在 Mac、Windows、iPhone 与 iPad 上成为同一块安静的工作区。"
+        : "A terminal with SSH hosts, SFTP files, and an encrypted vault. One calm workspace across Mac, Windows, iPhone, and iPad."}
+    </p>
+    <div class="masthead-actions">
+      <a class="button primary" href={href(locale, "download")}>
+        {zh ? "获取 Ion" : "Get Ion"}
+        <span class="arrow" aria-hidden="true">
+          ↗
+        </span>
+      </a>
+      <a class="button ghost" href={href(locale, "docs")}>
+        {zh ? "阅读文档" : "Read the docs"}
+        <span class="arrow" aria-hidden="true">
+          →
+        </span>
+      </a>
+    </div>
+  </div>
+  <div class="wrap masthead-visual">
+    <span class="visual-glow" aria-hidden="true"></span>
+    <Terminal locale={locale} />
+  </div>
+  <ul
+    class="wrap masthead-meta"
+    aria-label={zh ? "支持的平台" : "Supported platforms"}
+  >
+    <li>macOS</li>
+    <li>Windows</li>
+    <li>iPhone</li>
+    <li>iPad</li>
+    <li class="soon">
+      {androidRoadmap.name}
+      <span>{androidRoadmap.status[locale]}</span>
+    </li>
+  </ul>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {[0, 1].map(() => (
+      <div class="marquee-group">
+        {marqueeItems.map((item) => (
+          <span class="marquee-item">{item}</span>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <header class="section-head" data-reveal>
+      <p class="eyebrow">{zh ? "01 — 工作流" : "01 — Workflow"}</p>
+      <h2 id="features-title">
+        {zh ? "一次会话需要的，都在这里。" : "Everything a session needs."}
+      </h2>
+      <p class="section-sub">
+        {zh
+          ? "主机、终端与远程文件并排摆放，凭据留在保险库里。不必在窗口之间来回寻找。"
+          : "Hosts, shell, and remote files sit side by side, with credentials kept in the vault. No window roulette."}
+      </p>
+    </header>
+    <div class="bento">
+      <article class="bento-card bento-card--wide" data-reveal>
+        <div class="bento-inner">
+          <div class="bento-copy">
+            <span class="bento-index">01</span>
+            <h3 class="bento-title">{zh ? "SSH 主机" : "SSH hosts"}</h3>
+            <p class="bento-text">
+              {zh
+                ? "按开发、测试等环境整理主机。凭据保存在加密保险库中，连接只需一次点击。"
+                : "Group hosts by environment. Credentials stay in the encrypted vault, so connecting is one click away."}
+            </p>
+            <a class="bento-link" href={href(locale, "docs/ssh-vault")}>
+              {zh ? "了解主机与保险库" : "How hosts and the vault work"}
+              <span class="arrow" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </div>
+          <div class="viz" aria-hidden="true">
+            <div class="viz-bar">
+              <span class="viz-dots">
+                <i></i>
+                <i></i>
+                <i></i>
+              </span>
+              hosts <span class="viz-tag">SSH</span>
+            </div>
+            <div class="viz-body">
+              <p class="viz-group">{zh ? "开发环境" : "Development"}</p>
+              <div class="viz-row active">
+                <span class="viz-bullet"></span>studio
+                <span>{zh ? "已连接" : "connected"}</span>
+              </div>
+              <div class="viz-row">
+                <span class="viz-bullet"></span>staging<span>—</span>
+              </div>
+              <p class="viz-group">{zh ? "生产环境" : "Production"}</p>
+              <div class="viz-row">
+                <span class="viz-bullet"></span>edge-01<span>—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="bento-card bento-card--tall"
+        data-reveal
+        style="--d: .08s"
+      >
+        <div class="bento-copy">
+          <span class="bento-index">02</span>
+          <h3 class="bento-title">{zh ? "SFTP 文件" : "SFTP files"}</h3>
+          <p class="bento-text">
+            {zh
+              ? "跟随终端目录的文件面板。浏览、比较、传输，都不用重新输入路径。"
+              : "A file pane that follows the shell. Browse, compare, and move files without re-typing paths."}
+          </p>
+          <a class="bento-link" href={href(locale, "docs/remote-files")}>
+            {zh ? "了解远程文件" : "Explore remote files"}
+            <span class="arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+        </div>
+        <div class="viz" aria-hidden="true">
+          <div class="viz-bar">
+            <span class="viz-dots">
+              <i></i>
+              <i></i>
+              <i></i>
+            </span>
+            ~/workspace <span class="viz-tag">SFTP</span>
+          </div>
+          <div class="viz-body">
+            <div class="viz-row">
+              <span class="viz-bullet"></span>deploy/<span>—</span>
+            </div>
+            <div class="viz-row">
+              <span class="viz-bullet"></span>src/<span>—</span>
+            </div>
+            <div class="viz-row">
+              <span class="viz-bullet"></span>README.md<span>2 KB</span>
+            </div>
+          </div>
+          <div class="viz-transfer">
+            README.md
+            <div class="viz-progress">
+              <i></i>
+            </div>
+            {zh ? "传输完成" : "Transfer complete"}
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="bento-card bento-card--full"
+        data-reveal
+        style="--d: .16s"
+      >
+        <div class="bento-copy">
+          <span class="bento-index">03</span>
+          <h3 class="bento-title">{zh ? "保险库同步" : "Vault sync"}</h3>
+          <p class="bento-text">
+            {zh
+              ? "一份加密保险库，同步到你自己的 WebDAV 服务；Apple 设备也可以使用 iCloud。锁库不会断开已建立的会话。"
+              : "One encrypted vault, synced to your own WebDAV service — or iCloud on Apple devices. Locking it never drops an open session."}
+          </p>
+          <a class="bento-link" href={href(locale, "docs/sync")}>
+            {zh ? "了解同步与数据" : "How sync and data work"}
+            <span class="arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+        </div>
+        <div class="viz" aria-hidden="true">
+          <div class="viz-bar">
+            <span class="viz-dots">
+              <i></i>
+              <i></i>
+              <i></i>
+            </span>
+            vault <span class="viz-tag">AES</span>
+          </div>
+          <div class="viz-flow">
+            <span class="viz-node">
+              <i></i>Mac
+            </span>
+            <span class="viz-link"></span>
+            <span class="viz-node primary">
+              <i></i>WebDAV
+            </span>
+            <span class="viz-link"></span>
+            <span class="viz-node">
+              <i></i>iPad
+            </span>
+          </div>
+          <p class="viz-note">
+            <span aria-hidden="true">✓</span>
+            {zh ? "加密保险库 · 3 台设备" : "Encrypted vault · 3 devices"}
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="band-title">
+  <p class="band-word" aria-hidden="true">
+    GHOSTTY
+  </p>
+  <div class="wrap band-inner" data-reveal>
+    <div>
+      <p class="eyebrow">{zh ? "02 — 底座" : "02 — Foundation"}</p>
+      <h2 id="band-title">
+        {zh ? "一个不将就的终端内核。" : "A terminal core that doesn't flinch."}
+      </h2>
+    </div>
+    <div class="band-copy">
+      <p>
+        {zh
+          ? "Ion 的终端内核构建在 Ghostty 之上——一个用 Zig 编写的开源终端模拟器。字形渲染、主题与按键处理都来自扎实的实现，终端行为符合你的直觉。"
+          : "Ion runs on Ghostty, an open-source terminal emulator written in Zig. Glyph shaping, themes, and key handling come from a careful implementation, so the terminal behaves the way you expect."}
+      </p>
+      <a class="button ghost" href={href(locale, "open-source")}>
+        {zh ? "查看开源声明" : "Read the open-source notices"}
+        <span class="arrow" aria-hidden="true">
+          →
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="platforms-title">
+  <div class="wrap">
+    <header class="section-head" data-reveal>
+      <p class="eyebrow">{zh ? "03 — 平台" : "03 — Platforms"}</p>
+      <h2 id="platforms-title">
+        {zh ? "在你打开终端的每一处。" : "Wherever you open a shell."}
+      </h2>
+      <p class="section-sub">
+        {zh
+          ? "桌面与移动端共享同一份主机与保险库，本地私钥各自保管。"
+          : "The same hosts and vault on desktop and mobile. Each platform keeps its own local keys."}
+      </p>
+    </header>
+    <ul class="platforms">
+      {platforms.map((platform) => (
+        <li data-reveal>
+          <a
+            class="platform-row"
+            href={`${href(locale, "download")}#${platform.id}`}
+          >
+            <span class="platform-name">{platform.name}</span>
+            <span class="platform-detail">
+              <span class="platform-systems">{platform.systems}</span>
+              {platform.summary[locale]}
+            </span>
+            <span class="platform-cta" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+        </li>
+      ))}
+      <li data-reveal>
+        <div class="platform-row is-planned">
+          <span class="platform-name">{androidRoadmap.name}</span>
+          <span class="platform-detail">
+            <span class="platform-systems">
+              {zh ? "即将到来" : "Coming next"}
+            </span>
+            {zh
+              ? "Android 版本正在开发中。"
+              : "An Android app is in development."}
+          </span>
+          <span class="pill">{androidRoadmap.status[locale]}</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta-panel" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta-card" data-reveal>
+      <div>
+        <p class="eyebrow">Ion</p>
+        <h2 id="cta-title">
+          {zh ? "从一个连接开始。" : "Start with one connection."}
+        </h2>
+      </div>
+      <div>
+        <p class="cta-sub">
+          {zh
+            ? "安装 Ion，添加一台主机，回到你的命令行。"
+            : "Install Ion, add a host, and pick up where your shell left off."}
+        </p>
+        <div class="cta-actions">
+          <a class="button primary" href={href(locale, "download")}>
+            {zh ? "获取 Ion" : "Get Ion"}
+            <span class="arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+          <a class="button ghost" href={href(locale, "docs")}>
+            {zh ? "阅读文档" : "Read the docs"}
+            <span class="arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

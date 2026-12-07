@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "ion.nativebridge": {
+        "type": "Project"
+      },
+      "ion.platform": {
+        "type": "Project",
+        "dependencies": {
+          "Ion.NativeBridge": "[1.0.0, )"
+        }
+      }
+    },
+    "net10.0/win-x64": {}
+  }
+}

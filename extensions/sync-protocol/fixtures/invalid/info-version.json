@@ -1,0 +1,1 @@
+{"authentication":["none","password"],"conditional_create":true,"conditional_replace":true,"configuration":"webdav-v1","extension_version":"1.0.0","name":"Local Protocol Fixture","operations":["probe","fetch","save"],"protocol":"ion-vault-sync","provider_id":"example.local-sync","version":2}

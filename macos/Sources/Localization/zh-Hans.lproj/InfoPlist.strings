@@ -1,0 +1,16 @@
+/* OS permission explanations. */
+"NSAppleEventsUsageDescription" = "Ion 中运行的程序希望使用 AppleScript。";
+"NSAudioCaptureUsageDescription" = "Ion 中运行的程序希望访问系统音频。";
+"NSBluetoothAlwaysUsageDescription" = "Ion 中运行的程序希望使用蓝牙。";
+"NSCalendarsUsageDescription" = "Ion 中运行的程序希望访问日历。";
+"NSCameraUsageDescription" = "Ion 中运行的程序希望使用相机。";
+"NSContactsUsageDescription" = "Ion 中运行的程序希望访问通讯录。";
+"NSLocalNetworkUsageDescription" = "Ion 希望访问本地网络以连接服务器或运行终端程序。";
+"NSLocationUsageDescription" = "Ion 中运行的程序希望访问位置信息。";
+"NSMicrophoneUsageDescription" = "Ion 中运行的程序希望使用麦克风。";
+"NSMotionUsageDescription" = "Ion 中运行的程序希望访问运动数据。";
+"NSPhotoLibraryUsageDescription" = "Ion 中运行的程序希望访问照片图库。";
+"NSRemindersUsageDescription" = "Ion 中运行的程序希望访问提醒事项。";
+"NSSpeechRecognitionUsageDescription" = "Ion 中运行的程序希望使用语音识别。";
+"NSSystemAdministrationUsageDescription" = "Ion 中运行的程序需要提升权限。";
+"NSFaceIDUsageDescription" = "解锁本机 Ion SSH 配置库。";

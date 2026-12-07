@@ -1,0 +1,16 @@
+/* Ion UI translation. Preserve positional placeholders and technical identifiers. */
+"NSAppleEventsUsageDescription" = "Программа, работающая в Ion, хотела бы использовать AppleScript.";
+"NSAudioCaptureUsageDescription" = "Программа, работающая в Ion, хочет получить доступ к аудио вашей системы.";
+"NSBluetoothAlwaysUsageDescription" = "Программа, работающая в Ion, хочет использовать Bluetooth.";
+"NSCalendarsUsageDescription" = "Программа, работающая в Ion, хочет получить доступ к вашему календарю.";
+"NSCameraUsageDescription" = "Программа, работающая в Ion, хочет использовать камеру.";
+"NSContactsUsageDescription" = "Программа, работающая в Ion, хочет получить доступ к вашим контактам.";
+"NSLocalNetworkUsageDescription" = "Ion требуется доступ к локальной сети для программ терминала и подключений SSH.";
+"NSLocationUsageDescription" = "Программа, работающая в Ion, хочет получить доступ к информации о вашем местоположении.";
+"NSMicrophoneUsageDescription" = "Программа, работающая в Ion, хочет использовать ваш микрофон.";
+"NSMotionUsageDescription" = "Программа, работающая в Ion, хочет получить доступ к данным о движении.";
+"NSPhotoLibraryUsageDescription" = "Программа, работающая в Ion, хочет получить доступ к вашей библиотеке фотографий.";
+"NSRemindersUsageDescription" = "Программа, работающая в Ion, хочет получить доступ к вашим напоминаниям.";
+"NSSpeechRecognitionUsageDescription" = "Программа, работающая в Ion, хотела бы использовать распознавание речи.";
+"NSSystemAdministrationUsageDescription" = "Программа, работающая в Ion, требует повышенных привилегий.";
+"NSFaceIDUsageDescription" = "Разблокируйте локальное хранилище SSH в Ion.";

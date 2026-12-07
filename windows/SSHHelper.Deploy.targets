@@ -1,0 +1,24 @@
+<Project>
+  <Target Name="ResolveSSHHelperFiles">
+    <MSBuild Projects="$(MSBuildThisFileDirectory)Ion.SSHHelper/Ion.SSHHelper.csproj" Targets="GetTargetPath" Properties="RuntimeIdentifier=$(RuntimeIdentifier);Platform=$(Platform);IonArch=$(IonArch);Configuration=$(Configuration)">
+      <Output TaskParameter="TargetOutputs" ItemName="_SSHHelperAssembly" />
+    </MSBuild>
+    <ItemGroup>
+      <_SSHHelperDeployment Include="@(_SSHHelperAssembly)" />
+      <_SSHHelperDeployment Include="@(_SSHHelperAssembly->'%(RootDir)%(Directory)ion-ssh.exe');@(_SSHHelperAssembly->'%(RootDir)%(Directory)ion-ssh.deps.json');@(_SSHHelperAssembly->'%(RootDir)%(Directory)ion-ssh.runtimeconfig.json')" />
+    </ItemGroup>
+    <Error Condition="!Exists('%(_SSHHelperDeployment.Identity)')" Text="SSH helper runtime artifact missing: %(_SSHHelperDeployment.Identity)" />
+  </Target>
+  <Target Name="CopySSHHelperToOutput" AfterTargets="Build" DependsOnTargets="ResolveSSHHelperFiles">
+    <Copy SourceFiles="@(_SSHHelperDeployment)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="PublishSSHHelper" AfterTargets="ComputeFilesToPublish" DependsOnTargets="ResolveSSHHelperFiles">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.RelativePath)' == 'ion-ssh.exe' Or '%(ResolvedFileToPublish.RelativePath)' == 'ion-ssh.dll' Or '%(ResolvedFileToPublish.RelativePath)' == 'ion-ssh.deps.json' Or '%(ResolvedFileToPublish.RelativePath)' == 'ion-ssh.runtimeconfig.json'" />
+      <ResolvedFileToPublish Include="@(_SSHHelperDeployment)">
+        <RelativePath>%(Filename)%(Extension)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+</Project>

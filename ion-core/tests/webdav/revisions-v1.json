@@ -1,0 +1,62 @@
+[
+  {
+    "id": "normal",
+    "json": "{\"version\":1,\"target\":\"$binding\",\"etag\":\"\\\"fixture\\\"\"}",
+    "core_accepted": true
+  },
+  {
+    "id": "version-fraction",
+    "json": "{\"version\":1.5,\"target\":\"$binding\",\"etag\":\"\\\"fixture\\\"\"}",
+    "core_accepted": false
+  },
+  {
+    "id": "version-bool",
+    "json": "{\"version\":true,\"target\":\"$binding\",\"etag\":\"\\\"fixture\\\"\"}",
+    "core_accepted": false
+  },
+  {
+    "id": "version-wrong",
+    "json": "{\"version\":2,\"target\":\"$binding\",\"etag\":\"\\\"fixture\\\"\"}",
+    "core_accepted": false
+  },
+  {
+    "id": "version-string",
+    "json": "{\"version\":\"1\",\"target\":\"$binding\",\"etag\":\"\\\"fixture\\\"\"}",
+    "core_accepted": false
+  },
+  {
+    "id": "version-float",
+    "json": "{\"version\":1.0,\"target\":\"$binding\",\"etag\":\"\\\"fixture\\\"\"}",
+    "core_accepted": false
+  },
+  {
+    "id": "wrong-target",
+    "json": "{\"version\":1,\"target\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"etag\":\"\\\"fixture\\\"\"}",
+    "core_accepted": false
+  },
+  {
+    "id": "weak-etag",
+    "json": "{\"version\":1,\"target\":\"$binding\",\"etag\":\"W/\\\"a\\\"\"}",
+    "core_accepted": false
+  },
+  {
+    "id": "extra",
+    "json": "{\"version\":1,\"target\":\"$binding\",\"etag\":\"\\\"fixture\\\"\",\"extra\":1}",
+    "core_accepted": false
+  },
+  {
+    "id": "duplicate",
+    "json": "{\"version\":1,\"version\":1,\"target\":\"$binding\",\"etag\":\"\\\"fixture\\\"\"}",
+    "core_accepted": false
+  },
+  {
+    "id": "missing",
+    "json": "{\"version\":1,\"target\":\"$binding\"}",
+    "core_accepted": false
+  },
+  {
+    "id": "null-etag",
+    "json": "{\"version\":1,\"target\":\"$binding\",\"etag\":null}",
+    "core_accepted": false
+  }
+]

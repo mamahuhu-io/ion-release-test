@@ -1,0 +1,44 @@
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+namespace Ion.App;
+public sealed partial class WorkbenchView : UserControl
+{
+    public WorkbenchView()=>InitializeComponent();
+    internal TitleBar Chrome=>WindowChrome;
+    internal TextBlock Caption=>SingleSessionTitle;
+    internal Grid CaptionHost=>SingleSessionHeader;
+    internal ContentControl CaptionIdentity=>SingleSessionIdentity;
+    internal Grid TerminalHost=>TerminalSurface;
+    internal Button Create=>CreateSession;
+    internal FrameworkElement Side=>Sidebar;
+    internal Grid Area=>WorkspaceArea;
+    internal ColumnDefinition FileWidth=>FilesColumn;
+    internal RowDefinition FileHeight=>FilesRow;
+    internal Microsoft.UI.Xaml.Controls.Primitives.Thumb Divider=>FilesDivider;
+    internal Border FileSurface=>FilesPanel;
+    internal TextBox Search=>ConnectionSearch;
+    internal ComboBox Filter=>ConnectionFilter;
+    internal TextBlock Hint=>ConnectionHint;
+    internal ListView Hosts=>ConnectionList;
+    internal Button Collapse=>CollapseSidebar;
+    internal Button Reveal=>ShowSidebar;
+    internal Button Manage=>ManageConnections;
+    internal Button Vault=>VaultButton;
+    internal Button Settings=>SettingsButton;
+    internal DropDownButton New=>NewSession;
+    internal Button Split=>SplitSession;
+    internal Button Files=>OpenFiles;
+    internal DropDownButton More=>MoreCommands;
+    internal Button VaultState=>VaultStatus;
+    internal Button SyncState=>SyncStatus;
+    internal TextBlock Session=>SessionStatus;
+    internal Grid Page=>PageArea;
+    internal TextBlock Heading=>PageTitle;
+    internal Button Back=>BackToTerminal;
+    internal StackPanel Actions=>PageActions;
+    internal ContentControl ContentHost=>PageContent;
+    internal Grid Root=>LayoutRoot;
+    internal Grid ContentBody=>Body;
+    internal TabView Tabs=>TerminalTabs;
+    internal InfoBar Message=>Notice;
+}

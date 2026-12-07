@@ -1,0 +1,1150 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "missing",
+      "value": null,
+      "accepted": false
+    },
+    {
+      "id": "empty",
+      "value": "",
+      "accepted": false
+    },
+    {
+      "id": "single-quote",
+      "value": "\"",
+      "accepted": false
+    },
+    {
+      "id": "bare",
+      "value": "revision",
+      "accepted": false
+    },
+    {
+      "id": "weak",
+      "value": "W/\"revision\"",
+      "accepted": false
+    },
+    {
+      "id": "wildcard",
+      "value": "*",
+      "accepted": false
+    },
+    {
+      "id": "padded",
+      "value": "AAAAAAAAAAAAAAAAAAAAAA==",
+      "accepted": false
+    },
+    {
+      "id": "unicode",
+      "value": "\"版本\"",
+      "accepted": false
+    },
+    {
+      "id": "header-injection",
+      "value": "\"a\"\r\nX: y",
+      "accepted": false
+    },
+    {
+      "id": "empty-quoted",
+      "value": "\"\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-backslash",
+      "value": "\"a\\b\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-maximum",
+      "value": "\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-over-maximum",
+      "value": "\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"",
+      "accepted": false
+    },
+    {
+      "id": "hex-length-21",
+      "value": "fffffffffffffffffffff",
+      "accepted": false
+    },
+    {
+      "id": "hex-length-22",
+      "value": "ffffffffffffffffffffff",
+      "accepted": false
+    },
+    {
+      "id": "hex-length-23",
+      "value": "fffffffffffffffffffffff",
+      "accepted": false
+    },
+    {
+      "id": "hex-length-31",
+      "value": "fffffffffffffffffffffffffffffff",
+      "accepted": false
+    },
+    {
+      "id": "hex-length-32",
+      "value": "ffffffffffffffffffffffffffffffff",
+      "accepted": true
+    },
+    {
+      "id": "hex-length-33",
+      "value": "fffffffffffffffffffffffffffffffff",
+      "accepted": false
+    },
+    {
+      "id": "hex-length-39",
+      "value": "fffffffffffffffffffffffffffffffffffffff",
+      "accepted": false
+    },
+    {
+      "id": "hex-length-40",
+      "value": "ffffffffffffffffffffffffffffffffffffffff",
+      "accepted": true
+    },
+    {
+      "id": "hex-length-41",
+      "value": "fffffffffffffffffffffffffffffffffffffffff",
+      "accepted": false
+    },
+    {
+      "id": "hex-length-63",
+      "value": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "accepted": false
+    },
+    {
+      "id": "hex-length-64",
+      "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "accepted": true
+    },
+    {
+      "id": "hex-length-65",
+      "value": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "accepted": false
+    },
+    {
+      "id": "hex-length-127",
+      "value": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "accepted": false
+    },
+    {
+      "id": "hex-length-128",
+      "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "accepted": true
+    },
+    {
+      "id": "hex-length-129",
+      "value": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "accepted": false
+    },
+    {
+      "id": "hex-mixed-case",
+      "value": "aB09aB09aB09aB09aB09aB09aB09aB09",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-000",
+      "value": "\"\u0000\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-001",
+      "value": "\"\u0001\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-002",
+      "value": "\"\u0002\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-003",
+      "value": "\"\u0003\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-004",
+      "value": "\"\u0004\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-005",
+      "value": "\"\u0005\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-006",
+      "value": "\"\u0006\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-007",
+      "value": "\"\u0007\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-008",
+      "value": "\"\b\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-009",
+      "value": "\"\t\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-010",
+      "value": "\"\n\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-011",
+      "value": "\"\u000b\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-012",
+      "value": "\"\f\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-013",
+      "value": "\"\r\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-014",
+      "value": "\"\u000e\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-015",
+      "value": "\"\u000f\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-016",
+      "value": "\"\u0010\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-017",
+      "value": "\"\u0011\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-018",
+      "value": "\"\u0012\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-019",
+      "value": "\"\u0013\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-020",
+      "value": "\"\u0014\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-021",
+      "value": "\"\u0015\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-022",
+      "value": "\"\u0016\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-023",
+      "value": "\"\u0017\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-024",
+      "value": "\"\u0018\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-025",
+      "value": "\"\u0019\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-026",
+      "value": "\"\u001a\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-027",
+      "value": "\"\u001b\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-028",
+      "value": "\"\u001c\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-029",
+      "value": "\"\u001d\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-030",
+      "value": "\"\u001e\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-031",
+      "value": "\"\u001f\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-032",
+      "value": "\" \"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-033",
+      "value": "\"!\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-034",
+      "value": "\"\"\"",
+      "accepted": false
+    },
+    {
+      "id": "quoted-ascii-035",
+      "value": "\"#\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-036",
+      "value": "\"$\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-037",
+      "value": "\"%\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-038",
+      "value": "\"&\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-039",
+      "value": "\"'\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-040",
+      "value": "\"(\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-041",
+      "value": "\")\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-042",
+      "value": "\"*\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-043",
+      "value": "\"+\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-044",
+      "value": "\",\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-045",
+      "value": "\"-\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-046",
+      "value": "\".\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-047",
+      "value": "\"/\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-048",
+      "value": "\"0\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-049",
+      "value": "\"1\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-050",
+      "value": "\"2\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-051",
+      "value": "\"3\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-052",
+      "value": "\"4\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-053",
+      "value": "\"5\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-054",
+      "value": "\"6\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-055",
+      "value": "\"7\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-056",
+      "value": "\"8\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-057",
+      "value": "\"9\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-058",
+      "value": "\":\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-059",
+      "value": "\";\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-060",
+      "value": "\"<\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-061",
+      "value": "\"=\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-062",
+      "value": "\">\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-063",
+      "value": "\"?\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-064",
+      "value": "\"@\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-065",
+      "value": "\"A\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-066",
+      "value": "\"B\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-067",
+      "value": "\"C\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-068",
+      "value": "\"D\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-069",
+      "value": "\"E\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-070",
+      "value": "\"F\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-071",
+      "value": "\"G\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-072",
+      "value": "\"H\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-073",
+      "value": "\"I\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-074",
+      "value": "\"J\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-075",
+      "value": "\"K\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-076",
+      "value": "\"L\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-077",
+      "value": "\"M\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-078",
+      "value": "\"N\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-079",
+      "value": "\"O\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-080",
+      "value": "\"P\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-081",
+      "value": "\"Q\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-082",
+      "value": "\"R\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-083",
+      "value": "\"S\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-084",
+      "value": "\"T\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-085",
+      "value": "\"U\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-086",
+      "value": "\"V\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-087",
+      "value": "\"W\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-088",
+      "value": "\"X\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-089",
+      "value": "\"Y\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-090",
+      "value": "\"Z\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-091",
+      "value": "\"[\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-092",
+      "value": "\"\\\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-093",
+      "value": "\"]\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-094",
+      "value": "\"^\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-095",
+      "value": "\"_\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-096",
+      "value": "\"`\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-097",
+      "value": "\"a\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-098",
+      "value": "\"b\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-099",
+      "value": "\"c\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-100",
+      "value": "\"d\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-101",
+      "value": "\"e\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-102",
+      "value": "\"f\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-103",
+      "value": "\"g\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-104",
+      "value": "\"h\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-105",
+      "value": "\"i\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-106",
+      "value": "\"j\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-107",
+      "value": "\"k\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-108",
+      "value": "\"l\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-109",
+      "value": "\"m\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-110",
+      "value": "\"n\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-111",
+      "value": "\"o\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-112",
+      "value": "\"p\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-113",
+      "value": "\"q\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-114",
+      "value": "\"r\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-115",
+      "value": "\"s\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-116",
+      "value": "\"t\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-117",
+      "value": "\"u\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-118",
+      "value": "\"v\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-119",
+      "value": "\"w\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-120",
+      "value": "\"x\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-121",
+      "value": "\"y\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-122",
+      "value": "\"z\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-123",
+      "value": "\"{\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-124",
+      "value": "\"|\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-125",
+      "value": "\"}\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-126",
+      "value": "\"~\"",
+      "accepted": true
+    },
+    {
+      "id": "quoted-ascii-127",
+      "value": "\"\"",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-65",
+      "value": "AAAAAAAAAAAAAAAAAAAAAA",
+      "accepted": true
+    },
+    {
+      "id": "base64-tail-66",
+      "value": "AAAAAAAAAAAAAAAAAAAAAB",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-67",
+      "value": "AAAAAAAAAAAAAAAAAAAAAC",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-68",
+      "value": "AAAAAAAAAAAAAAAAAAAAAD",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-69",
+      "value": "AAAAAAAAAAAAAAAAAAAAAE",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-70",
+      "value": "AAAAAAAAAAAAAAAAAAAAAF",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-71",
+      "value": "AAAAAAAAAAAAAAAAAAAAAG",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-72",
+      "value": "AAAAAAAAAAAAAAAAAAAAAH",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-73",
+      "value": "AAAAAAAAAAAAAAAAAAAAAI",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-74",
+      "value": "AAAAAAAAAAAAAAAAAAAAAJ",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-75",
+      "value": "AAAAAAAAAAAAAAAAAAAAAK",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-76",
+      "value": "AAAAAAAAAAAAAAAAAAAAAL",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-77",
+      "value": "AAAAAAAAAAAAAAAAAAAAAM",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-78",
+      "value": "AAAAAAAAAAAAAAAAAAAAAN",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-79",
+      "value": "AAAAAAAAAAAAAAAAAAAAAO",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-80",
+      "value": "AAAAAAAAAAAAAAAAAAAAAP",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-81",
+      "value": "AAAAAAAAAAAAAAAAAAAAAQ",
+      "accepted": true
+    },
+    {
+      "id": "base64-tail-82",
+      "value": "AAAAAAAAAAAAAAAAAAAAAR",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-83",
+      "value": "AAAAAAAAAAAAAAAAAAAAAS",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-84",
+      "value": "AAAAAAAAAAAAAAAAAAAAAT",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-85",
+      "value": "AAAAAAAAAAAAAAAAAAAAAU",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-86",
+      "value": "AAAAAAAAAAAAAAAAAAAAAV",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-87",
+      "value": "AAAAAAAAAAAAAAAAAAAAAW",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-88",
+      "value": "AAAAAAAAAAAAAAAAAAAAAX",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-89",
+      "value": "AAAAAAAAAAAAAAAAAAAAAY",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-90",
+      "value": "AAAAAAAAAAAAAAAAAAAAAZ",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-97",
+      "value": "AAAAAAAAAAAAAAAAAAAAAa",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-98",
+      "value": "AAAAAAAAAAAAAAAAAAAAAb",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-99",
+      "value": "AAAAAAAAAAAAAAAAAAAAAc",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-100",
+      "value": "AAAAAAAAAAAAAAAAAAAAAd",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-101",
+      "value": "AAAAAAAAAAAAAAAAAAAAAe",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-102",
+      "value": "AAAAAAAAAAAAAAAAAAAAAf",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-103",
+      "value": "AAAAAAAAAAAAAAAAAAAAAg",
+      "accepted": true
+    },
+    {
+      "id": "base64-tail-104",
+      "value": "AAAAAAAAAAAAAAAAAAAAAh",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-105",
+      "value": "AAAAAAAAAAAAAAAAAAAAAi",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-106",
+      "value": "AAAAAAAAAAAAAAAAAAAAAj",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-107",
+      "value": "AAAAAAAAAAAAAAAAAAAAAk",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-108",
+      "value": "AAAAAAAAAAAAAAAAAAAAAl",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-109",
+      "value": "AAAAAAAAAAAAAAAAAAAAAm",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-110",
+      "value": "AAAAAAAAAAAAAAAAAAAAAn",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-111",
+      "value": "AAAAAAAAAAAAAAAAAAAAAo",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-112",
+      "value": "AAAAAAAAAAAAAAAAAAAAAp",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-113",
+      "value": "AAAAAAAAAAAAAAAAAAAAAq",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-114",
+      "value": "AAAAAAAAAAAAAAAAAAAAAr",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-115",
+      "value": "AAAAAAAAAAAAAAAAAAAAAs",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-116",
+      "value": "AAAAAAAAAAAAAAAAAAAAAt",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-117",
+      "value": "AAAAAAAAAAAAAAAAAAAAAu",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-118",
+      "value": "AAAAAAAAAAAAAAAAAAAAAv",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-119",
+      "value": "AAAAAAAAAAAAAAAAAAAAAw",
+      "accepted": true
+    },
+    {
+      "id": "base64-tail-120",
+      "value": "AAAAAAAAAAAAAAAAAAAAAx",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-121",
+      "value": "AAAAAAAAAAAAAAAAAAAAAy",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-122",
+      "value": "AAAAAAAAAAAAAAAAAAAAAz",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-48",
+      "value": "AAAAAAAAAAAAAAAAAAAAA0",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-49",
+      "value": "AAAAAAAAAAAAAAAAAAAAA1",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-50",
+      "value": "AAAAAAAAAAAAAAAAAAAAA2",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-51",
+      "value": "AAAAAAAAAAAAAAAAAAAAA3",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-52",
+      "value": "AAAAAAAAAAAAAAAAAAAAA4",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-53",
+      "value": "AAAAAAAAAAAAAAAAAAAAA5",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-54",
+      "value": "AAAAAAAAAAAAAAAAAAAAA6",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-55",
+      "value": "AAAAAAAAAAAAAAAAAAAAA7",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-56",
+      "value": "AAAAAAAAAAAAAAAAAAAAA8",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-57",
+      "value": "AAAAAAAAAAAAAAAAAAAAA9",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-43",
+      "value": "AAAAAAAAAAAAAAAAAAAAA+",
+      "accepted": false
+    },
+    {
+      "id": "base64-tail-47",
+      "value": "AAAAAAAAAAAAAAAAAAAAA/",
+      "accepted": false
+    },
+    {
+      "id": "base64-standard",
+      "value": "+/AAAAAAAAAAAAAAAAAAAQ",
+      "accepted": true
+    },
+    {
+      "id": "base64-urlsafe",
+      "value": "-_AAAAAAAAAAAAAAAAAAAQ",
+      "accepted": true
+    },
+    {
+      "id": "base64-mixed",
+      "value": "+_AAAAAAAAAAAAAAAAAAAQ",
+      "accepted": true
+    },
+    {
+      "id": "base64-invalid-space",
+      "value": " AAAAAAAAAAAAAAAAAAAAA",
+      "accepted": false
+    },
+    {
+      "id": "base64-invalid-tab",
+      "value": "\tAAAAAAAAAAAAAAAAAAAAA",
+      "accepted": false
+    },
+    {
+      "id": "base64-invalid-equals",
+      "value": "=AAAAAAAAAAAAAAAAAAAAA",
+      "accepted": false
+    },
+    {
+      "id": "base64-invalid-unicode",
+      "value": "éAAAAAAAAAAAAAAAAAAAAA",
+      "accepted": false
+    },
+    {
+      "id": "base64-invalid-dot",
+      "value": ".AAAAAAAAAAAAAAAAAAAAA",
+      "accepted": false
+    }
+  ]
+}

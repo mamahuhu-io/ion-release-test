@@ -1,0 +1,2 @@
+# Loopback SSH fixture only; not an application dependency.
+paramiko==5.1.0

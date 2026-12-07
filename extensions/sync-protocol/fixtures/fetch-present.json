@@ -1,0 +1,11 @@
+{
+  "protocol": "ion-vault-sync",
+  "version": 1,
+  "id": "00000000-0000-0000-0000-000000000001",
+  "status": "ok",
+  "result": {
+    "exists": true,
+    "data": "Y2lwaGVydGV4dA==",
+    "revision": "djE="
+  }
+}

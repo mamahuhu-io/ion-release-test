@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "normal",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<d:multistatus xmlns:d=\"DAV:\"><d:response><d:href>/dav/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>",
+      "valid": true
+    },
+    {
+      "id": "namespace-prefix",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<x:multistatus xmlns:x=\"DAV:\"><x:response><x:href>/dav/</x:href><x:propstat><x:prop><x:resourcetype><x:collection/></x:resourcetype></x:prop><x:status>HTTP/1.1 200 OK</x:status></x:propstat></x:response></x:multistatus>",
+      "valid": true
+    },
+    {
+      "id": "comment",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<d:multistatus xmlns:d=\"DAV:\"><!-- benign --><d:response><d:href>/dav/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>",
+      "valid": true
+    },
+    {
+      "id": "cdata",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<d:multistatus xmlns:d=\"DAV:\"><d:response><d:href><![CDATA[/dav/]]></d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>",
+      "valid": true
+    },
+    {
+      "id": "absolute-href",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<d:multistatus xmlns:d=\"DAV:\"><d:response><d:href>https://dav.example.test/dav/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>",
+      "valid": true
+    },
+    {
+      "id": "wrong-origin",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<d:multistatus xmlns:d=\"DAV:\"><d:response><d:href>https://evil.example.test/dav/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>",
+      "valid": false
+    },
+    {
+      "id": "wrong-path",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<d:multistatus xmlns:d=\"DAV:\"><d:response><d:href>/other/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>",
+      "valid": false
+    },
+    {
+      "id": "query",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<d:multistatus xmlns:d=\"DAV:\"><d:response><d:href>/dav/?x=1</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>",
+      "valid": false
+    },
+    {
+      "id": "duplicate-href",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<d:multistatus xmlns:d=\"DAV:\"><d:response><d:href>/dav/</d:href><d:href>/dav/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>",
+      "valid": false
+    },
+    {
+      "id": "wrong-root",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<d:wrong xmlns:d=\"DAV:\"><d:response><d:href>/dav/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:wrong>",
+      "valid": false
+    },
+    {
+      "id": "wrong-namespace",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<d:multistatus xmlns:d=\"urn:wrong\"><d:response><d:href>/dav/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>",
+      "valid": false
+    },
+    {
+      "id": "non-success",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<d:multistatus xmlns:d=\"DAV:\"><d:response><d:href>/dav/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 404 Missing</d:status></d:propstat></d:response></d:multistatus>",
+      "valid": false
+    },
+    {
+      "id": "not-collection",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<d:multistatus xmlns:d=\"DAV:\"><d:response><d:href>/dav/</d:href><d:propstat><d:prop><d:resourcetype></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>",
+      "valid": false
+    },
+    {
+      "id": "doctype",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<!DOCTYPE x><d:multistatus xmlns:d=\"DAV:\"><d:response><d:href>/dav/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>",
+      "valid": false
+    },
+    {
+      "id": "entity",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<!DOCTYPE x [<!ENTITY ext SYSTEM \"file:///etc/passwd\">]><d:multistatus xmlns:d=\"DAV:\"><d:response><d:href>&ext;</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>",
+      "valid": false
+    },
+    {
+      "id": "invalid-entity",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<d:multistatus xmlns:d=\"DAV:\"><d:response><d:href>&missing;</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>",
+      "valid": false
+    },
+    {
+      "id": "utf16-declaration",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-16\"?><d:multistatus xmlns:d=\"DAV:\"><d:response><d:href>/dav/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>",
+      "valid": false
+    },
+    {
+      "id": "malformed",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<d:multistatus xmlns:d=\"DAV:\"><d:response><d:href>/dav/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus",
+      "valid": false
+    },
+    {
+      "id": "two-responses",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<d:multistatus xmlns:d=\"DAV:\"><d:response><d:href>/dav/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response><d:response><d:href>/dav/</d:href></d:response></d:multistatus>",
+      "valid": false
+    },
+    {
+      "id": "nested-response",
+      "url": "https://dav.example.test/dav/",
+      "xml": "<d:multistatus xmlns:d=\"DAV:\"><d:wrapper><d:response><d:href>/dav/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:wrapper></d:multistatus>",
+      "valid": false
+    }
+  ]
+}

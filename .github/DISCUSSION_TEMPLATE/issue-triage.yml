@@ -1,0 +1,32 @@
+title: "Ion: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report Ion behavior here. Remove credentials and private data from logs.
+        Read CONTRIBUTING.md in this repository before submitting.
+  - type: textarea
+    id: version
+    attributes:
+      label: Ion version and platform
+      description: Include `ion +version`, operating system and architecture.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal configuration and relevant commands.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Ion logs
+      description: Redact sensitive data before sharing.

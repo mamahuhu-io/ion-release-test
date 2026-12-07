@@ -1,0 +1,62 @@
+*~
+.*.swp
+.swp
+*.log
+.DS_Store
+.vscode/
+.direnv/
+.envrc.local
+.flatpak-builder/
+zig-cache/
+.zig-cache/
+zig-pkg/
+zig-out/
+/build.zig.zon.bak
+/a.out
+build-cmake/
+CMakeCache.txt
+CMakeFiles/
+/result*
+/.nixos-test-history
+example/*.wasm
+test/ghostty
+test/cases/**/*.actual.png
+flatpak/builddir/
+flatpak/repo/
+
+glad.zip
+/Box_test.ppm
+/Box_test_diff.ppm
+/ghostty.qcow2
+
+vgcore.*
+
+# Local profiling, Python bytecode, and misplaced Xcode index output.
+*.profraw
+__pycache__/
+/macos/Ghostty.xcodeproj/-I/
+
+# Local-only internal docs, assets, and tooling kept out of the public tree.
+# Files remain on disk for local development; only the public subset is tracked.
+/internal/
+
+# Local build-system scratch directory.
+/.build/
+
+# Keep pre-move local artifacts out of Git after retiring the standalone plugin.
+/extensions/webdav-sync/.build/
+/extensions/webdav-sync/dist/
+
+/sprite_face_test*
+
+# Local credentials and signing material (public test keys must be reviewed explicitly).
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+*.key
+*.pem

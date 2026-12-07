@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../windows/Ion.App/ReleaseUpdate.cs" Link="ReleaseUpdate.cs" />
+    <Compile Include="../../windows/Ion.App/UpdateArchive.cs" Link="UpdateArchive.cs" />
+    <Compile Include="../../windows/Ion.App/UpdateHandoff.cs" Link="UpdateHandoff.cs" />
+    <Compile Include="../../windows/Ion.App/ReleaseArtifact.cs" Link="ReleaseArtifact.cs" />
+  </ItemGroup>
+</Project>

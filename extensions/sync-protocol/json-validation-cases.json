@@ -1,0 +1,87 @@
+[
+  {
+    "name": "empty-object",
+    "json": "{}",
+    "valid": true
+  },
+  {
+    "name": "unicode-and-escapes",
+    "json": "{\"name\":\"中文😀\",\"escaped\":\"\\u0061\"}",
+    "valid": true
+  },
+  {
+    "name": "nested-integers",
+    "json": "{\"items\":[null,true,false,-9223372036854775808,9223372036854775807]}",
+    "valid": true
+  },
+  {
+    "name": "duplicate",
+    "json": "{\"id\":1,\"id\":2}",
+    "valid": false
+  },
+  {
+    "name": "escaped-duplicate",
+    "json": "{\"id\":1,\"\\u0069d\":2}",
+    "valid": false
+  },
+  {
+    "name": "trailing",
+    "json": "{} {}",
+    "valid": false
+  },
+  {
+    "name": "fraction",
+    "json": "{\"v\":1.5}",
+    "valid": false
+  },
+  {
+    "name": "exponent",
+    "json": "{\"v\":1e2}",
+    "valid": false
+  },
+  {
+    "name": "leading-zero",
+    "json": "{\"v\":01}",
+    "valid": false
+  },
+  {
+    "name": "plus-integer",
+    "json": "{\"v\":+1}",
+    "valid": false
+  },
+  {
+    "name": "integer-overflow",
+    "json": "{\"v\":9223372036854775808}",
+    "valid": false
+  },
+  {
+    "name": "bad-escape",
+    "json": "{\"v\":\"\\q\"}",
+    "valid": false
+  },
+  {
+    "name": "control-in-string",
+    "json": "{\"v\":\"a\nb\"}",
+    "valid": false
+  },
+  {
+    "name": "too-deep",
+    "json": "[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]",
+    "valid": false
+  },
+  {
+    "name": "too-many-fields",
+    "json": "{\"0\": 0, \"1\": 1, \"2\": 2, \"3\": 3, \"4\": 4, \"5\": 5, \"6\": 6, \"7\": 7, \"8\": 8, \"9\": 9, \"10\": 10, \"11\": 11, \"12\": 12, \"13\": 13, \"14\": 14, \"15\": 15, \"16\": 16}",
+    "valid": false
+  },
+  {
+    "name": "too-many-array-items",
+    "json": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64]",
+    "valid": false
+  },
+  {
+    "name": "invalid-utf8",
+    "bytes_base64": "eyJ2Ijoi/yJ9",
+    "valid": false
+  }
+]

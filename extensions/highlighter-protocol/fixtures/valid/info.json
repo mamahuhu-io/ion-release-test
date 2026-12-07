@@ -1,0 +1,140 @@
+{
+  "protocol": 1,
+  "extension_id": "io.mamahuhu.ion.text-highlighter",
+  "name": "Ion Text Highlighter",
+  "version": "0.3.0",
+  "languages": [
+    {
+      "id": "python",
+      "name": "Python",
+      "extensions": [
+        "py",
+        "pyi",
+        "pyw"
+      ],
+      "filenames": [
+        "SConstruct",
+        "SConscript"
+      ],
+      "content_detection": true
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "extensions": [
+        "java"
+      ],
+      "filenames": [],
+      "content_detection": false
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "extensions": [
+        "rs"
+      ],
+      "filenames": [],
+      "content_detection": false
+    },
+    {
+      "id": "html",
+      "name": "HTML",
+      "extensions": [
+        "html",
+        "htm"
+      ],
+      "filenames": [],
+      "content_detection": false
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "extensions": [
+        "css"
+      ],
+      "filenames": [],
+      "content_detection": false
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript / JSX",
+      "extensions": [
+        "js",
+        "mjs",
+        "cjs",
+        "jsx"
+      ],
+      "filenames": [],
+      "content_detection": false
+    },
+    {
+      "id": "json",
+      "name": "JSON",
+      "extensions": [
+        "json"
+      ],
+      "filenames": [],
+      "content_detection": false
+    },
+    {
+      "id": "bash",
+      "name": "Bash / sh",
+      "extensions": [
+        "sh",
+        "bash"
+      ],
+      "filenames": [
+        ".bashrc",
+        ".bash_profile",
+        ".profile"
+      ],
+      "content_detection": true
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "extensions": [
+        "ts",
+        "mts",
+        "cts"
+      ],
+      "filenames": [],
+      "content_detection": false
+    },
+    {
+      "id": "tsx",
+      "name": "TSX",
+      "extensions": [
+        "tsx"
+      ],
+      "filenames": [],
+      "content_detection": false
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "extensions": [
+        "go"
+      ],
+      "filenames": [],
+      "content_detection": false
+    }
+  ],
+  "roles": [
+    "keyword",
+    "string",
+    "number",
+    "comment",
+    "property",
+    "function",
+    "type",
+    "tag"
+  ],
+  "limits": {
+    "text_bytes": 524288,
+    "request_bytes": 4194304,
+    "response_bytes": 8388608,
+    "spans": 40000,
+    "budget_ms": 500
+  }
+}

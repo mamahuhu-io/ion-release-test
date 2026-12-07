@@ -1,0 +1,194 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Home from "../components/Home.astro";
+import Overview from "../components/Overview.astro";
+import { href, labels, languages, type Locale } from "../data/site";
+
+export async function getStaticPaths() {
+  const content = await getCollection("pages");
+  const staticRoutes = [
+    "",
+    "download",
+    "docs",
+    "docs/release-notes",
+    "support",
+  ];
+  return languages.flatMap((locale) => [
+    ...staticRoutes.map((route) => ({
+      params: { path: href(locale, route).slice(1) || undefined },
+      props: { locale, route, entry: undefined },
+    })),
+    ...content
+      .filter((p) => p.data.locale === locale)
+      .map((entry) => ({
+        params: { path: href(locale, entry.data.route).slice(1) },
+        props: { locale, route: entry.data.route, entry },
+      })),
+  ]);
+}
+const { locale, route, entry } = Astro.props;
+const lang = locale as Locale;
+const zh = lang === "zh";
+const pages = await getCollection("pages");
+const names: Record<string, string> = {
+  "": zh ? "终端与 SSH 工作空间" : "A terminal and SSH workspace",
+  download: zh ? "获取 Ion" : "Get Ion",
+  docs: zh ? "使用文档" : "Documentation",
+  "docs/release-notes": zh ? "版本记录" : "Release notes",
+  support: zh ? "支持中心" : "Support",
+};
+const descriptions: Record<string, string> = {
+  "": zh
+    ? "在 Mac 和 Windows 上使用本地终端、SSH 和 SFTP，在 iPhone 和 iPad 上连接远程主机。"
+    : "Use your local shell, SSH, and SFTP on Mac and Windows, and connect to remote hosts from iPhone and iPad.",
+  download: zh
+    ? "查看 Ion 的 macOS、Windows、iPhone 和 iPad 获取方式与使用指南。"
+    : "Get Ion for macOS, Windows, iPhone, and iPad, and find the setup guide for your device.",
+  docs: zh
+    ? "Ion 入门、SSH 保险库、远程文件和 保险库同步指南。"
+    : "Guides to getting started, SSH vaults, remote files, and vault sync.",
+  "docs/release-notes": zh
+    ? "查看 Ion 的功能变化、修复和使用说明。"
+    : "See what changed in Ion, including features, fixes, and usage notes.",
+  support: zh
+    ? "Ion 常见问题、反馈方式和隐私支持。"
+    : "Common questions, feedback, and privacy support for Ion.",
+};
+const title = entry?.data.title ?? names[route];
+const description = entry?.data.description ?? descriptions[route];
+const section =
+  entry?.data.section ?? (route === "docs/release-notes" ? "releases" : route);
+const rendered = entry ? await render(entry) : undefined;
+const Content = rendered?.Content;
+const headings = (rendered?.headings ?? []).filter((h) => h.depth === 2);
+const sectionLabel =
+  section === "docs"
+    ? labels[lang].docs
+    : section === "privacy"
+      ? labels[lang].privacy
+      : section === "releases"
+        ? labels[lang].releases
+        : labels[lang].openSource;
+const sectionHref =
+  section === "docs"
+    ? href(lang, "docs")
+    : section === "releases"
+      ? href(lang, "docs/release-notes")
+      : undefined;
+---
+
+<Base
+  locale={lang}
+  title={title}
+  description={description}
+  path={route}
+  section={section}
+>
+  {route === "" ? (
+    <Home locale={lang} />
+  ) : entry && Content ? (
+    <>
+      <div class="article-heading wrap">
+        <>
+          <p class="breadcrumb">
+            <a href={href(lang)}>Ion</a>
+            <span class="sep" aria-hidden="true">
+              /
+            </span>
+            {sectionHref ? (
+              <a href={sectionHref}>{sectionLabel}</a>
+            ) : (
+              <span>{sectionLabel}</span>
+            )}
+          </p>
+          <h1>{title}</h1>
+          <p class="article-lede">{description}</p>
+        </>
+      </div>
+      <div class="article-layout wrap">
+        <>
+          <aside class="article-sidebar">
+            <details class="article-navigation" open>
+              <summary>{zh ? "浏览目录" : "Browse contents"}</summary>
+              <div class="sidebar-links">
+                {section === "docs" ? (
+                  <>
+                    <p class="sidebar-label">{zh ? "使用指南" : "GUIDES"}</p>
+                    {pages
+                      .filter(
+                        (p) =>
+                          p.data.locale === lang && p.data.section === "docs",
+                      )
+                      .sort((a, b) => a.data.order - b.data.order)
+                      .map((p) => (
+                        <a
+                          href={href(lang, p.data.route)}
+                          aria-current={
+                            p.data.route === route ? "page" : undefined
+                          }
+                        >
+                          {p.data.title}
+                        </a>
+                      ))}
+                  </>
+                ) : (
+                  <>
+                    <p class="sidebar-label">
+                      {zh ? "本页内容" : "ON THIS PAGE"}
+                    </p>
+                    {headings.map((h) => (
+                      <a href={`#${h.slug}`}>{h.text}</a>
+                    ))}
+                  </>
+                )}
+                <a class="sidebar-help" href={href(lang, "support")}>
+                  {zh ? "需要帮助？" : "Need help?"} ↗
+                </a>
+              </div>
+            </details>
+          </aside>
+          <article class="prose">
+            <Content />
+            {section === "privacy" && (
+              <section class="notice website-privacy">
+                <h2 id="optional-extensions">
+                  {zh ? "可选本地扩展" : "Optional local extensions"}
+                </h2>
+                <p>
+                  {zh
+                    ? "macOS 用户可主动选择、信任并启用文本高亮或保险库同步扩展。高亮扩展接收基本文件名与预览文本；同步扩展通过协议接收加密载荷和必要的服务凭据，不接收保险库解密密钥或明文连接。自定义程序以当前用户权限运行，协议边界不是系统沙箱，其自身行为需要由使用者核验。"
+                    : "On macOS, you can explicitly select, trust, and enable a highlighter or vault sync extension. Highlighters receive a base filename and preview text. Sync extensions receive encrypted payloads and necessary service credentials through the protocol, not vault decryption keys or plaintext connections. Custom programs run with your user permissions; the protocol boundary is not a system sandbox, and their own behavior requires your review."}
+                </p>
+                <a href={href(lang, "docs/extensions")}>
+                  {zh
+                    ? "查看扩展的数据范围与信任说明"
+                    : "Read extension data and trust details"}
+                </a>
+              </section>
+            )}
+            {section === "privacy" && (
+              <section class="notice website-privacy">
+                <h2 id="website-data">{zh ? "网站数据" : "Website data"}</h2>
+                <p>
+                  {zh
+                    ? "Ion 网站使用浏览器本地存储保留外观偏好。页面未接入站点分析、广告、远程字体、表单或跟踪 Cookie。"
+                    : "The Ion website stores your appearance preference in your browser. Pages do not include website analytics, advertising, remote fonts, forms, or tracking cookies."}
+                </p>
+              </section>
+            )}
+            <div class="article-bottom">
+              <>
+                <a href={href(lang, "support")}>
+                  {zh ? "反馈文档问题" : "Report a documentation issue"} ↗
+                </a>
+              </>
+            </div>
+          </article>
+        </>
+      </div>
+    </>
+  ) : (
+    <Overview locale={lang} route={route} pages={pages} />
+  )}
+</Base>

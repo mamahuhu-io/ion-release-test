@@ -1,0 +1,11 @@
+[
+ {"Path":"/Users/alice/Projects/Ion","Home":"/Users/alice","Expected":"Ion"},
+ {"Path":"/Users/alice","Home":"/Users/alice","Expected":"~"},
+ {"Path":"/","Expected":"/"},
+ {"Path":"/work/Ion/","Job":"/usr/bin/vim file.txt","Expected":"Ion · vim"},
+ {"Path":"/srv/backend","Remote":"prod-api","Job":"codex --private","Expected":"prod-api: backend · codex"},
+ {"Remote":"prod-api","Expected":"prod-api"},
+ {"Job":"ssh","Expected":"ssh"},
+ {"Path":"/work/中文项目","Job":"vim","Expected":"中文项目 · vim"},
+ {"Expected":"Ion"}
+]

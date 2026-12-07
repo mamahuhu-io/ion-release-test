@@ -1,0 +1,16 @@
+/* Ion UI translation. Preserve positional placeholders and technical identifiers. */
+"NSAppleEventsUsageDescription" = "Un programme exécuté dans Ion souhaite utiliser AppleScript.";
+"NSAudioCaptureUsageDescription" = "Un programme exécuté dans Ion souhaite accéder à l'audio de votre système.";
+"NSBluetoothAlwaysUsageDescription" = "Un programme exécuté dans Ion souhaite utiliser Bluetooth.";
+"NSCalendarsUsageDescription" = "Un programme exécuté dans Ion souhaite accéder à votre calendrier.";
+"NSCameraUsageDescription" = "Un programme exécuté dans Ion souhaite utiliser la caméra.";
+"NSContactsUsageDescription" = "Un programme exécuté dans Ion souhaite accéder à vos contacts.";
+"NSLocalNetworkUsageDescription" = "Ion souhaite accéder au réseau local pour les programmes du terminal et les connexions SSH.";
+"NSLocationUsageDescription" = "Un programme exécuté dans Ion souhaite accéder à vos informations de localisation.";
+"NSMicrophoneUsageDescription" = "Un programme exécuté dans Ion souhaite utiliser votre microphone.";
+"NSMotionUsageDescription" = "Un programme exécuté dans Ion souhaite accéder aux données de mouvement.";
+"NSPhotoLibraryUsageDescription" = "Un programme exécuté dans Ion souhaite accéder à votre photothèque.";
+"NSRemindersUsageDescription" = "Un programme exécuté dans Ion souhaite accéder à vos rappels.";
+"NSSpeechRecognitionUsageDescription" = "Un programme exécuté dans Ion souhaite utiliser la reconnaissance vocale.";
+"NSSystemAdministrationUsageDescription" = "Un programme exécuté dans Ion nécessite des privilèges élevés.";
+"NSFaceIDUsageDescription" = "Déverrouillez votre coffre SSH local dans Ion.";

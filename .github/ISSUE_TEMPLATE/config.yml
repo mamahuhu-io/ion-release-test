@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ion documentation and help
+    url: https://ion.mamahuhu.io/docs
+    about: Ion configuration, development and product documentation.

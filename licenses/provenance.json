@@ -1,0 +1,273 @@
+{
+  "format": "ion-license-snapshots",
+  "version": 1,
+  "scope": "Exact source-license snapshots; not a complete binary redistribution audit.",
+  "files": [
+    {
+      "component": "sparkle",
+      "path": "licenses/sparkle/LICENSE",
+      "source": {
+        "manifest": "macos/Ghostty.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "revision": "ac2def288cbff5cfc7df3ffef6abdf45b72bcb0a",
+        "path": "LICENSE"
+      },
+      "sha256": "389a4e4e9a32f059775b13a06e25a591445ba229d2838d26dd3e7c0c45127cfe"
+    },
+    {
+      "component": "libxml2",
+      "path": "licenses/libxml2/Copyright",
+      "source": {
+        "manifest": "ion-core/scripts/build-webdav.py",
+        "version": "2.15.4",
+        "path": "Copyright"
+      },
+      "sha256": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626"
+    },
+    {
+      "component": "uucode",
+      "path": "licenses/zig/uucode/uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0/LICENSE.md",
+      "source": {
+        "manifest": "build.zig.zon",
+        "dependency": "uucode",
+        "zig_hash": "uucode-0.2.0-ZZjBPoGFVgCiflJNFc6Io8xzC67B6PA5bUkk4LT0kCxg",
+        "path": "uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0/LICENSE.md"
+      },
+      "sha256": "312e901e142be2477b4ca859e9311f9e3f80d33372991759b7921c1893605f33"
+    },
+    {
+      "component": "nerd_fonts_symbols_only",
+      "path": "licenses/zig/nerd_fonts_symbols_only/LICENSE",
+      "source": {
+        "manifest": "build.zig.zon",
+        "dependency": "nerd_fonts_symbols_only",
+        "zig_hash": "N-V-__8AAMVLTABmYkLqhZPLXnMl-KyN38R8UVYqGrxqO26s",
+        "path": "LICENSE"
+      },
+      "sha256": "84a7a98c82140fb12c37fe42b93805baa16024cb3e5acc599b7ffe612c55d847"
+    },
+    {
+      "component": "breakpad",
+      "path": "licenses/zig/breakpad/LICENSE",
+      "source": {
+        "manifest": "pkg/breakpad/build.zig.zon",
+        "dependency": "breakpad",
+        "zig_hash": "N-V-__8AALw2uwF_03u4JRkZwRLc3Y9hakkYV7NKRR9-RIZJ",
+        "path": "LICENSE"
+      },
+      "sha256": "69b3d80c19a460e09716910d54d1ada5d800716e2b73751bebac44352590f646"
+    },
+    {
+      "component": "imgui",
+      "path": "licenses/zig/imgui/LICENSE.txt",
+      "source": {
+        "manifest": "pkg/dcimgui/build.zig.zon",
+        "dependency": "imgui",
+        "zig_hash": "N-V-__8AAEbOfQBnvcFcCX2W5z7tDaN8vaNZGamEQtNOe0UI",
+        "path": "LICENSE.txt"
+      },
+      "sha256": "c80c5789748d955c4a650562baa0d750494e2c7128c2ca66aaebe2e3c4e198bf"
+    },
+    {
+      "component": "freetype",
+      "path": "licenses/zig/freetype/LICENSE.TXT",
+      "source": {
+        "manifest": "pkg/freetype/build.zig.zon",
+        "dependency": "freetype",
+        "zig_hash": "N-V-__8AAKLKpwC4H27Ps_0iL3bPkQb-z6ZVSrB-x_3EEkub",
+        "path": "LICENSE.TXT"
+      },
+      "sha256": "2e3bbb7d7c5c396368dd0853a790ec29ce5b8647163dde42a0493fb0d6556b2b"
+    },
+    {
+      "component": "freetype",
+      "path": "licenses/zig/freetype/docs/FTL.TXT",
+      "source": {
+        "manifest": "pkg/freetype/build.zig.zon",
+        "dependency": "freetype",
+        "zig_hash": "N-V-__8AAKLKpwC4H27Ps_0iL3bPkQb-z6ZVSrB-x_3EEkub",
+        "path": "docs/FTL.TXT"
+      },
+      "sha256": "08c135755dd589039470f1fdbb400daaabaaa50d0b366d19cebff4d22986baa1"
+    },
+    {
+      "component": "freetype",
+      "path": "licenses/zig/freetype/docs/GPLv2.TXT",
+      "source": {
+        "manifest": "pkg/freetype/build.zig.zon",
+        "dependency": "freetype",
+        "zig_hash": "N-V-__8AAKLKpwC4H27Ps_0iL3bPkQb-z6ZVSrB-x_3EEkub",
+        "path": "docs/GPLv2.TXT"
+      },
+      "sha256": "c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18"
+    },
+    {
+      "component": "glslang",
+      "path": "licenses/zig/glslang/LICENSE.txt",
+      "source": {
+        "manifest": "pkg/glslang/build.zig.zon",
+        "dependency": "glslang",
+        "zig_hash": "N-V-__8AABzkUgISeKGgXAzgtutgJsZc0-kkeqBBscJgMkvy",
+        "path": "LICENSE.txt"
+      },
+      "sha256": "adb783e734e906d1f46db5df29991dbde84bdb0ceab502ac2febb44fe3c2b5f4"
+    },
+    {
+      "component": "harfbuzz",
+      "path": "licenses/zig/harfbuzz/COPYING",
+      "source": {
+        "manifest": "pkg/harfbuzz/build.zig.zon",
+        "dependency": "harfbuzz",
+        "zig_hash": "N-V-__8AAG02ugUcWec-Ndp-i7JTsJ0dgF8nnJRUInkGLG7G",
+        "path": "COPYING"
+      },
+      "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+    },
+    {
+      "component": "highway",
+      "path": "licenses/zig/highway/LICENSE",
+      "source": {
+        "manifest": "pkg/highway/build.zig.zon",
+        "dependency": "highway",
+        "zig_hash": "N-V-__8AAGmZhABbsPJLfbqrh6JTHsXhY6qCaLAQyx25e0XE",
+        "path": "LICENSE"
+      },
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+    },
+    {
+      "component": "highway",
+      "path": "licenses/zig/highway/LICENSE-BSD3",
+      "source": {
+        "manifest": "pkg/highway/build.zig.zon",
+        "dependency": "highway",
+        "zig_hash": "N-V-__8AAGmZhABbsPJLfbqrh6JTHsXhY6qCaLAQyx25e0XE",
+        "path": "LICENSE-BSD3"
+      },
+      "sha256": "d25e82e26acd42ca3ccc9993622631163425b869b9e16284226d534cff6470f2"
+    },
+    {
+      "component": "gettext",
+      "path": "licenses/zig/gettext/gettext-runtime/COPYING",
+      "source": {
+        "manifest": "pkg/libintl/build.zig.zon",
+        "dependency": "gettext",
+        "zig_hash": "N-V-__8AADcZkgn4cMhTUpIz6mShCKyqqB-NBtf_S2bHaTC-",
+        "path": "gettext-runtime/COPYING"
+      },
+      "sha256": "7ef2cdfe58e0c0460657b6598b49af29d4e03c1e41cbaf0e1da1eb8ad74b95d0"
+    },
+    {
+      "component": "gettext",
+      "path": "licenses/zig/gettext/gettext-runtime/intl/COPYING.LIB",
+      "source": {
+        "manifest": "pkg/libintl/build.zig.zon",
+        "dependency": "gettext",
+        "zig_hash": "N-V-__8AADcZkgn4cMhTUpIz6mShCKyqqB-NBtf_S2bHaTC-",
+        "path": "gettext-runtime/intl/COPYING.LIB"
+      },
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+    },
+    {
+      "component": "libpng",
+      "path": "licenses/zig/libpng/LICENSE",
+      "source": {
+        "manifest": "pkg/libpng/build.zig.zon",
+        "dependency": "libpng",
+        "zig_hash": "N-V-__8AAJrvXQCqAT8Mg9o_tk6m0yf5Fz-gCNEOKLyTSerD",
+        "path": "LICENSE"
+      },
+      "sha256": "7317e078e2d3b5d7ba5a6159e650945153262b44b76f6700f8e9edb261c5143e"
+    },
+    {
+      "component": "oniguruma",
+      "path": "licenses/zig/oniguruma/COPYING",
+      "source": {
+        "manifest": "pkg/oniguruma/build.zig.zon",
+        "dependency": "oniguruma",
+        "zig_hash": "N-V-__8AAHjwMQDBXnLq3Q2QhaivE0kE2aD138vtX2Bq1g7c",
+        "path": "COPYING"
+      },
+      "sha256": "70ba5469ea0bab6e18a32d7009068f996503168d27be57747e08da34337ff26f"
+    },
+    {
+      "component": "sentry",
+      "path": "licenses/zig/sentry/LICENSE",
+      "source": {
+        "manifest": "pkg/sentry/build.zig.zon",
+        "dependency": "sentry",
+        "zig_hash": "N-V-__8AAPlZGwBEa-gxrcypGBZ2R8Bse4JYSfo_ul8i2jlG",
+        "path": "LICENSE"
+      },
+      "sha256": "5ef07a3d95f1f779c1597c0fbaecbb7ba242128ff0587ed1e3214c7ac6154523"
+    },
+    {
+      "component": "spirv_cross",
+      "path": "licenses/zig/spirv_cross/LICENSE",
+      "source": {
+        "manifest": "pkg/spirv-cross/build.zig.zon",
+        "dependency": "spirv_cross",
+        "zig_hash": "N-V-__8AANb6pwD7O1WG6L5nvD_rNMvnSc9Cpg1ijSlTYywv",
+        "path": "LICENSE"
+      },
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "component": "translate_c",
+      "path": "licenses/zig/translate_c/translate-c/LICENSE",
+      "source": {
+        "manifest": "pkg/translate-c/build.zig.zon",
+        "dependency": "translate_c",
+        "zig_hash": "translate_c-2.0.0-Q_BUWltOBwBYABF84EUL208pIFeUIwbBs29FmVBaafN5",
+        "path": "translate-c/LICENSE"
+      },
+      "sha256": "5c537d6853e005298a285d508cff9ac7192cea23576c840d485b2b586a7ff177"
+    },
+    {
+      "component": "pixels",
+      "path": "licenses/zig/pixels/LICENSE",
+      "source": {
+        "manifest": "pkg/wuffs/build.zig.zon",
+        "dependency": "pixels",
+        "zig_hash": "N-V-__8AADYiAAB_80AWnH1AxXC0tql9thT-R-DYO1gBqTLc",
+        "path": "LICENSE"
+      },
+      "sha256": "6a1ee543e5282cd9061881edf462e6fdab181f328da71fc2c9a6950a80e94d01"
+    },
+    {
+      "component": "zlib",
+      "path": "licenses/zig/zlib/LICENSE",
+      "source": {
+        "manifest": "pkg/zlib/build.zig.zon",
+        "dependency": "zlib",
+        "zig_hash": "N-V-__8AAB0eQwD-0MdOEBmz7intriBReIsIDNlukNVoNu6o",
+        "path": "LICENSE"
+      },
+      "sha256": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243"
+    },
+    {
+      "component": "uucode",
+      "path": "licenses/zig/uucode/uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0/licenses/LICENSE_Bjoern_Hoehrmann",
+      "source": {
+        "manifest": "build.zig.zon",
+        "dependency": "uucode",
+        "zig_hash": "uucode-0.2.0-ZZjBPoGFVgCiflJNFc6Io8xzC67B6PA5bUkk4LT0kCxg",
+        "path": "licenses/LICENSE_Bjoern_Hoehrmann",
+        "url": "https://raw.githubusercontent.com/jacobsandlund/uucode/ea62149739404a73c202b48a33bf6dd2af4bd9b0/licenses/LICENSE_Bjoern_Hoehrmann",
+        "revision": "ea62149739404a73c202b48a33bf6dd2af4bd9b0"
+      },
+      "sha256": "de219cece932aad5a817bf763393d8d149d378a15d2ad5320e3331eac07626dd"
+    },
+    {
+      "component": "uucode",
+      "path": "licenses/zig/uucode/uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0/licenses/LICENSE_unicode",
+      "source": {
+        "manifest": "build.zig.zon",
+        "dependency": "uucode",
+        "zig_hash": "uucode-0.2.0-ZZjBPoGFVgCiflJNFc6Io8xzC67B6PA5bUkk4LT0kCxg",
+        "path": "licenses/LICENSE_unicode",
+        "url": "https://raw.githubusercontent.com/jacobsandlund/uucode/ea62149739404a73c202b48a33bf6dd2af4bd9b0/licenses/LICENSE_unicode",
+        "revision": "ea62149739404a73c202b48a33bf6dd2af4bd9b0"
+      },
+      "sha256": "1eda5a3b026870c737b22e8bcd4954338612c790db688242e003f41a4fa95175"
+    }
+  ]
+}

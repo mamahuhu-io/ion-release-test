@@ -1,0 +1,18 @@
+{
+  "protocol": 1,
+  "id": "fixture-1",
+  "status": "ok",
+  "language": "rust",
+  "spans": [
+    {
+      "start": 17,
+      "end": 18,
+      "role": "number"
+    },
+    {
+      "start": 0,
+      "end": 3,
+      "role": "keyword"
+    }
+  ]
+}

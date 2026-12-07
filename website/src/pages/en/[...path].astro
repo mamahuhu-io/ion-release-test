@@ -1,0 +1,40 @@
+---
+import { getCollection } from "astro:content";
+export async function getStaticPaths() {
+  const pages = await getCollection("pages");
+  const routes = new Set([
+    "",
+    "download",
+    "docs",
+    "docs/release-notes",
+    "support",
+    ...pages.filter((p) => p.data.locale === "en").map((p) => p.data.route),
+  ]);
+  return [...routes].map((route) => ({
+    params: { path: route || undefined },
+    props: { destination: route ? `/${route}` : "/" },
+  }));
+}
+const { destination } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting — Ion</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="refresh" content={`0;url=${destination}`} />
+    <link rel="canonical" href={new URL(destination, Astro.site)} />
+    <script is:inline define:vars={{ destination }}>
+      window.location.replace(
+        destination + window.location.search + window.location.hash,
+      );
+    </script>
+  </head>
+  <body>
+    <p>
+      Ion has moved. <a href={destination}>Continue to this page</a>.
+    </p>
+  </body>
+</html>

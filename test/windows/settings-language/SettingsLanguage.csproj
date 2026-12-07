@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../windows/Ion.Platform/Settings*.cs" Link="Platform/%(Filename)%(Extension)" />
+    <Compile Include="../../../windows/Ion.Platform/UILanguage.cs" Link="Platform/UILanguage.cs" />
+    <Compile Include="../../../windows/Ion.Platform/TerminalPreferences.cs" Link="Platform/TerminalPreferences.cs" />
+    <Compile Include="../../../windows/Ion.Platform/TerminalThemes.cs" Link="Platform/TerminalThemes.cs" />
+    <Compile Include="../../../windows/Ion.Platform/LocalShell.cs" Link="Platform/LocalShell.cs" />
+    <Compile Include="../../../windows/Ion.Tests/SettingsLanguageDefaultsChecks.cs" Link="SettingsLanguageDefaultsChecks.cs" />
+    <EmbeddedResource Include="../../../windows/Ion.Platform/Resources/themes.json" LogicalName="Ion.Platform.Resources.themes.json" />
+    <EmbeddedResource Include="../../../windows/Ion.Platform/Resources/Localization/*.json" LogicalName="Ion.Platform.Resources.Localization.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

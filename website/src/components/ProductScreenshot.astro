@@ -1,0 +1,104 @@
+---
+import type { Locale } from "../data/site";
+interface Props {
+  locale: Locale;
+  name: string;
+  darkName?: string;
+  width: number;
+  height: number;
+  title: string;
+  eager?: boolean;
+}
+const {
+  locale,
+  name,
+  darkName,
+  width,
+  height,
+  title,
+  eager = false,
+} = Astro.props;
+const src = `/screenshots/${name}.png`;
+---
+
+<figure class="product-screenshot">
+  <a
+    class:list={["screenshot-image", { "screenshot-light": !!darkName }]}
+    href={src}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`${title} · ${locale === "zh" ? "新标签页查看原图" : "Open full-size image in a new tab"}`}
+  >
+    <img
+      src={src}
+      alt={title}
+      width={width}
+      height={height}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+  </a>
+  {darkName && (
+    <a
+      class="screenshot-image screenshot-dark"
+      href={`/screenshots/${darkName}.png`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${title} · ${locale === "zh" ? "新标签页查看原图" : "Open full-size image in a new tab"}`}
+    >
+      <img
+        src={`/screenshots/${darkName}.png`}
+        alt={title}
+        width={width}
+        height={height}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+      />
+    </a>
+  )}
+  <figcaption>
+    {title} · {locale === "zh" ? "点击查看原图" : "Open full size"}
+  </figcaption>
+</figure>
+<style>
+  .product-screenshot {
+    margin: 24px 0;
+    min-width: 0;
+    width: 100%;
+  }
+  .screenshot-image {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+    margin-top: 12px;
+  }
+  .screenshot-dark {
+    display: none;
+  }
+  :global(:root[data-theme="dark"]) .screenshot-light {
+    display: none;
+  }
+  :global(:root[data-theme="dark"]) .screenshot-dark {
+    display: block;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme])) .screenshot-light {
+      display: none;
+    }
+    :global(:root:not([data-theme])) .screenshot-dark {
+      display: block;
+    }
+  }
+</style>

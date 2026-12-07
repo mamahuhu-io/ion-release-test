@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ion prototype scenes</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #000;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .scene {
+        position: relative;
+        width: var(--w);
+        height: var(--h);
+        overflow: hidden;
+        background: var(--terminal);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --mono:
+          ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      .scene[data-theme="light"] {
+        --chrome: #f2f4ef;
+        --sidebar: #ecefe9;
+        --terminal: #fbfcf9;
+        --panel: #f5f8f3;
+        --field: #ffffff;
+        --line: rgba(12, 20, 16, 0.1);
+        --line-strong: rgba(12, 20, 16, 0.18);
+        --text: #1a211d;
+        --dim: #66736d;
+        --faint: #98a29c;
+        --green: #087a55;
+        --green-soft: #ddf3e7;
+        --sel: #e1f1e8;
+        --blue: #2f6f9f;
+        --yellow: #a06a12;
+        --red: #b5462f;
+        --shadow: rgba(20, 32, 25, 0.18);
+      }
+      .scene[data-theme="dark"] {
+        --chrome: #111a16;
+        --sidebar: #0e1613;
+        --terminal: #0a100d;
+        --panel: #0d1512;
+        --field: #0a110e;
+        --line: rgba(255, 255, 255, 0.09);
+        --line-strong: rgba(255, 255, 255, 0.18);
+        --text: #d9e6df;
+        --dim: #8fa29a;
+        --faint: #6f817a;
+        --green: #5ef0b6;
+        --green-soft: rgba(94, 240, 182, 0.14);
+        --sel: rgba(94, 240, 182, 0.1);
+        --blue: #7fc8e8;
+        --yellow: #e0b25c;
+        --red: #ff7b72;
+        --shadow: rgba(0, 0, 0, 0.55);
+      }
+
+      .win {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--line);
+        background: var(--terminal);
+        color: var(--text);
+      }
+      .titlebar {
+        flex: none;
+        height: 46px;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 12px;
+        padding: 0 16px;
+        background: var(--chrome);
+        border-bottom: 1px solid var(--line);
+        font-size: 12.5px;
+      }
+      .lights {
+        display: flex;
+        gap: 7px;
+      }
+      .lights i {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #ff5f57;
+      }
+      .lights i:nth-child(2) {
+        background: #febc2e;
+      }
+      .lights i:nth-child(3) {
+        background: #28c840;
+      }
+      .wintitle {
+        color: var(--text);
+        font-weight: 500;
+      }
+      .winright {
+        justify-self: end;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font: 500 10.5px var(--mono);
+        color: var(--dim);
+      }
+      .conn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--green);
+      }
+      .conn i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+      .winright svg {
+        color: var(--dim);
+      }
+
+      .appbody {
+        flex: 1;
+        display: grid;
+        min-height: 0;
+      }
+      .sidebar {
+        background: var(--sidebar);
+        border-right: 1px solid var(--line);
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .sb-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      .count {
+        font: 500 9.5px var(--mono);
+        color: var(--dim);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 2px 7px;
+      }
+      .search {
+        margin-top: 9px;
+        height: 28px;
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 8px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: var(--field);
+        color: var(--faint);
+        font-size: 11px;
+      }
+      .seg {
+        margin-top: 8px;
+        height: 24px;
+        flex: none;
+        display: flex;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        overflow: hidden;
+        font-size: 10px;
+        color: var(--dim);
+      }
+      .seg span {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .seg .on {
+        background: var(--sel);
+        color: var(--green);
+        font-weight: 600;
+      }
+      .group {
+        margin-top: 8px;
+        height: 24px;
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 8px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--field);
+        font-size: 10.5px;
+        color: var(--dim);
+      }
+      .list {
+        margin-top: 4px;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .hg {
+        margin: 10px 6px 3px;
+        font: 600 9px var(--mono);
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--faint);
+      }
+      .host {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 7px;
+        border-radius: 7px;
+        margin-top: 1px;
+      }
+      .host .ico {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        color: var(--dim);
+      }
+      .host b {
+        display: block;
+        font-size: 11.5px;
+        font-weight: 550;
+        line-height: 1.3;
+      }
+      .host small {
+        display: block;
+        font: 400 9px var(--mono);
+        color: var(--faint);
+        line-height: 1.4;
+      }
+      .host .star {
+        margin-left: auto;
+        color: var(--faint);
+      }
+      .host.on {
+        background: var(--sel);
+      }
+      .host.on b {
+        color: var(--green);
+      }
+      .host.on .ico {
+        color: var(--green);
+        border-color: var(--green);
+      }
+      .host.on .star {
+        color: var(--green);
+      }
+      .sb-foot {
+        margin-top: auto;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font: 500 9.5px var(--mono);
+        color: var(--dim);
+      }
+      .sb-foot .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+
+      .terminal {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        background: var(--terminal);
+      }
+      .tabs {
+        flex: none;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 0 12px;
+        border-bottom: 1px solid var(--line);
+        font-size: 10.5px;
+        color: var(--dim);
+      }
+      .tab {
+        height: 34px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 0 10px;
+        border-bottom: 2px solid transparent;
+      }
+      .tab.on {
+        color: var(--text);
+        border-bottom-color: var(--green);
+      }
+      .tab .live {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+      .tab .plus {
+        color: var(--faint);
+        font-size: 13px;
+        padding-left: 4px;
+      }
+      .tabs .right {
+        margin-left: auto;
+        font: 500 9.5px var(--mono);
+        color: var(--faint);
+      }
+      .term {
+        flex: 1;
+        padding: 14px 20px;
+        font: 400 12.5px / 1.74 var(--mono);
+        overflow: hidden;
+      }
+      .term p {
+        margin: 0;
+        white-space: pre;
+      }
+      .prompt {
+        color: var(--green);
+      }
+      .path {
+        color: var(--blue);
+      }
+      .sym {
+        color: var(--dim);
+      }
+      .cmd {
+        color: var(--text);
+      }
+      .dim {
+        color: var(--dim);
+      }
+      .faint {
+        color: var(--faint);
+      }
+      .ok {
+        color: var(--green);
+      }
+      .warn {
+        color: var(--yellow);
+      }
+      .err {
+        color: var(--red);
+      }
+      .term .gap {
+        height: 10px;
+      }
+      .cursor {
+        display: inline-block;
+        width: 7px;
+        height: 14px;
+        background: var(--green);
+        vertical-align: -2px;
+      }
+
+      .sftp {
+        background: var(--panel);
+        border-left: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .pane-head {
+        flex: none;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
+        border-bottom: 1px solid var(--line);
+        font-size: 11px;
+        font-weight: 550;
+      }
+      .pane-tag {
+        font: 500 8.5px var(--mono);
+        letter-spacing: 0.1em;
+        color: var(--dim);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 2px 6px;
+      }
+      .sftp-path {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 8px 10px 4px;
+        padding: 5px 8px;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        background: var(--field);
+        font: 500 9.5px var(--mono);
+        color: var(--dim);
+      }
+      .filerows {
+        padding: 4px 6px;
+      }
+      .frow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 7px;
+        border-radius: 5px;
+        font: 400 10.5px var(--mono);
+      }
+      .frow svg {
+        color: var(--faint);
+        flex: none;
+      }
+      .frow.on {
+        background: var(--sel);
+      }
+      .frow.on svg {
+        color: var(--green);
+      }
+      .frow .size {
+        margin-left: auto;
+        font-size: 9px;
+        color: var(--faint);
+      }
+      .transfer {
+        margin: auto 10px 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+        font: 400 9.5px var(--mono);
+        color: var(--dim);
+      }
+      .transfer .trow {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        color: var(--text);
+      }
+      .tbar {
+        height: 3px;
+        margin: 6px 0 4px;
+        border-radius: 999px;
+        background: var(--line);
+        overflow: hidden;
+      }
+      .tbar i {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: var(--green);
+      }
+      .follow {
+        margin: 0 12px 10px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font: 500 9px var(--mono);
+        color: var(--green);
+      }
+      .statusbar {
+        flex: none;
+        height: 26px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 14px;
+        border-top: 1px solid var(--line);
+        background: var(--chrome);
+        font: 500 9px var(--mono);
+        color: var(--dim);
+      }
+      .statusbar .right {
+        margin-left: auto;
+        color: var(--faint);
+      }
+
+      /* Settings window */
+      .settings {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        background: var(--chrome);
+        color: var(--text);
+        border: 1px solid var(--line);
+      }
+      .settings .titlebar {
+        grid-template-columns: 1fr auto 1fr;
+      }
+      .sbody {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 176px minmax(0, 1fr);
+        min-height: 0;
+      }
+      .stabs {
+        border-right: 1px solid var(--line);
+        background: var(--sidebar);
+        padding: 12px 9px;
+        font-size: 11px;
+      }
+      .stab {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 9px;
+        border-radius: 6px;
+        color: var(--dim);
+        margin-bottom: 2px;
+      }
+      .stab.on {
+        background: var(--sel);
+        color: var(--text);
+      }
+      .stab svg {
+        color: var(--faint);
+      }
+      .stab.on svg {
+        color: var(--green);
+      }
+      .smain {
+        padding: 18px 22px;
+        background: var(--terminal);
+        overflow: hidden;
+      }
+      .smain h2 {
+        margin: 0;
+        font-size: 13.5px;
+        font-weight: 600;
+      }
+      .smain .sub {
+        margin-top: 3px;
+        font-size: 10.5px;
+        color: var(--dim);
+        line-height: 1.5;
+      }
+      .sect {
+        margin-top: 16px;
+      }
+      .sect-label {
+        font: 600 8.5px var(--mono);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--faint);
+        margin-bottom: 6px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        padding: 10px 12px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .row + .row {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+      }
+      .row .label {
+        font-size: 11px;
+        font-weight: 500;
+      }
+      .row .desc {
+        font-size: 9.5px;
+        color: var(--dim);
+        margin-top: 2px;
+      }
+      .row .right,
+      .ext-row .right {
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+      }
+      .toggle {
+        display: inline-block;
+        flex: none;
+        width: 26px;
+        height: 15px;
+        border-radius: 999px;
+        background: var(--line-strong);
+        position: relative;
+      }
+      .toggle::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--panel);
+      }
+      .toggle.on {
+        background: var(--green);
+      }
+      .toggle.on::after {
+        left: auto;
+        right: 2px;
+        background: var(--terminal);
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 26px;
+        margin-top: 6px;
+        padding: 0 8px;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        background: var(--field);
+        font: 400 10px var(--mono);
+        color: var(--text);
+      }
+      .field .ph {
+        color: var(--faint);
+      }
+      .field .key {
+        color: var(--dim);
+      }
+      .field .dots {
+        letter-spacing: 0.18em;
+      }
+      .note {
+        margin-top: 8px;
+        font-size: 9.5px;
+        color: var(--dim);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .note .ok {
+        color: var(--green);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 25px;
+        padding: 0 11px;
+        border-radius: 6px;
+        border: 1px solid var(--line-strong);
+        font-size: 10px;
+        font-weight: 550;
+        color: var(--text);
+        background: var(--field);
+      }
+      .btn.primary {
+        background: var(--green);
+        border-color: var(--green);
+        color: var(--terminal);
+      }
+      .btnrow {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .theme-cards {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .theme-card {
+        flex: 1;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 6px;
+      }
+      .theme-card.on {
+        border-color: var(--green);
+        box-shadow: 0 0 0 1px var(--green);
+      }
+      .theme-preview {
+        height: 44px;
+        border-radius: 4px;
+        border: 1px solid var(--line);
+        padding: 6px;
+        font: 400 6.5px var(--mono);
+      }
+      .theme-preview.light {
+        background: #fbfcf9;
+        color: #44514b;
+      }
+      .theme-preview.dark {
+        background: #0a100d;
+        color: #93a59d;
+      }
+      .theme-preview.auto {
+        background: linear-gradient(90deg, #fbfcf9 50%, #0a100d 50%);
+      }
+      .theme-card .cap {
+        margin-top: 4px;
+        font-size: 9px;
+        text-align: center;
+        color: var(--dim);
+      }
+      .theme-card.on .cap {
+        color: var(--green);
+      }
+      .ext-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 0;
+      }
+      .ext-row + .ext-row {
+        border-top: 1px solid var(--line);
+      }
+      .ext-ico {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        display: grid;
+        place-items: center;
+        background: var(--green-soft);
+        color: var(--green);
+        flex: none;
+      }
+      .ext-row b {
+        font-size: 10.5px;
+        font-weight: 550;
+      }
+      .ext-row small {
+        display: block;
+        font-size: 9px;
+        color: var(--dim);
+        margin-top: 1px;
+      }
+
+      /* Modal scenes */
+      .backdrop {
+        position: absolute;
+        inset: 0;
+      }
+      .backdrop .win {
+        filter: blur(1px);
+        opacity: 0.6;
+      }
+      .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 16, 13, 0.28);
+      }
+      .sheet {
+        position: absolute;
+        left: 50%;
+        top: 44px;
+        transform: translateX(-50%);
+        width: 430px;
+        border-radius: 10px;
+        background: var(--chrome);
+        color: var(--text);
+        border: 1px solid var(--line);
+        box-shadow: 0 24px 60px rgba(10, 20, 15, 0.35);
+        overflow: hidden;
+      }
+      .sheet-head {
+        padding: 14px 18px 10px;
+      }
+      .sheet-head h2 {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .sheet-head p {
+        margin: 4px 0 0;
+        font-size: 9.5px;
+        color: var(--dim);
+      }
+      .form {
+        padding: 4px 18px 14px;
+      }
+      .frow2 {
+        display: grid;
+        grid-template-columns: 88px minmax(0, 1fr);
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .frow2 > label {
+        font-size: 10px;
+        color: var(--dim);
+        text-align: right;
+      }
+      .frow2 .field {
+        margin-top: 0;
+        height: 24px;
+      }
+      .sheet-foot {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        padding: 12px 18px;
+        border-top: 1px solid var(--line);
+        background: var(--sidebar);
+      }
+      .dialog {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 360px;
+        padding: 20px;
+        border-radius: 12px;
+        background: var(--chrome);
+        border: 1px solid var(--line);
+        color: var(--text);
+        box-shadow: 0 24px 60px rgba(10, 20, 15, 0.35);
+        text-align: center;
+      }
+      .dialog .lockbadge {
+        width: 36px;
+        height: 36px;
+        margin: 0 auto 10px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: var(--green-soft);
+        color: var(--green);
+      }
+      .dialog h2 {
+        margin: 0;
+        font-size: 13px;
+      }
+      .dialog p {
+        margin: 6px 0 0;
+        font-size: 9.5px;
+        color: var(--dim);
+        line-height: 1.5;
+      }
+      .dialog .field {
+        margin-top: 12px;
+        text-align: left;
+      }
+      .dialog .btn {
+        width: 100%;
+        justify-content: center;
+        margin-top: 12px;
+        height: 28px;
+      }
+      .dialog .link {
+        margin-top: 10px;
+        font-size: 9.5px;
+        color: var(--green);
+      }
+      .dialog .foot {
+        margin-top: 10px;
+        font-size: 8.5px;
+        color: var(--faint);
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      const icon = (name, size = 12) => {
+        const paths = {
+          search: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/>',
+          star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/>',
+          server:
+            '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 17.5h.01"/>',
+          folder:
+            '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
+          file: '<path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4"/>',
+          chevron: '<path d="m6 9 6 6 6-6"/>',
+          up: '<path d="M12 19V5m-6 6 6-6 6 6"/>',
+          lock: '<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+          unlock:
+            '<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/>',
+          gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/>',
+          palette:
+            '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.7-.4-1.2-.9-1.6-.6-.5-.9-.9-.9-1.6 0-1 .8-1.8 2-1.8H16a5 5 0 0 0 5-5c0-3.9-4-7.2-9-7.2Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="10.5" cy="6.5" r="1"/><circle cx="15" cy="7" r="1"/>',
+          plug: '<path d="M9 3v5m6-5v5M6 8h12v3a6 6 0 0 1-12 0Z"/><path d="M12 17v4"/>',
+          terminal:
+            '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/>',
+        };
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`;
+      };
+
+      const host = ({ name, dest, on = false }) => `
+        <div class="host${on ? " on" : ""}">
+          <span class="ico">${icon("server", 11)}</span>
+          <span><b>${name}</b><small>${dest}</small></span>
+          ${on ? `<span class="star">${icon("star", 10)}</span>` : ""}
+        </div>`;
+
+      const sidebar = () => `
+        <aside class="sidebar">
+          <div class="sb-head"><span>SSH Hosts</span><span class="count">6</span></div>
+          <div class="search">${icon("search", 11)}<span>Search hosts</span></div>
+          <div class="seg"><span class="on">All</span><span>Favorites</span><span>Recent</span></div>
+          <div class="group"><span>All groups</span>${icon("chevron", 10)}</div>
+          <div class="list">
+            <p class="hg">Development</p>
+            ${host({ name: "studio", dest: "dev@studio.internal", on: true })}
+            ${host({ name: "staging", dest: "deploy@staging.internal" })}
+            <p class="hg">Production</p>
+            ${host({ name: "edge-01", dest: "root@edge-01.internal" })}
+            ${host({ name: "fra-02", dest: "dev@fra-02.internal" })}
+          </div>
+          <div class="sb-foot"><span class="dot"></span>Vault unlocked</div>
+        </aside>`;
+
+      const termLines = (compact = false, os = "mac", long = false) => `
+        ${os === "win" ? '<p><span class="dim">PS C:\\Users\\dev&gt;</span> <span class="cmd">ssh studio</span></p>' : ""}
+        <p><span class="prompt">dev@studio</span> <span class="path">~</span> <span class="sym">%</span> <span class="cmd">ssh studio</span></p>
+        <p class="faint">Last login: Tue Nov 25 09:41:07 on ttys002</p>
+        <p class="gap"></p>
+        <p><span class="prompt">dev@studio</span> <span class="path">~/workspace</span> <span class="sym">%</span> <span class="cmd">ls</span></p>
+        <p class="dim">deploy/   src/   README.md</p>
+        <p class="gap"></p>
+        <p><span class="prompt">dev@studio</span> <span class="path">~/workspace</span> <span class="sym">%</span> <span class="cmd">git status -sb</span></p>
+        <p class="ok">## main...origin/main</p>
+        ${
+          compact
+            ? ""
+            : `<p class="gap"></p>
+        <p><span class="prompt">dev@studio</span> <span class="path">~/workspace</span> <span class="sym">%</span> <span class="cmd">make deploy</span></p>
+        <p class="dim">→ building release <span class="ok">done</span></p>
+        <p class="dim">→ uploading 3 files <span class="ok">done</span></p>`
+        }
+        ${
+          long
+            ? `<p class="gap"></p>
+        <p><span class="prompt">dev@studio</span> <span class="path">~/workspace</span> <span class="sym">%</span> <span class="cmd">git log --oneline -3</span></p>
+        <p class="dim">8f2c1a4 tidy deploy script</p>
+        <p class="dim">2b7d9e0 add remote file follow</p>
+        <p class="dim">c41a6f2 initial workspace</p>`
+            : ""
+        }
+        <p class="gap"></p>
+        <p><span class="prompt">dev@studio</span> <span class="path">~/workspace</span> <span class="sym">%</span> <span class="cursor"></span></p>`;
+
+      const terminal = ({
+        tabs = true,
+        compact = false,
+        os = "mac",
+        long = false,
+      }) => `
+        <main class="terminal">
+          ${
+            tabs
+              ? `<div class="tabs"><span class="tab on"><span class="live"></span>studio</span><span class="plus">+</span><span class="right">zsh</span></div>`
+              : ""
+          }
+          <div class="term">${termLines(compact, os, long)}</div>
+        </main>`;
+
+      const sftpRows = [
+        ["deploy/", "—", "folder"],
+        ["src/", "—", "folder"],
+        ["README.md", "2 KB", "file"],
+        ["package.json", "1 KB", "file"],
+        ["main.ts", "4 KB", "file"],
+        ["config.ts", "1 KB", "file"],
+      ];
+      const sftp = ({ rows = 4 } = {}) => `
+        <aside class="sftp">
+          <div class="pane-head"><span>Remote Files</span><span class="pane-tag">SFTP</span></div>
+          <div class="sftp-path"><span>~/workspace</span>${icon("up", 10)}</div>
+          <div class="filerows">
+            ${sftpRows
+              .slice(0, rows)
+              .map(
+                ([n, s, t], i) =>
+                  `<div class="frow${i === 2 ? " on" : ""}">${icon(t, 11)}<span>${n}</span><span class="size">${s}</span></div>`,
+              )
+              .join("")}
+          </div>
+          <div class="transfer">
+            <div class="trow"><span>README.md</span><span>2 KB</span></div>
+            <div class="tbar"><i></i></div>
+            <div>Transfer complete</div>
+          </div>
+          <div class="follow">${icon("unlock", 10)} Follows terminal directory</div>
+        </aside>`;
+
+      const status = (os = "mac") => `
+        <div class="statusbar">
+          <span>studio</span><span>${os === "win" ? "PowerShell 7.4" : "zsh"}</span><span>UTF-8</span>
+          <span class="right">120 × 32 · 18 ms</span>
+        </div>`;
+
+      const titlebar = ({ title = "studio — Ion", os = "mac" } = {}) =>
+        os === "win"
+          ? `<div class="titlebar" style="height:40px;grid-template-columns:1fr auto;padding:0 12px;font-family:'Segoe UI',sans-serif">
+              <span class="wintitle" style="font-size:11.5px">${title}</span>
+              <span class="winright" style="gap:14px;font-size:11px"><span style="letter-spacing:2px">—</span><span>▢</span><span>✕</span></span>
+            </div>`
+          : `<div class="titlebar">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span class="wintitle">${title}</span>
+              <span class="winright"><span class="conn"><i></i>SSH · 18 ms</span>${icon("unlock", 13)}</span>
+            </div>`;
+
+      const workspace = ({
+        id,
+        theme,
+        w,
+        h,
+        os = "mac",
+        short = false,
+        mini = false,
+        rows = 4,
+        files = true,
+      }) => `
+        <div class="scene" data-id="${id}" data-theme="${theme}" style="--w:${w}px;--h:${h}px">
+          <div class="win"${os === "win" ? ' style="border-radius:0"' : ""}>
+            ${titlebar({ os })}
+            <div class="appbody" style="grid-template-columns:${mini ? "190px" : "232px"} minmax(0,1fr) ${files ? (mini ? "230px" : "330px") : "0"}">
+              ${mini ? sidebarCompact() : sidebar()}
+              ${terminal({ compact: short, os })}
+              ${files ? sftp({ rows }) : ""}
+            </div>
+            ${status(os)}
+          </div>
+        </div>`;
+
+      const sidebarCompact = ({ locked = false } = {}) => `
+        <aside class="sidebar" style="padding:9px">
+          <div class="sb-head" style="font-size:11px"><span>SSH Hosts</span><span class="count">6</span></div>
+          <div class="list">
+            <p class="hg">Development</p>
+            ${host({ name: "studio", dest: "dev@studio.internal", on: true })}
+            ${host({ name: "staging", dest: "deploy@staging.internal" })}
+            <p class="hg">Production</p>
+            ${host({ name: "edge-01", dest: "root@edge-01.internal" })}
+          </div>
+          <div class="sb-foot"${locked ? ' style="color:var(--dim)"' : ""}><span class="dot"${locked ? ' style="background:var(--dim)"' : ""}></span>${locked ? "Vault locked" : "Vault unlocked"}</div>
+        </aside>`;
+
+      const settings = ({
+        id,
+        theme,
+        w,
+        h,
+        tab = "Sync",
+        title = "Settings",
+        body,
+      }) => `
+        <div class="scene" data-id="${id}" data-theme="${theme}" style="--w:${w}px;--h:${h}px">
+          <div class="settings">
+            <div class="titlebar" style="height:40px">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span class="wintitle">${title}</span>
+              <span></span>
+            </div>
+            <div class="sbody">
+              <nav class="stabs">
+                ${[
+                  ["General", "gear"],
+                  ["Appearance", "palette"],
+                  ["Sync", "plug"],
+                  ["Extensions", "terminal"],
+                ]
+                  .map(
+                    ([name, ico]) =>
+                      `<div class="stab${name === tab ? " on" : ""}">${icon(ico, 12)}${name}</div>`,
+                  )
+                  .join("")}
+              </nav>
+              <div class="smain">${body}</div>
+            </div>
+          </div>
+        </div>`;
+
+      const syncBody = (devices = 0) => `
+        <h2>Vault sync</h2>
+        <div class="sub">Keep one encrypted SSH vault on every device you use.</div>
+        <div class="sect">
+          <div class="sect-label">Status</div>
+          <div class="card">
+            <div class="row">
+              <div><div class="label">Encrypted vault</div><div class="desc">studio · 6 hosts</div></div>
+              <div class="right"><span class="note" style="margin:0"><span class="ok">●</span> Unlocked</span></div>
+            </div>
+            <div class="row">
+              <div><div class="label">iCloud</div><div class="desc">Not enabled on this device</div></div>
+              <div class="right"><span class="toggle"></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="sect">
+          <div class="sect-label">WebDAV</div>
+          <div class="card">
+            <div class="row" style="font-size:9.5px;color:var(--dim)"><span>Server</span><span class="right" style="color:var(--text);font-family:var(--mono)">https://dav.example.com/ion</span></div>
+            <div class="row" style="font-size:9.5px;color:var(--dim)"><span>Account</span><span class="right" style="color:var(--text);font-family:var(--mono)">dev</span></div>
+            <div class="row" style="font-size:9.5px;color:var(--dim)"><span>Password</span><span class="right" style="color:var(--text);font-family:var(--mono);letter-spacing:.18em">••••••••</span></div>
+            <div class="row"><span class="note" style="margin:0"><span class="ok">✓</span> Connected · last sync 2 min ago</span><span class="right"><span class="btn">Test</span></span></div>
+          </div>
+        </div>
+        ${
+          devices
+            ? `<div class="sect">
+          <div class="sect-label">Devices</div>
+          <div class="card">
+            <div class="row"><div><div class="label">MacBook Pro</div><div class="desc">This device · synced 2 min ago</div></div><span class="right"><span class="note" style="margin:0"><span class="ok">●</span> Current</span></span></div>
+            <div class="row"><div><div class="label">iPad</div><div class="desc">studio · 6 hosts</div></div><span class="right"><span class="note" style="margin:0"><span class="ok">●</span> Synced</span></span></div>
+            <div class="row"><div><div class="label">iPhone</div><div class="desc">Last seen 1 hour ago</div></div><span class="right"><span class="note" style="margin:0">Away</span></span></div>
+          </div>
+        </div>`
+            : ""
+        }
+        <div class="btnrow"><span class="btn">Export Backup…</span><span class="btn primary">Sync Now</span></div>`;
+
+      const appearanceBody = (theme) => `
+        <h2>Appearance</h2>
+        <div class="sub">Choose how Ion looks on this Mac.</div>
+        <div class="sect">
+          <div class="sect-label">Theme</div>
+          <div class="theme-cards">
+            <div class="theme-card${theme === "light" ? " on" : ""}"><div class="theme-preview light">dev@studio ~ % ls<br>deploy/ src/</div><div class="cap">Light</div></div>
+            <div class="theme-card${theme === "dark" ? " on" : ""}"><div class="theme-preview dark">dev@studio ~ % ls<br>deploy/ src/</div><div class="cap">Dark</div></div>
+            <div class="theme-card${theme === "auto" ? " on" : ""}"><div class="theme-preview auto"></div><div class="cap">System</div></div>
+          </div>
+        </div>
+        <div class="sect">
+          <div class="sect-label">Font</div>
+          <div class="card">
+            <div class="row"><div class="label">SF Mono</div><div class="right"><span class="field" style="margin:0;width:56px;justify-content:space-between">13 <span class="key">A</span></span></div></div>
+            <div class="row" style="color:var(--dim);font-size:9.5px"><span>Ligatures</span><span class="right"><span class="toggle on"></span></span></div>
+          </div>
+        </div>
+        <div class="sect">
+          <div class="sect-label">Cursor</div>
+          <div class="card">
+            <div class="row">
+              <span class="seg" style="margin:0;width:170px"><span class="on">Block</span><span>Bar</span><span>Underline</span></span>
+              <span class="right" style="font-size:9.5px;color:var(--dim);display:flex;align-items:center;gap:7px">Blink <span class="toggle on"></span></span>
+            </div>
+          </div>
+        </div>`;
+
+      const extensionsBody = () => `
+        <h2>Extensions</h2>
+        <div class="sub">Optional local tools that run with your user permissions.</div>
+        <div class="sect">
+          <div class="card">
+            <div class="ext-row"><span class="ext-ico">${icon("palette", 12)}</span><div><b>Text Highlighter</b><small>Syntax highlighting for file previews</small></div><span class="right"><span class="toggle on"></span></span></div>
+            <div class="ext-row"><span class="ext-ico">${icon("plug", 12)}</span><div><b>Vault Sync Provider</b><small>Custom WebDAV transport</small></div><span class="right"><span class="toggle on"></span></span></div>
+          </div>
+          <div class="note">${icon("lock", 10)} Extensions receive only the data described in their protocol. Review before enabling.</div>
+        </div>
+        <div class="sect">
+          <div class="sect-label">Permissions</div>
+          <div class="card">
+            <div class="row"><div><div class="label">File previews</div><div class="desc">Read-only access to the file you preview</div></div><span class="right"><span class="note" style="margin:0">Read only</span></span></div>
+            <div class="row"><div><div class="label">Network</div><div class="desc">Only while a sync provider is enabled</div></div><span class="right"><span class="note" style="margin:0">On demand</span></span></div>
+          </div>
+        </div>
+        <div class="sect">
+          <div class="sect-label">Custom extension folder</div>
+          <div class="field">~/Library/Application Support/io.mamahuhu.ion/extensions <span class="key" style="margin-left:auto">Reveal</span></div>
+          <div class="note">Extensions run with your user permissions. The protocol boundary is not a sandbox.</div>
+        </div>`;
+
+      const backdrop = ({ theme, w, h, locked = false }) => `
+        <div class="backdrop">
+          <div class="win">
+            ${titlebar({})}
+            <div class="appbody" style="grid-template-columns:190px minmax(0,1fr) 230px">
+              ${sidebarCompact({ locked })}
+              ${terminal({ compact: true })}
+              ${sftp({ rows: 3 })}
+            </div>
+          </div>
+        </div>`;
+
+      const addHost = () => `
+        <div class="scene" data-id="addhost" data-theme="light" style="--w:900px;--h:562.5px">
+          ${backdrop({ theme: "light", w: 900, h: 562.5 })}
+          <div class="overlay"></div>
+          <div class="sheet">
+            <div class="sheet-head"><h2>New Host</h2><p>Connections use the encrypted vault on this Mac.</p></div>
+            <div class="form">
+              <div class="frow2"><label>Alias</label><div class="field">studio</div></div>
+              <div class="frow2"><label>Hostname</label><div class="field">studio.internal</div></div>
+              <div class="frow2"><label>Username</label><div class="field">dev</div></div>
+              <div class="frow2"><label>Port</label><div class="field">22</div></div>
+              <div class="frow2"><label>Group</label><div class="field">Development <span class="key" style="margin-left:auto">⌄</span></div></div>
+              <div class="frow2"><label>Authentication</label><div class="field">SSH key · id_ed25519 <span class="key" style="margin-left:auto">⌄</span></div></div>
+              <div class="frow2"><label></label><span class="note" style="margin:0"><span class="ok">✓</span> Fingerprint will be verified on first connection</span></div>
+            </div>
+            <div class="sheet-foot"><span class="btn">Cancel</span><span class="btn primary">Add Host</span></div>
+          </div>
+        </div>`;
+
+      const vault = () => `
+        <div class="scene" data-id="vault" data-theme="light" style="--w:900px;--h:562.5px">
+          ${backdrop({ theme: "light", w: 900, h: 562.5, locked: true })}
+          <div class="overlay"></div>
+          <div class="dialog">
+            <div class="lockbadge">${icon("lock", 18)}</div>
+            <h2>Unlock Vault</h2>
+            <p>Enter the vault password to decrypt your SSH hosts and credentials on this Mac.</p>
+            <div class="field"><span class="dots">••••••••••••</span></div>
+            <span class="btn primary">Unlock</span>
+            <div class="link">Use Touch ID</div>
+            <div class="foot">Your vault is encrypted locally. The password is never sent to a server.</div>
+          </div>
+        </div>`;
+
+      const scenes = [
+        workspace({
+          id: "workspace-light",
+          theme: "light",
+          w: 1440,
+          h: 450,
+          short: true,
+          rows: 4,
+        }),
+        workspace({
+          id: "workspace-dark",
+          theme: "dark",
+          w: 1440,
+          h: 450,
+          short: true,
+          rows: 4,
+        }),
+        workspace({
+          id: "macos-light",
+          theme: "light",
+          w: 1200,
+          h: 750,
+          rows: 5,
+        }),
+        workspace({
+          id: "windows-dark",
+          theme: "dark",
+          w: 1200,
+          h: 750,
+          os: "win",
+          rows: 5,
+        }),
+        settings({
+          id: "sync-dark",
+          theme: "dark",
+          w: 1000,
+          h: 625,
+          tab: "Sync",
+          body: syncBody(3),
+        }),
+        settings({
+          id: "sync-light",
+          theme: "light",
+          w: 900,
+          h: 562.5,
+          tab: "Sync",
+          body: syncBody(),
+        }),
+        settings({
+          id: "appearance-light",
+          theme: "light",
+          w: 800,
+          h: 500,
+          tab: "Appearance",
+          body: appearanceBody("light"),
+        }),
+        settings({
+          id: "extensions-light",
+          theme: "light",
+          w: 800,
+          h: 500,
+          tab: "Extensions",
+          body: extensionsBody(),
+        }),
+        addHost(),
+        vault(),
+        `<div class="scene" data-id="files" data-theme="light" style="--w:900px;--h:562.5px">
+          <div class="win">
+            ${titlebar({ title: "studio — Remote Files" })}
+            <div class="appbody" style="grid-template-columns:minmax(0,1fr) 300px">
+              ${terminal({ long: true })}
+              ${sftp({ rows: 6 })}
+            </div>
+            ${status()}
+          </div>
+        </div>`,
+      ];
+
+      const params = new URLSearchParams(location.search);
+      const active = params.get("scene");
+      document.body.innerHTML = scenes.join("");
+      if (active) {
+        for (const el of document.querySelectorAll(".scene")) {
+          el.hidden = el.dataset.id !== active;
+        }
+      }
+    </script>
+  </body>
+</html>

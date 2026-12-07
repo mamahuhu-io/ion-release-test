@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #06100b;
+        color: #eff7f2;
+        -webkit-font-smoothing: antialiased;
+      }
+      .og {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      .aura {
+        position: absolute;
+        inset: -40% -10% auto;
+        height: 120%;
+        background:
+          radial-gradient(
+            30% 45% at 18% 20%,
+            rgba(94, 240, 182, 0.28),
+            transparent 70%
+          ),
+          radial-gradient(
+            24% 30% at 82% 8%,
+            rgba(94, 240, 182, 0.12),
+            transparent 72%
+          );
+        filter: blur(40px);
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 60px 60px;
+        mask-image: radial-gradient(60% 80% at 30% 40%, #000, transparent 75%);
+        -webkit-mask-image: radial-gradient(
+          60% 80% at 30% 40%,
+          #000,
+          transparent 75%
+        );
+      }
+      header {
+        position: absolute;
+        left: 72px;
+        top: 58px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: #050a07;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        display: grid;
+        place-items: center;
+      }
+      .word {
+        font-size: 32px;
+        font-weight: 650;
+        letter-spacing: -0.04em;
+      }
+      .dot {
+        color: #5ef0b6;
+      }
+      h1 {
+        position: absolute;
+        left: 72px;
+        top: 152px;
+        margin: 0;
+        font-size: 78px;
+        line-height: 0.98;
+        letter-spacing: -0.05em;
+        font-weight: 600;
+      }
+      .serif {
+        font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+        font-weight: 400;
+        letter-spacing: -0.035em;
+      }
+      em {
+        font-style: italic;
+        color: #5ef0b6;
+      }
+      .meta {
+        position: absolute;
+        left: 76px;
+        top: 360px;
+        font:
+          500 14px/1.6 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        letter-spacing: 0.08em;
+        color: #93a69c;
+      }
+      .site {
+        position: absolute;
+        left: 76px;
+        bottom: 46px;
+        font:
+          500 13px ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        letter-spacing: 0.06em;
+        color: #6f817a;
+      }
+      .term {
+        position: absolute;
+        right: 62px;
+        top: 156px;
+        width: 470px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        background: linear-gradient(160deg, #0f1a15, #080e0b);
+        box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
+        overflow: hidden;
+      }
+      .bar {
+        height: 38px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 0 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.02);
+        font:
+          500 10px ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        color: #8fa29a;
+      }
+      .bar i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #ff5f57;
+      }
+      .bar i:nth-child(2) {
+        background: #febc2e;
+      }
+      .bar i:nth-child(3) {
+        background: #28c840;
+      }
+      .bar span:last-child {
+        margin-left: auto;
+        color: #5ef0b6;
+      }
+      .lines {
+        padding: 18px 20px 20px;
+        font:
+          400 13px/1.9 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+      }
+      .lines p {
+        margin: 0;
+        color: #d9e6df;
+        white-space: pre;
+      }
+      .lines b {
+        color: #5ef0b6;
+        font-weight: 500;
+      }
+      .dim {
+        color: #8fa29a !important;
+      }
+      .cursor {
+        display: inline-block;
+        width: 8px;
+        height: 14px;
+        background: #5ef0b6;
+        vertical-align: -2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="og">
+      <div class="aura"></div>
+      <div class="grid"></div>
+      <header>
+        <span class="icon">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#5ef0b6"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m7 6 7 6-7 6" />
+            <path d="M14 18h5" />
+          </svg>
+        </span>
+        <span class="word">Ion<span class="dot">.</span></span>
+      </header>
+      <h1>
+        Every server.<br /><span class="serif">within <em>reach</em>.</span>
+      </h1>
+      <p class="meta">
+        Terminal · SSH · SFTP<br />macOS · Windows · iPhone · iPad
+      </p>
+      <div class="term">
+        <div class="bar"><i></i><i></i><i></i><span>SSH · 18 ms</span></div>
+        <div class="lines">
+          <p><b>dev@studio</b> ~ % ssh studio</p>
+          <p class="dim">Connected to studio.internal</p>
+          <p><b>dev@studio</b> ~/workspace % ls</p>
+          <p class="dim">deploy/ src/ README.md</p>
+          <p><b>dev@studio</b> ~/workspace % <span class="cursor"></span></p>
+        </div>
+      </div>
+      <p class="site">ion.mamahuhu.io</p>
+    </div>
+  </body>
+</html>
