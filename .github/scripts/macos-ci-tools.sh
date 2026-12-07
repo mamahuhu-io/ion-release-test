@@ -16,7 +16,7 @@ if ! xcrun metal --version; then
     xcrun metal --version
 fi
 export HOMEBREW_NO_AUTO_UPDATE=1
-brew install nushell cmake gettext openssl@3
+brew install nushell cmake gettext openssl@3 pandoc
 printf '%s\n' "$(brew --prefix openssl@3)/bin" >> "$GITHUB_PATH"
 printf '%s\n' "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
 if command -v python3.12 >/dev/null; then

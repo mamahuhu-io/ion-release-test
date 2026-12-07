@@ -84,7 +84,7 @@ export ION_APPLE_TEAM_ID="$team_id"
 [[ -z "$signing_identity" ]] || export ION_SIGNING_IDENTITY="$signing_identity"
 [[ -z "$keychain_profile" ]] || export ION_KEYCHAIN_PROFILE="$keychain_profile"
 [[ "$(uname -s)" == Darwin ]] || die 'This script requires macOS'
-for tool in zig nu python3 git xcrun ditto codesign; do
+for tool in zig nu python3 git xcrun ditto codesign pandoc; do
     command -v "$tool" >/dev/null || die "Missing tool: $tool"
 done
 command -v "$ghostty_zig" >/dev/null || die "Missing terminal core compiler: $ghostty_zig"
@@ -114,7 +114,7 @@ run_stage preflight python3 dist/macos/verify_release.py \
     --expected-team-id "$team_id"
 run_stage product-source python3 .github/scripts/check-product-identity.py
 run_stage prepare-resources python3 dist/macos/prepare_product_resources.py --prefix zig-out
-run_stage core "$ghostty_zig" build -Doptimize=ReleaseFast -Dstrip=true \
+run_stage core "$ghostty_zig" build -Doptimize=ReleaseFast -Dstrip=true -Demit-docs=true \
     -Demit-xcframework=true -Dxcframework-target=universal \
     -Demit-macos-app=false "-Dversion-string=$version"
 run_stage product-resources python3 dist/product_identity.py --prefix zig-out
