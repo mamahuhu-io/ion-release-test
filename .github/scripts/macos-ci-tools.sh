@@ -2,6 +2,7 @@
 # Bootstrap the GitHub-hosted macOS release job. No signing credentials are used here.
 set -euo pipefail
 : "${RUNNER_TEMP:?}" "${GITHUB_PATH:?}" "${GITHUB_ENV:?}"
+printf 'ZIG_GLOBAL_CACHE_DIR=%s\n' "$RUNNER_TEMP/ion-zig-cache" >> "$GITHUB_ENV"
 [[ "$(uname -s)" == Darwin ]] || { echo 'macOS is required' >&2; exit 1; }
 xcode_version="${ION_XCODE_VERSION:-26.6}"
 [[ "$xcode_version" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || { echo 'Invalid Xcode version' >&2; exit 1; }
