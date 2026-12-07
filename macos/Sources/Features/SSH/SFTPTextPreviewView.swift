@@ -370,8 +370,13 @@ struct SFTPTextPreviewView: View {
         let number = local ? row.localLine : row.remoteLine
         let color: Color = row.kind == .changed ? .yellow : row.kind == .removed ? .red : row.kind == .added ? .green : .clear
         let symbol = row.kind == .changed ? "≠" : row.kind == .removed && local ? "−" : row.kind == .added && !local ? "+" : " "
+        let selectionMarker = selected && first ? "▶" : ""
+        let sideLabel = label.map { $0 + " " } ?? ""
+        let lineNumber = number.map { String($0) } ?? ""
+        let continuationMarker = row.segment > 0 && number != nil ? "↳" : ""
+        let gutterText = selectionMarker + sideLabel + lineNumber + continuationMarker + symbol
         return HStack(alignment: .top, spacing: 6) {
-            Text((selected && first ? "▶" : "") + (label.map { $0 + " " } ?? "") + (number.map(String.init) ?? "") + (row.segment > 0 && number != nil ? "↳" : "") + symbol)
+            Text(gutterText)
                 .foregroundColor(selected ? .accentColor : .secondary).fontWeight(selected ? .semibold : .regular)
                 .frame(minWidth: label == nil ? 44 : 90, alignment: .trailing)
             Text(styled(text ?? " ", row: row, local: local)).textSelection(.enabled).fixedSize(horizontal: !wraps, vertical: true)
