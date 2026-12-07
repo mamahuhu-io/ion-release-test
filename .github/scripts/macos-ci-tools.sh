@@ -16,10 +16,16 @@ if ! xcrun metal --version; then
     xcrun metal --version
 fi
 export HOMEBREW_NO_AUTO_UPDATE=1
-brew install nushell cmake gettext python@3.12 openssl@3
+brew install nushell cmake gettext openssl@3
 printf '%s\n' "$(brew --prefix openssl@3)/bin" >> "$GITHUB_PATH"
 printf '%s\n' "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
-python_bin="$(brew --prefix python@3.12)/bin/python3.12"
+if command -v python3.12 >/dev/null; then
+    python_bin="$(command -v python3.12)"
+else
+    brew install python@3.12
+    python_bin="$(brew --prefix python@3.12)/bin/python3.12"
+fi
+"$python_bin" --version
 "$python_bin" -m venv "$RUNNER_TEMP/ion-release-python"
 "$RUNNER_TEMP/ion-release-python/bin/python3" -m pip --isolated install --index-url https://pypi.org/simple --disable-pip-version-check 'cryptography==51.0.1'
 printf '%s\n' "$RUNNER_TEMP/ion-release-python/bin" >> "$GITHUB_PATH"
