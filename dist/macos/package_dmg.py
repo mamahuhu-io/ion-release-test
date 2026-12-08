@@ -9,14 +9,35 @@ import os
 import plistlib
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 from notary_service import submit_from_environment
 
 
 def run(command: list[str], *, check: bool = True) -> subprocess.CompletedProcess[str]:
-    print("[package-dmg] " + " ".join(command))
-    return subprocess.run(command, check=check, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    print("[package-dmg] " + " ".join(command), flush=True)
+    result = subprocess.run(command, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if result.returncode:
+        print(result.stdout, end="", flush=True)
+        print(result.stderr, end="", flush=True)
+    if check:
+        result.check_returncode()
+    return result
+
+
+def sign_disk_image(command: list[str]) -> None:
+    # Repeating --force with the same identity is safe. A timestamp service or
+    # signing-service interruption must not discard an already notarized app.
+    # Every attempt still requires the timestamp; permanent failures stay fatal.
+    for attempt in range(1, 4):
+        result = run(command, check=False)
+        if result.returncode == 0:
+            return
+        if attempt == 3:
+            result.check_returncode()
+        print(f"[package-dmg] Signing attempt {attempt}/3 failed; retrying", flush=True)
+        time.sleep(5 * attempt)
 
 
 def sha256(path: Path) -> str:
@@ -114,7 +135,7 @@ def main() -> int:
 
     if not args.no_sign:
         keychain = ["--keychain", os.environ["ION_SIGNING_KEYCHAIN"]] if os.environ.get("ION_SIGNING_KEYCHAIN") else []
-        run(["codesign", "--force", "--sign", args.signing_identity, "--timestamp", *keychain, str(output)])
+        sign_disk_image(["codesign", "--force", "--sign", args.signing_identity, "--timestamp", *keychain, str(output)])
 
     if args.notarize:
         submit_from_environment(output, args.keychain_profile, args.notary_keychain)

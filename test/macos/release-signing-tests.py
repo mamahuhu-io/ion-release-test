@@ -234,6 +234,22 @@ class SigningTests(unittest.TestCase):
             self.assertTrue(any(command[0] == 'python3' and command[2] == str(copied[0])
                                 and '--allow-unnotarized' not in command for command in commands))
 
+    def test_dmg_signing_retries_without_dropping_timestamp(self):
+        command = ['codesign', '--force', '--sign', 'offline-identity', '--timestamp', '/offline/Ion.dmg']
+        failure = subprocess.CompletedProcess(command, 1, stdout='', stderr='timestamp service unavailable')
+        success = subprocess.CompletedProcess(command, 0, stdout='', stderr='')
+        with patch.object(dmg, 'run', side_effect=[failure, success]) as run, patch.object(dmg.time, 'sleep'):
+            dmg.sign_disk_image(command)
+        self.assertEqual([call.args[0] for call in run.call_args_list], [command, command])
+
+    def test_dmg_signing_permanent_failure_remains_fatal(self):
+        command = ['codesign', '--force', '--sign', 'offline-identity', '--timestamp', '/offline/Ion.dmg']
+        failure = subprocess.CompletedProcess(command, 1, stdout='', stderr='identity unavailable')
+        with patch.object(dmg, 'run', return_value=failure) as run, patch.object(dmg.time, 'sleep'):
+            with self.assertRaises(subprocess.CalledProcessError):
+                dmg.sign_disk_image(command)
+        self.assertEqual(run.call_count, 3)
+
 
 class ReleaseScriptArgumentsTests(unittest.TestCase):
     def invoke(self, *arguments):
