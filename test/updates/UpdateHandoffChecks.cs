@@ -30,8 +30,9 @@ static class UpdateHandoffChecks
                 using var child = Child(ack, mode);
                 try
                 {
-                    if (mode == "healthy") { UpdateHandoff.WaitForStartup(child, ack, TimeSpan.FromSeconds(3)); checks++; }
-                    else Reject(() => UpdateHandoff.WaitForStartup(child, ack, TimeSpan.FromMilliseconds(500)), mode == "exit" ? typeof(IOException) : typeof(TimeoutException));
+                    // Allow cold .NET startup on hosted Windows runners; keep the deliberate hang deadline short.
+                    if (mode == "healthy") { UpdateHandoff.WaitForStartup(child, ack, TimeSpan.FromSeconds(30)); checks++; }
+                    else Reject(() => UpdateHandoff.WaitForStartup(child, ack, mode == "exit" ? TimeSpan.FromSeconds(30) : TimeSpan.FromMilliseconds(500)), mode == "exit" ? typeof(IOException) : typeof(TimeoutException));
                     if (File.Exists(ack)) throw new Exception("Startup acknowledgement not removed"); checks++;
                 }
                 finally { if (!child.HasExited) { child.Kill(entireProcessTree: true); child.WaitForExit(); } File.Delete(ack); }

@@ -1,0 +1,62 @@
+name: Verify released Windows upgrade
+on:
+  workflow_dispatch:
+    inputs:
+      old_version:
+        description: "Installed stable version (X.Y.Z)"
+        type: string
+        default: "1.4.1"
+        required: true
+      new_version:
+        description: "New published stable version (X.Y.Z)"
+        type: string
+        default: "1.4.2"
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: ion-windows-upgrade-acceptance
+  cancel-in-progress: false
+jobs:
+  native-upgrade:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - architecture: x64
+            runner: windows-2025
+          - architecture: arm64
+            runner: windows-11-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    environment: release
+    env:
+      OLD_VERSION: ${{ inputs.old_version }}
+      NEW_VERSION: ${{ inputs.new_version }}
+      UPDATE_ARCH: ${{ matrix.architecture }}
+      RELEASE_REPOSITORY: ${{ github.repository }}
+      UPDATE_PUBLIC_KEY: ${{ vars.ION_WINDOWS_UPDATE_PUBLIC_KEY }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: windows/global.json
+      - name: Run actual released app, updater handoff and restart acceptance
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          dotnet run --project test/windows/release-upgrade/NativeReleaseUpgrade.csproj -- `
+            $env:OLD_VERSION $env:NEW_VERSION $env:UPDATE_ARCH "$env:RUNNER_TEMP/ion-native-release-upgrade"
+          if ($LASTEXITCODE) { throw 'Native released upgrade acceptance failed' }
+      - name: Retain test report and updater diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: windows-native-upgrade-${{ matrix.architecture }}
+          path: |
+            ${{ runner.temp }}/ion-native-release-upgrade/report.json
+            ${{ runner.temp }}/ion-native-release-upgrade/**/result.txt
+          if-no-files-found: warn
+          retention-days: 7
