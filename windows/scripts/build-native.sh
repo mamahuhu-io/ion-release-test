@@ -13,7 +13,7 @@ for arch in arm64 x64; do
  [[ "$arch" != x64 ]] || target=x86_64-windows-gnu
  out="$root/windows/artifacts/$arch"
  mkdir -p "$out"
- "$core_zig" build windows-core -Dwindows-core-only=true -Dtarget="$target" -Dsimd=false -Doptimize=ReleaseSafe --prefix "$out" -j2 > "$out/core-build.log" 2>&1
+ "$core_zig" build windows-core -Dwindows-core-only=true -Dtarget="$target" -Dsimd=false -Doptimize=ReleaseSafe --prefix "$out" -j2 > "$out/core-build.log" 2>&1 || { cat "$out/core-build.log" >&2; exit 1; }
  "$legacy_zig" c++ -target "$target" -shared -O2 -std=c++17 -Wall -Wextra -Werror windows/Ion.NativeBridge/native/renderer.cpp -ld3d11 -ldxgi -ldxguid -ld2d1 -ldwrite -o "$out/bin/ion-windows-renderer.dll" > "$out/renderer-build.log" 2>&1
  "$legacy_zig" build-lib ion-core/src/policy.zig -dynamic -target "$target" -O ReleaseSafe -lc -femit-bin="$out/bin/ion-product-core.dll"
  echo "PASS $arch native libraries"

@@ -43,6 +43,7 @@ tar -xJf "$archive" --strip-components=1 -C "$RUNNER_TEMP/ion-zig"
 printf '%s\n' "$RUNNER_TEMP/ion-zig" >> "$GITHUB_PATH"
 printf 'ION_GHOSTTY_ZIG=%s\n' "$RUNNER_TEMP/ion-zig/zig" >> "$GITHUB_ENV"
 "$RUNNER_TEMP/ion-zig/zig" version
+bash .github/scripts/prepare-zig-dependencies.sh "$RUNNER_TEMP/ion-zig/zig"
 nu --version
 cmake --version
 "$RUNNER_TEMP/ion-release-python/bin/python3" -m pip freeze

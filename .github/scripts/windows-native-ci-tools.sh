@@ -20,6 +20,7 @@ install_zig() {
 }
 install_zig 0.17.1 "$core_hash" "$RUNNER_TEMP/ion-zig-core"
 install_zig 0.15.2 "$legacy_hash" "$RUNNER_TEMP/ion-zig-legacy"
+bash .github/scripts/prepare-zig-dependencies.sh "$RUNNER_TEMP/ion-zig-core/zig"
 printf 'ION_CORE_ZIG=%s\n' "$RUNNER_TEMP/ion-zig-core/zig" >> "$GITHUB_ENV"
 printf 'ION_LEGACY_ZIG=%s\n' "$RUNNER_TEMP/ion-zig-legacy/zig" >> "$GITHUB_ENV"
 # SSH uses the legacy compiler; build-native.sh selects the core compiler explicitly.

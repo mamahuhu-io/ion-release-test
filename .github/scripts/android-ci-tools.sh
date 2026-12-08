@@ -27,6 +27,7 @@ else
     mkdir "$RUNNER_TEMP/ion-android-zig"
     tar -xJf "$archive" --strip-components=1 -C "$RUNNER_TEMP/ion-android-zig"
     "$RUNNER_TEMP/ion-android-zig/zig" version
+    bash .github/scripts/prepare-zig-dependencies.sh "$RUNNER_TEMP/ion-android-zig/zig"
     printf '%s\n' "$RUNNER_TEMP/ion-android-zig" >> "$GITHUB_PATH"
 fi
 printf 'JAVA_HOME=%s\nANDROID_HOME=%s\n' "$JAVA_HOME" "$ANDROID_HOME" >> "$GITHUB_ENV"
