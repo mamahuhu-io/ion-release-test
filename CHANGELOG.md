@@ -1,9 +1,22 @@
 # Changelog
 
-## Unreleased
+## 1.4.1
 
-No public binary release is announced by this file. Existing local builds and
-upstream Ghostty tags are not Ion public releases.
+This release is an online-update acceptance candidate for upgrading the signed
+GitHub 1.4.0 release to 1.4.1. It changes application version metadata and release
+notes, without changing the vault format or adding new application features.
+
+- Publish a newer macOS Sparkle build and signed Windows update manifests through
+  the same GitHub repository and signing keys used by 1.4.0.
+- Update the default core, macOS app and Nix package versions to 1.4.1.
+- For manual acceptance, install the official 1.4.0 release, check for updates,
+  install 1.4.1, restart and verify the displayed version and existing settings.
+  Completing this manual upgrade remains a separate acceptance step.
+
+## 1.4.0
+
+The first signed test release includes notarized macOS Universal ZIP/DMG files,
+Windows x64/ARM64 archives, signed update metadata and SHA-256 checksums.
 
 ### Source preparation
 
