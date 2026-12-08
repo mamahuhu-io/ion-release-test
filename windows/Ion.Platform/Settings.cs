@@ -45,6 +45,7 @@ public sealed record AppSettings
     public string DefaultProfile { get; init; } = "powershell";
     public string Language { get; init; } = "system";
     public bool RestoreWorkspace { get; init; } = true;
+    public bool AutomaticallyCheckForUpdates { get; init; } = true;
     public WorkspaceState[] Workspaces { get; init; } = [];
     public double SftpPanelWidth { get; init; } = 380;
     public int ActiveTab { get; init; }

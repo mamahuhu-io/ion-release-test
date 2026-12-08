@@ -132,6 +132,14 @@ python3 dist/android/build-release.py
 
 This produces `app-release.apk` and a signed AAB. QA remains separately development-signed.
 
+## GitHub Actions APK releases
+
+**Build Android APK** (`.github/workflows/android-release.yml`) builds a production-signed universal APK independently. The unified release workflow also calls it and includes the `.apk` in GitHub Release assets after signature/identity/native-payload validation. No Apple/Windows credentials are needed for the independent workflow.
+
+Configure the existing Android production keystore and its three credentials in the GitHub `release` environment; see [完整配置步骤 / Actions setup](../docs/android-github-actions.md). Never generate a new signing identity for each workflow run. The existing certificate fingerprint is public and pinned in `release-certificate.sha256`.
+
+CI passes `-PionVersionName=X.Y.Z`, `-PionVersionCode=BUILD` and `-PionRequireReleaseSigning=true`. Independent builds default BUILD to the first-parent commit count, or accept an explicit increasing code. Universal APKs contain ARM64 and x86_64 and support Android 9+. End users download the APK asset from Releases; Actions artifact ZIPs are for build retrieval/testing. The workflow does not install to connected phones or publish to Google Play.
+
 ## Brand icons
 
 Launcher foregrounds are generated from the same canonical

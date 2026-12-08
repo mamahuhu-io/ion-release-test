@@ -1,0 +1,98 @@
+name: Build Android APK
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version name (X.Y.Z)"
+        type: string
+        required: true
+      build:
+        description: "Version code (blank = commit count; must exceed installed versions)"
+        type: string
+        default: ""
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+      build:
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: ion-android-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    environment: release
+    env:
+      RELEASE_VERSION: ${{ inputs.version }}
+      REQUESTED_BUILD: ${{ inputs.build }}
+      RELEASE_REPOSITORY: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+      - name: Validate APK identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          build="${REQUESTED_BUILD:-$(git rev-list --first-parent --count HEAD)}"
+          python3 - "$RELEASE_VERSION" "$build" "$RELEASE_REPOSITORY" <<'PY'
+          import pathlib, sys
+          sys.path.insert(0, 'dist/android')
+          from android_release import identity
+          identity(*sys.argv[1:], pathlib.Path('android/release-certificate.sha256').read_text().strip())
+          PY
+          echo "RELEASE_BUILD=$build" >> "$GITHUB_ENV"
+      - name: Check required production signing configuration
+        shell: bash
+        env:
+          ION_ANDROID_KEYSTORE_BASE64: ${{ secrets.ION_ANDROID_KEYSTORE_BASE64 }}
+          ION_ANDROID_STORE_PASSWORD: ${{ secrets.ION_ANDROID_STORE_PASSWORD }}
+          ION_ANDROID_KEY_ALIAS: ${{ secrets.ION_ANDROID_KEY_ALIAS }}
+          ION_ANDROID_KEY_PASSWORD: ${{ secrets.ION_ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in ION_ANDROID_KEYSTORE_BASE64 ION_ANDROID_STORE_PASSWORD ION_ANDROID_KEY_ALIAS ION_ANDROID_KEY_PASSWORD; do
+            test -n "${!name}" || { echo "Missing required signing secret: $name" >&2; exit 1; }
+          done
+      - name: Prepare Android SDK, Java 17 and pinned Zig
+        run: bash .github/scripts/android-ci-tools.sh
+      - name: Build native terminal and shared product core for both ABIs
+        run: python3 android/scripts/build-native.py
+      - name: Run Android unit tests and release lint
+        run: android/gradlew -p android --no-daemon --console=plain :data:testDebugUnitTest :app:lintRelease -PionVersionName="$RELEASE_VERSION" -PionVersionCode="$RELEASE_BUILD"
+      - name: Build and verify production-signed universal APK
+        env:
+          ION_ANDROID_KEYSTORE_BASE64: ${{ secrets.ION_ANDROID_KEYSTORE_BASE64 }}
+          ION_ANDROID_STORE_PASSWORD: ${{ secrets.ION_ANDROID_STORE_PASSWORD }}
+          ION_ANDROID_KEY_ALIAS: ${{ secrets.ION_ANDROID_KEY_ALIAS }}
+          ION_ANDROID_KEY_PASSWORD: ${{ secrets.ION_ANDROID_KEY_PASSWORD }}
+        run: |
+          python3 dist/android/build-ci-release.py --version "$RELEASE_VERSION" --build "$RELEASE_BUILD" \
+            --repository "$RELEASE_REPOSITORY" --output "$RUNNER_TEMP/ion-android-assets"
+      - name: Remove any interrupted temporary signing store
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, shutil
+          for path in pathlib.Path(os.environ['RUNNER_TEMP']).glob('ion-android-signing-*'):
+              if path.is_dir() and not path.is_symlink():
+                  shutil.rmtree(path)
+          PY
+      - name: Upload installable APK and public verification metadata only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: android-release
+          path: |
+            ${{ runner.temp }}/ion-android-assets/*.apk
+            ${{ runner.temp }}/ion-android-assets/android.json
+            ${{ runner.temp }}/ion-android-assets/SHA256SUMS
+          if-no-files-found: error

@@ -28,6 +28,8 @@ public partial class App
     void BuildWorkbench()
     {
         shell=new();root=shell.Root;tabs=shell.Tabs;message=shell.Message;
+        shell.Updates.RegisterPropertyChangedCallback(InfoBar.IsOpenProperty,(_,_)=>shell.Updates.Visibility=shell.Updates.IsOpen?Visibility.Visible:Visibility.Collapsed);
+        var updateButton=new Button{Content=T("查看更新","View update")};updateButton.Click+=(_,_)=>_ = CheckForUpdates();shell.Updates.ActionButton=updateButton;
         shell.Message.RegisterPropertyChangedCallback(InfoBar.IsOpenProperty,(_,_)=>shell.Message.Visibility=shell.Message.IsOpen?Visibility.Visible:Visibility.Collapsed);
         shell.Reveal.Click+=(_,_)=>{sidebarPreferred=shell.Side.Visibility!=Visibility.Visible;shell.Reveal.Tag=sidebarPreferred?"expanded":null;LayoutWorkbench();};
         shell.Collapse.Click+=(_,_)=>{sidebarPreferred=false;LayoutWorkbench();};

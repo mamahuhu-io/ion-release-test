@@ -4,6 +4,7 @@
     <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><SelfContained>true</SelfContained>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../Ion.App/UserInstallation.cs" Link="UserInstallation.cs" />
     <Compile Include="../Ion.App/ReleaseUpdate.cs" Link="ReleaseUpdate.cs" />
     <Compile Include="../Ion.App/UpdateArchive.cs" Link="UpdateArchive.cs" />
     <AssemblyMetadata Include="IonUpdateRepository" Value="$(IonUpdateRepository)" />

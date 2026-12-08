@@ -3,6 +3,24 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using Ion.Updates;
 
+if (args.Length == 6 && args[0] == "--audit-installed")
+{
+    if (!OperatingSystem.IsWindows()) throw new PlatformNotSupportedException();
+    var installedRoot = Path.GetFullPath(args[1]);
+    var payload = Path.Combine(installedRoot, "app");
+    UpdateArchive.ValidateInstallation(payload);
+    ReleaseArtifact.VerifyDirectory(payload, args[2], args[3], args[4], args[5]);
+    if (!File.Exists(Path.Combine(installedRoot, "unins000.exe")) || !File.Exists(Path.Combine(installedRoot, "ion-user-installation.ini")))
+        throw new Exception("Installer-owned files are missing from the stable root");
+    using var hive = Microsoft.Win32.RegistryKey.OpenBaseKey(Microsoft.Win32.RegistryHive.CurrentUser, Microsoft.Win32.RegistryView.Registry64);
+    using var registration = hive.OpenSubKey(UserInstallation.RegistrationKey(args[5]), writable: true);
+    if (registration?.GetValue("DisplayVersion") as string != args[4]) throw new Exception("Installed version registration mismatch");
+    registration.SetValue("DisplayVersion", "0.0.0.0");
+    UserInstallation.UpdateVersion(payload, args[4], args[5]);
+    if (registration.GetValue("DisplayVersion") as string != args[4]) throw new Exception("Online version registration refresh failed");
+    Console.WriteLine("PASS installed payload, stable uninstall files and current-user version registration"); return;
+}
+
 if (args.Length == 4 && args[0] == "--verify-assets")
 {
     var folder = args[1]; var arch = args[3];

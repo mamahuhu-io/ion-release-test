@@ -33,6 +33,7 @@ sealed partial class SettingsWindow
     readonly NumberBox fontSize=new(){Minimum=10,Maximum=32,SpinButtonPlacementMode=NumberBoxSpinButtonPlacementMode.Compact};
     readonly ComboBox font=new(),defaultProfile=new();
     HashSet<string> availableFonts=new(StringComparer.OrdinalIgnoreCase);
+    readonly CheckBox automaticUpdates=new(){Content=L("启动后自动检查更新","Check for updates after launch")};
     readonly CheckBox restore=new(){Content=L("启动时恢复布局","Restore layout at launch")};
     TerminalThemePicker theme=null!;
     readonly ComboBox languagePicker=new();readonly TextBlock languageStatus=new(){TextWrapping=TextWrapping.Wrap};
@@ -102,6 +103,10 @@ sealed partial class SettingsWindow
         try{availableFonts=new(Ion.NativeBridge.Renderer.Fonts(),StringComparer.OrdinalIgnoreCase);font.ItemsSource=availableFonts.Append(draft.Appearance.FontFamily).Distinct().OrderBy(n=>n).ToArray();}catch{availableFonts=new(new[]{"Consolas"},StringComparer.OrdinalIgnoreCase);font.ItemsSource=new[]{draft.Appearance.FontFamily,"Consolas"}.Distinct().ToArray();}
         StackPanel Page(string title){var p=new StackPanel{Spacing=24,Padding=new Thickness(8,0,12,16)};p.Children.Add(new TextBlock{Text=title,FontSize=24,FontWeight=Microsoft.UI.Text.FontWeights.SemiBold});pages.Add(new ScrollViewer{Content=p,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,Padding=new Thickness(0,0,4,0)});return p;}
         var general=Page(L("通用","General"));BuildLanguage(Group(general,L("应用语言","Application language")));
+        automaticUpdates.IsChecked=draft.AutomaticallyCheckForUpdates;
+        automaticUpdates.Checked+=(_,_)=>{if(!binding){draft.AutomaticallyCheckForUpdates=true;Check();}};
+        automaticUpdates.Unchecked+=(_,_)=>{if(!binding){draft.AutomaticallyCheckForUpdates=false;Check();}};
+        Row(Group(general,L("软件更新","Software updates")),L("自动检查","Automatic checks"),L("只检查版本并提示；下载和重启安装由你确认。","Checks and notifies only; downloading and restarting require your confirmation."),automaticUpdates,"automaticUpdates",()=>automaticUpdates.IsChecked=true);
         restore.IsChecked=draft.RestoreWorkspace;restore.Checked+=RestoreChanged;restore.Unchecked+=RestoreChanged;
         Row(Group(general,L("启动与恢复","Startup and restore")),L("恢复布局","Restore layout"),L("下次启动恢复本地布局并重新启动 Shell，不恢复运行中的进程；SSH 需解锁后重连。","Restores local layout with new shells at next launch, not running processes. Unlock to reconnect SSH."),restore,"restore",()=>restore.IsChecked=true);
         BuildHighlighter(Group(general,L("文件预览","File preview")));

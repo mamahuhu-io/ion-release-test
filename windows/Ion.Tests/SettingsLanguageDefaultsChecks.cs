@@ -13,16 +13,24 @@ static class SettingsLanguageDefaultsChecks
         {
             var freshPaths=new AppPaths(Path.Combine(root,"fresh"));
             var fresh=new SettingsStore(freshPaths).Load();
+            Check(fresh.Value.AutomaticallyCheckForUpdates,"fresh configuration enables metadata-only update checks");
             Check(fresh.Value.Language=="system"&&!File.Exists(freshPaths.Settings),"new configuration follows system without creating settings");
             Check(UILanguage.Resolve(fresh.Value.Language,["de-DE"])=="de","new configuration selects a supported system language");
             Check(UILanguage.Resolve(fresh.Value.Language,["xx-ZZ"])=="en-US","unsupported system language falls back to English");
             // The actual settings store is portable; use existing absolute paths instead of Windows shell paths.
             var baseline=new AppSettings{Profiles=[new(){Id="powershell",Executable=Environment.ProcessPath!,Directory=Path.GetTempPath()}]};
+            var updateStore = new SettingsStore(new AppPaths(Path.Combine(root,"update-preferences")));
+            updateStore.Save(baseline);
+            var updateDraft = new SettingsDraft(baseline);
+            updateDraft.AutomaticallyCheckForUpdates = false;
+            Check(updateDraft.IsDirty && !updateDraft.Merge(baseline).AutomaticallyCheckForUpdates && baseline.AutomaticallyCheckForUpdates,"update preference is an independent editable draft");
+            updateStore.SaveReviewed(updateDraft.Merge(baseline),updateStore.ReviewEdit(baseline));
+            Check(!updateStore.Load().Value.AutomaticallyCheckForUpdates,"disabled update checks survive save and reload");
             foreach(int version in new[]{1,2})
             {
                 var paths=new AppPaths(Path.Combine(root,"legacy-"+version));
                 var doc=JsonSerializer.SerializeToNode(baseline with{Version=version},SettingsStore.Json)!.AsObject();
-                doc.Remove("Language");doc["FutureField"]="preserve me";
+                doc.Remove("AutomaticallyCheckForUpdates");doc.Remove("Language");doc["FutureField"]="preserve me";
                 string bytes=doc.ToJsonString();File.WriteAllText(paths.Settings,bytes);
                 var store=new SettingsStore(paths);var loaded=store.Load();
                 Check(loaded.Value.Language=="zh-CN"&&File.ReadAllText(paths.Settings)==bytes,"legacy v"+version+" retains implicit Chinese without rewriting bytes");

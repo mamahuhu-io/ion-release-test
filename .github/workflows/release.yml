@@ -3,11 +3,11 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Stable version (X.Y.Z)'
+        description: "Stable version (X.Y.Z)"
         required: true
         type: string
       publish:
-        description: 'Publish a GitHub Release after all artifacts pass'
+        description: "Publish a GitHub Release after all artifacts pass"
         default: false
         type: boolean
 permissions:
@@ -168,6 +168,14 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  android:
+    needs: preflight
+    uses: ./.github/workflows/android-release.yml
+    with:
+      version: ${{ inputs.version }}
+      build: ${{ needs.preflight.outputs.build }}
+    secrets: inherit
+
   windows-native:
     needs: preflight
     runs-on: ubuntu-24.04
@@ -249,14 +257,44 @@ jobs:
               --tag "v$env:RELEASE_VERSION" --version $version --architecture $env:UPDATE_ARCH --key $key `
               --public-key $env:UPDATE_PUBLIC_KEY
             if ($LASTEXITCODE) { throw 'Packaging failed' }
+            $compiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6/ISCC.exe'
+            if (!(Test-Path $compiler)) { throw 'Inno Setup 6 compiler is required' }
+            python dist/updates/package_windows_installer.py "$env:RUNNER_TEMP/ion-assets-$env:UPDATE_ARCH" `
+              --version $version --architecture $env:UPDATE_ARCH --compiler $compiler --key $key `
+              --public-key $env:UPDATE_PUBLIC_KEY
+            if ($LASTEXITCODE) { throw 'Installer packaging failed' }
           } finally { Remove-Item -Force $key -ErrorAction SilentlyContinue }
+      - name: Smoke-test current-user x64 install, reinstall and uninstall
+        if: matrix.architecture == 'x64'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:LOCALAPPDATA 'Programs/Ion-x64'
+          if (Test-Path $root) { throw 'Installer smoke test requires a fresh installation root' }
+          $data = Join-Path $env:LOCALAPPDATA 'Ion/Windows'
+          New-Item -ItemType Directory -Force $data | Out-Null
+          $sentinel = Join-Path $data ('installer-acceptance-' + [guid]::NewGuid().ToString('N') + '.txt')
+          [IO.File]::WriteAllText($sentinel, 'preserve-user-data')
+          $setup = "$env:RUNNER_TEMP/ion-assets-x64/Ion-v$env:RELEASE_VERSION-windows-x64-setup.exe"
+          try {
+            foreach ($attempt in 1..2) {
+              $installed = Start-Process $setup -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait -PassThru
+              if ($installed.ExitCode -ne 0) { throw "Installer failed: $($installed.ExitCode)" }
+              dotnet run --project test/updates/Ion.UpdateTests.csproj -- --audit-installed $root `
+                $env:RELEASE_REPOSITORY $env:UPDATE_PUBLIC_KEY "$env:RELEASE_VERSION.$env:RELEASE_BUILD" x64
+              if ($LASTEXITCODE) { throw 'Installed layout audit failed' }
+            }
+            $removed = Start-Process (Join-Path $root 'unins000.exe') -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait -PassThru
+            if ($removed.ExitCode -ne 0 -or (Test-Path (Join-Path $root 'app'))) { throw 'Uninstall did not remove the payload' }
+            if ([IO.File]::ReadAllText($sentinel) -ne 'preserve-user-data') { throw 'Uninstall modified user data' }
+          } finally { Remove-Item -Force $sentinel -ErrorAction SilentlyContinue }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: windows-${{ matrix.architecture }}-release
           path: ${{ runner.temp }}/ion-assets-${{ matrix.architecture }}/*
           if-no-files-found: error
   validate:
-    needs: [preflight, macos, windows]
+    needs: [preflight, macos, windows, android]
     runs-on: ubuntu-latest
     environment: release
     env:
@@ -269,9 +307,11 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - name: Install release validation dependencies
         run: sudo apt-get update && sudo apt-get install --yes python3-cryptography
+      - name: Prepare Android package verification tools
+        run: bash .github/scripts/android-ci-tools.sh --validation-only
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          pattern: '*-release'
+          pattern: "*-release"
           path: release-assets
           merge-multiple: true
       - name: Cross-check every asset even for build-only runs

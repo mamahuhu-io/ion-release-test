@@ -7,9 +7,9 @@ section: "privacy"
 order: 0
 ---
 
-_Updated November 30, 2026 · Provided by Mamahuhu · Contact: [support@mamahuhu.io](mailto:support@mamahuhu.io)_
+_Updated December 8, 2026 · Provided by Mamahuhu · Contact: [support@mamahuhu.io](mailto:support@mamahuhu.io)_
 
-This policy covers macOS, Windows, iPhone, and iPad. The sections on system OpenSSH, macOS diagnostics packaging, and automatic updates describe the Mac app. The mobile app is a remote SSH client.
+This policy covers macOS, Windows, iPhone, and iPad. The sections on system OpenSSH and macOS diagnostics packaging describe the Mac app; online updates cover both desktop platforms. The mobile app is a remote SSH client.
 
 ## Our default
 
@@ -79,7 +79,7 @@ Manually generated diagnostics use a fixed allowlist: product/build information,
 
 ## Updates
 
-Official direct-download macOS and Windows builds check and download updates from the Ion GitHub repository selected at build time, through GitHub and its download CDN. macOS uses Sparkle; Windows checks manually and asks before installing. Requests expose standard network information, but do not upload terminal content, connections, passwords or vault data. Development builds without update configuration cannot update online. Ion does not use Ghostty's update service.
+Official direct-download macOS and Windows builds check and download updates from the Ion GitHub repository selected at build time, through GitHub and its download CDN. macOS uses Sparkle; Windows checks version metadata once after launch by default; this can be disabled in Settings. Downloading and restarting to install require confirmation. Requests expose standard network information, but do not upload terminal content, connections, passwords or vault data. Development builds without update configuration cannot update online. Ion does not use Ghostty's update service.
 
 ## Removal and your choices
 

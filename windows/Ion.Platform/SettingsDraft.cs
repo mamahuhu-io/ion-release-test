@@ -10,17 +10,18 @@ public sealed class SettingsDraft
     public ShellProfile[] Profiles {get;set;}
     public string DefaultProfile {get;set;}
     public bool RestoreWorkspace {get;set;}
+    public bool AutomaticallyCheckForUpdates {get;set;}
     public Dictionary<string,string> Shortcuts {get;set;}
     static readonly JsonSerializerOptions fingerprintJson=new(){NumberHandling=System.Text.Json.Serialization.JsonNumberHandling.AllowNamedFloatingPointLiterals};
     string baseline;
     public SettingsDraft(AppSettings current)
     {
-        Appearance=current.Appearance;Terminal=current.Terminal;Profiles=current.Profiles.Select(p=>p with{Arguments=(string[])p.Arguments.Clone()}).ToArray();DefaultProfile=current.DefaultProfile;RestoreWorkspace=current.RestoreWorkspace;Shortcuts=new(current.Shortcuts);baseline=Fingerprint();
+        Appearance=current.Appearance;Terminal=current.Terminal;Profiles=current.Profiles.Select(p=>p with{Arguments=(string[])p.Arguments.Clone()}).ToArray();DefaultProfile=current.DefaultProfile;RestoreWorkspace=current.RestoreWorkspace;AutomaticallyCheckForUpdates=current.AutomaticallyCheckForUpdates;Shortcuts=new(current.Shortcuts);baseline=Fingerprint();
     }
-    string Fingerprint()=>JsonSerializer.Serialize(new{Appearance,Terminal,Profiles,DefaultProfile,RestoreWorkspace,Shortcuts=Shortcuts.OrderBy(p=>p.Key).ToArray()},fingerprintJson);
+    string Fingerprint()=>JsonSerializer.Serialize(new{Appearance,Terminal,Profiles,DefaultProfile,RestoreWorkspace,AutomaticallyCheckForUpdates,Shortcuts=Shortcuts.OrderBy(p=>p.Key).ToArray()},fingerprintJson);
     public bool IsDirty=>Fingerprint()!=baseline;
     public void Accept()=>baseline=Fingerprint();
-    public AppSettings Merge(AppSettings live)=>live with{Appearance=Appearance,Terminal=Terminal,Profiles=Profiles.Select(p=>p with{Arguments=(string[])p.Arguments.Clone()}).ToArray(),DefaultProfile=DefaultProfile,RestoreWorkspace=RestoreWorkspace,Shortcuts=new(Shortcuts),Workspaces=RestoreWorkspace?live.Workspaces:[],ActiveTab=RestoreWorkspace?live.ActiveTab:0};
+    public AppSettings Merge(AppSettings live)=>live with{Appearance=Appearance,Terminal=Terminal,Profiles=Profiles.Select(p=>p with{Arguments=(string[])p.Arguments.Clone()}).ToArray(),DefaultProfile=DefaultProfile,RestoreWorkspace=RestoreWorkspace,AutomaticallyCheckForUpdates=AutomaticallyCheckForUpdates,Shortcuts=new(Shortcuts),Workspaces=RestoreWorkspace?live.Workspaces:[],ActiveTab=RestoreWorkspace?live.ActiveTab:0};
     public Dictionary<string,string> Validate(AppSettings live,IEnumerable<string> usedProfiles,bool checkPaths=true)
     {
         var errors=new Dictionary<string,string>();void Error(string key,string code)=>errors.TryAdd(key,code);

@@ -39,6 +39,20 @@ static class UpdateDownloadChecks
             }));
             return await ReleaseUpdate.Download(client, "owner/Ion", publicKey, architecture, current, progress, token, TimeSpan.FromMilliseconds(stall ? 80 : 10000));
         }
+        // A version check must never request the archive or create a download.
+        var signedJson = JsonSerializer.SerializeToUtf8Bytes(manifest);
+        var signedBytes = key.SignData(signedJson, HashAlgorithmName.SHA256, RSASignaturePadding.Pss);
+        int archiveRequests = 0;
+        using var checkingClient = new HttpClient(new Handler((request, cancellation) =>
+        {
+            var url = request.RequestUri!.AbsoluteUri;
+            if (url.EndsWith(".zip")) { archiveRequests++; throw new Exception("Check downloaded the archive"); }
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(url.EndsWith(".json") ? signedJson : signedBytes) });
+        }));
+        var offered = await ReleaseUpdate.Check(checkingClient, "owner/Ion", publicKey, architecture, new(1, 0, 0, 0), default);
+        if (offered?.Manifest != manifest || archiveRequests != 0) throw new Exception("Metadata-only check failed"); checks++;
+        if (await ReleaseUpdate.Check(checkingClient, "owner/Ion", publicKey, architecture, new(1, 2, 3, 4), default) != null) throw new Exception("Equal version offered"); checks++;
+
         async Task Reject(Func<Task<DownloadedUpdate?>> operation, Type expected)
         {
             var before = Directory.GetDirectories(Path.GetTempPath(), "Ion-Update-*").ToHashSet();
@@ -52,7 +66,30 @@ static class UpdateDownloadChecks
         }
         var downloaded = await Fetch(manifest, payload, new Version(1, 0, 0, 0));
         if (downloaded == null || !File.ReadAllBytes(Path.Combine(downloaded.Directory, "update.zip")).SequenceEqual(payload)) throw new Exception("Download mismatch");
-        Directory.Delete(downloaded.Directory, true); checks++;
+        var cacheRoot = Path.Combine(Path.GetTempPath(), "ion-cache-check-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var cached = UpdateCache.Save(cacheRoot, downloaded);
+            Directory.Delete(downloaded.Directory, true); // The cache must survive losing the download/old process.
+            if (UpdateCache.Restore(cacheRoot, new(1, 0, 0, 0), "owner/Ion", publicKey, architecture)?.Manifest != manifest)
+                throw new Exception("Cached update was not restored"); checks++;
+            if (UpdateCache.Restore(cacheRoot, new(1, 2, 3, 4), "owner/Ion", publicKey, architecture) != null)
+                throw new Exception("Cached equal version was offered"); checks++;
+            if (UpdateCache.Restore(cacheRoot, new(1, 0, 0, 0), "other/repo", publicKey, architecture) != null)
+                throw new Exception("Foreign cached update was offered"); checks++;
+            File.WriteAllBytes(Path.Combine(cached.Directory, "update.zip"), [5, 4, 3, 2, 1]);
+            if (UpdateCache.Restore(cacheRoot, new(1, 0, 0, 0), "owner/Ion", publicKey, architecture) != null)
+                throw new Exception("Corrupt cached update was offered"); checks++;
+            File.WriteAllBytes(Path.Combine(cached.Directory, "update.zip"), payload);
+            File.WriteAllBytes(Path.Combine(cached.Directory, "manifest.sig"), new byte[signedBytes.Length]);
+            if (UpdateCache.Restore(cacheRoot, new(1, 0, 0, 0), "owner/Ion", publicKey, architecture) != null)
+                throw new Exception("Unsigned cached update was offered"); checks++;
+            var otherInstallation = UpdateCache.ForInstallation(cacheRoot, Path.Combine(cacheRoot, "other-app"));
+            if (otherInstallation == UpdateCache.ForInstallation(cacheRoot, Path.Combine(cacheRoot, "app")))
+                throw new Exception("Installations share a cache"); checks++;
+        }
+        finally { Directory.Delete(cacheRoot, true); }
+        checks++;
         if (await Fetch(manifest, [], new Version(1, 2, 3, 4)) != null) throw new Exception("Offered an equal version"); checks++;
         if (await Fetch(manifest, [], new Version(2, 0, 0, 0)) != null) throw new Exception("Offered a downgrade"); checks++;
         await Reject(() => Fetch(manifest, payload, new(1, 0, 0, 0), badSignature: true), typeof(InvalidDataException));

@@ -19,8 +19,14 @@ android {
             abiFilters +=
                 (providers.gradleProperty("ionAbis").orNull ?: "arm64-v8a,x86_64").split(",")
         }
-        versionCode = 4
-        versionName = "0.1.0"
+        versionCode = providers.gradleProperty("ionVersionCode").orNull?.toInt() ?: 4
+        versionName = providers.gradleProperty("ionVersionName").orNull ?: "1.4.2"
+        require(versionCode in 1..2100000000) { "Invalid Android version code" }
+        require(
+            Regex("(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)").matches(versionName!!)
+        ) {
+            "Use a canonical X.Y.Z Android version name"
+        }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         if (providers.gradleProperty("ionTestBuildType").orNull == "qa") {
             testInstrumentationRunnerArguments["notClass"] =
@@ -113,6 +119,13 @@ tasks
     .configureEach { dependsOn(copyVaultVector) }
 
 val productionKeystore = providers.environmentVariable("ION_ANDROID_KEYSTORE").orNull
+
+if (
+    providers.gradleProperty("ionRequireReleaseSigning").orNull == "true" &&
+        productionKeystore.isNullOrBlank()
+) {
+    throw GradleException("Release APK requires the existing production signing identity")
+}
 
 if (productionKeystore != null) {
     android.signingConfigs.create("production") {

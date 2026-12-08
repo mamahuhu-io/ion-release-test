@@ -44,10 +44,10 @@ sealed partial class SettingsWindow
     async Task ResetSection()
     {
         if(readOnly||busy||presenting)return;presenting=true;Check();ContentDialogResult choice;
-        try{choice=await Confirm(L("重置此分区？","Reset this section?"),section switch{0=>L("重置启动恢复、通知与关闭选项，不改变语言偏好。保存后生效。","Resets startup restore, notification and closing preferences. Language preferences are unchanged. Save to apply."),1=>L("重置主题、字体、字号与光标草稿，不立即改变现有会话。保存后生效。","Resets draft theme, font, size and cursor. Existing sessions are unchanged until saving."),_=>L("恢复终端行为、默认快捷键和默认 Shell 选择，不删除 Shell 配置、主机或保险库。保存后生效。","Restores terminal behavior, shortcuts and default shell selection without deleting profiles, hosts or vaults. Save to apply.")},L("重置草稿","Reset draft"));}
+        try{choice=await Confirm(L("重置此分区？","Reset this section?"),section switch{0=>L("重置启动恢复、自动检查更新、通知与关闭选项，不改变语言偏好。保存后生效。","Resets startup restore, automatic update checks, notification and closing preferences. Language preferences are unchanged. Save to apply."),1=>L("重置主题、字体、字号与光标草稿，不立即改变现有会话。保存后生效。","Resets draft theme, font, size and cursor. Existing sessions are unchanged until saving."),_=>L("恢复终端行为、默认快捷键和默认 Shell 选择，不删除 Shell 配置、主机或保险库。保存后生效。","Restores terminal behavior, shortcuts and default shell selection without deleting profiles, hosts or vaults. Save to apply.")},L("重置草稿","Reset draft"));}
         finally{presenting=false;Check();}
         if(choice!=ContentDialogResult.Primary)return;
-        if(section==0){draft.RestoreWorkspace=true;draft.Terminal=draft.Terminal with{CommandNotifications=false,CommandNotificationSeconds=10,CommandNotificationAction="attention",Bell="off",ConfirmClose="always"};}
+        if(section==0){draft.RestoreWorkspace=true;draft.AutomaticallyCheckForUpdates=true;draft.Terminal=draft.Terminal with{CommandNotifications=false,CommandNotificationSeconds=10,CommandNotificationAction="attention",Bell="off",ConfirmClose="always"};}
         else if(section==1)draft.Appearance=new();
         else if(section==2){var general=draft.Terminal;draft.Terminal=new TerminalPreferences{CommandNotifications=general.CommandNotifications,CommandNotificationSeconds=general.CommandNotificationSeconds,CommandNotificationAction=general.CommandNotificationAction,Bell=general.Bell,ConfirmClose=general.ConfirmClose};draft.Shortcuts=new(new AppSettings().Shortcuts);draft.DefaultProfile=draft.Profiles.Any(p=>p.Id=="powershell")?"powershell":draft.Profiles[0].Id;}
         SyncControls();Check();
@@ -66,7 +66,7 @@ sealed partial class SettingsWindow
     }
     void SyncControls()
     {
-        binding=true;foreach(var update in preferenceBindings)update();restore.IsChecked=draft.RestoreWorkspace;font.SelectedItem=draft.Appearance.FontFamily;fontSize.Value=draft.Appearance.FontSize;theme.ApplyDraft(draft.Appearance);
+        binding=true;foreach(var update in preferenceBindings)update();restore.IsChecked=draft.RestoreWorkspace;automaticUpdates.IsChecked=draft.AutomaticallyCheckForUpdates;font.SelectedItem=draft.Appearance.FontFamily;fontSize.Value=draft.Appearance.FontSize;theme.ApplyDraft(draft.Appearance);
         foreach(var (id,input) in shortcutInputs)input.Text=draft.Shortcuts[id];RefreshProfiles();languagePicker.SelectedItem=languagePicker.Items.Cast<App.SettingChoice>().Single(l=>l.Value==language.Selection);LanguageState();binding=false;
     }
     void OpenPath(string path)

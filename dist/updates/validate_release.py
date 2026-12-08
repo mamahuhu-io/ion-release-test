@@ -6,12 +6,16 @@ import json
 from pathlib import Path
 import plistlib
 import re
+import sys
 import xml.etree.ElementTree as ET
 import zipfile
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from verify_sparkle import verify as verify_sparkle
 from package_windows import windows_name, file_sha256
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'android'))
+import android_release
 
 NS = '{http://www.andymatuschak.org/xml-namespaces/sparkle}'
 
@@ -79,6 +83,27 @@ def validate(directory, repository, version, build, sparkle_key, windows_key):
                 if inventory.get(field) != value:
                     raise ValueError('Windows inventory mismatch: '+field)
         expected.update([metadata_name, signature_name, archive_name])
+        setup_name = f'Ion-v{version}-windows-{architecture}-setup.exe'
+        setup_metadata_name = f'windows-{architecture}-setup.json'
+        setup_signature_name = f'windows-{architecture}-setup.sig'
+        setup_raw = (directory / setup_metadata_name).read_bytes()
+        public.verify((directory / setup_signature_name).read_bytes(), setup_raw,
+                      padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=32), hashes.SHA256())
+        setup = json.loads(setup_raw)
+        for field, value in [('repository', repository), ('version', version+'.'+build),
+                             ('architecture', architecture), ('url', prefix+setup_name),
+                             ('scope', 'current-user'), ('payload_sha256', checksum)]:
+            if setup.get(field) != value:
+                raise ValueError('Windows installer manifest mismatch: '+field)
+        setup_path = directory / setup_name
+        with setup_path.open('rb') as executable:
+            if executable.read(2) != b'MZ':
+                raise ValueError('Windows installer is not an executable')
+        if setup.get('size') != setup_path.stat().st_size or setup.get('sha256') != file_sha256(setup_path):
+            raise ValueError('Windows installer checksum/length mismatch')
+        expected.update([setup_name, setup_metadata_name, setup_signature_name])
+    android_certificate = (Path(__file__).resolve().parents[2] / 'android/release-certificate.sha256').read_text().strip()
+    expected.update(android_release.validate(directory, repository, version, build, android_certificate))
     actual = {file.name for file in directory.iterdir()}
     if actual - {'SHA256SUMS'} != expected:
         raise ValueError('Missing or unexpected release assets: '+str(actual ^ expected))

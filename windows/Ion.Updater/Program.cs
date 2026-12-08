@@ -12,6 +12,7 @@ var data = Path.GetFullPath(args[3]);
 var parent = Path.GetDirectoryName(target) ?? throw new InvalidDataException("Invalid installation path.");
 var staged = Path.Combine(parent, ".Ion-stage-" + Guid.NewGuid().ToString("N"));
 var backup = Path.Combine(parent, ".Ion-backup-" + Guid.NewGuid().ToString("N"));
+using var installerGuard = new Mutex(false, "Local\\Ion.Updater." + ReleaseUpdate.Architecture);
 bool swapAttempted = false;
 try
 {
@@ -61,7 +62,11 @@ try
             UpdateHandoff.WaitForStartup(restarted, acknowledgement);
         });
     }
-    TryReport("Updated successfully. Previous installation: " + backup);
+    string registrationWarning = "";
+    try { UserInstallation.UpdateVersion(target, manifest.Version, ReleaseUpdate.Architecture); }
+    catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+    { registrationWarning = "\nThe application was updated, but Windows version registration could not be refreshed: " + error.Message; }
+    TryReport("Updated successfully. Previous installation: " + backup + registrationWarning);
     return 0;
 }
 catch (Exception error)

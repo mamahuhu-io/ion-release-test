@@ -41,4 +41,5 @@ public sealed partial class WorkbenchView : UserControl
     internal Grid ContentBody=>Body;
     internal TabView Tabs=>TerminalTabs;
     internal InfoBar Message=>Notice;
+    internal InfoBar Updates=>UpdateNotice;
 }

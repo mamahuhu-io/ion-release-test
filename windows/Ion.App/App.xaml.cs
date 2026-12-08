@@ -28,6 +28,7 @@ public partial class App : Application
     SSHTrustStore? sshTrust;
     readonly DispatcherTimer saveTimer = new() { Interval = TimeSpan.FromMilliseconds(500) };
     FileStream? instanceLock;
+    Mutex? installationMutex;
     bool initialized, serviceDialogOpen, closing, closeApproved, readOnly;
     int fileDialogDepth;
     bool dialogOpen {get=>serviceDialogOpen||fileDialogDepth>0;set=>serviceDialogOpen=value;}
@@ -44,6 +45,7 @@ public partial class App : Application
     }
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
+        installationMutex = new Mutex(false, "Local\\Ion.App." + Ion.Updates.ReleaseUpdate.Architecture);
         string[] argv = Environment.GetCommandLineArgs(); int dataIndex = Array.IndexOf(argv, "--data-dir");
         if (dataIndex >= 0 && dataIndex + 1 >= argv.Length) throw new ArgumentException("--data-dir requires a path.");
         if((argv.Contains("--st4-acceptance")||argv.Contains("--st3-acceptance")||argv.Contains("--st2-acceptance")||argv.Contains("--st1-acceptance")||argv.Contains("--ssh-form-acceptance")||argv.Contains("--ssh-experience-acceptance")||argv.Contains("--sv4-acceptance")||argv.Contains("--sv3-acceptance")||argv.Contains("--sv2-acceptance")||argv.Contains("--sync-unified-acceptance")||argv.Contains("--a2-directory-acceptance")||argv.Contains("--sftp-alignment-acceptance")||argv.Contains("--ssh-bridge-acceptance")||argv.Contains("--ssh-directory-acceptance")||argv.Contains("--ux1a-acceptance")||argv.Contains("--ux2a-acceptance")||argv.Contains("--ux2b-acceptance")||argv.Contains("--ux3-acceptance")||argv.Contains("--ux3-live-acceptance")) && (dataIndex<0 || Directory.Exists(argv[dataIndex+1])))throw new ArgumentException("SSH bridge acceptance requires a fresh explicit data directory.");
@@ -123,7 +125,7 @@ public partial class App : Application
             syncPolling=true;try{await vault.TryAutomaticSyncAsync(syncLifetime.Token);}catch(OperationCanceledException){}finally{syncPolling=false;}
         };
         syncTimer.Start(); shellTimer.Start();
-        window.Closed += (_, _) => { closing = true;settingsWindow?.ClosePermanently();vaultWindow?.ClosePermanently();sshManager?.CloseWindow(true);foreach(var syncWindow in synchronizationWindows.Values.ToArray())syncWindow.Close();transferCenter?.ClosePermanently();_ = transferRegistry.DisposeAsync();foreach(var browser in fileBrowsers.Values)_ = browser.StopAsync(); shellTimer.Stop(); syncTimer.Stop();syncLifetime.Cancel(); saveTimer.Stop(); foreach (var w in Workspaces) w.Dispose(); vault?.Dispose(); sshTrust?.Dispose(); paths.Log("window-closed", new { }); instanceLock?.Dispose(); };
+        window.Closed += (_, _) => { closing = true;StopUpdates();installationMutex?.Dispose();settingsWindow?.ClosePermanently();vaultWindow?.ClosePermanently();sshManager?.CloseWindow(true);foreach(var syncWindow in synchronizationWindows.Values.ToArray())syncWindow.Close();transferCenter?.ClosePermanently();_ = transferRegistry.DisposeAsync();foreach(var browser in fileBrowsers.Values)_ = browser.StopAsync(); shellTimer.Stop(); syncTimer.Stop();syncLifetime.Cancel(); saveTimer.Stop(); foreach (var w in Workspaces) w.Dispose(); vault?.Dispose(); sshTrust?.Dispose(); paths.Log("window-closed", new { }); instanceLock?.Dispose(); };
         bool updateStartupAcknowledged = false;
         void AcknowledgeUpdateStartup()
         {
@@ -134,6 +136,7 @@ public partial class App : Application
         root.Loaded += (_, _) => AcknowledgeUpdateStartup();
         window.Activate();
         AcknowledgeUpdateStartup();
+        _ = InitializeUpdates();
         if (loaded.Warning != null) ShowError(loaded.Warning);
         paths.Log("window-opened", new { tabs = tabs.TabItems.Count, architecture = System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture.ToString() });
         if(argv.Contains("--sftp-alignment-acceptance"))_ = SFTPAlignmentAcceptance();
@@ -198,6 +201,7 @@ public partial class App : Application
         sshManager?.ApplyTheme(root,chromeBrushes);
         vaultWindow?.ApplyTheme(root,chromeBrushes);
         settingsWindow?.ApplyTheme(root,chromeBrushes);
+        updateWindow?.ApplyTheme(root,chromeBrushes);
         foreach(var syncWindow in synchronizationWindows.Values.ToArray())syncWindow.ApplyTheme(root,chromeBrushes);
         foreach(var browser in fileBrowsers.Values)browser.ApplyPreviewTheme(root,chromeBrushes);
         UpdateTerminalChrome();

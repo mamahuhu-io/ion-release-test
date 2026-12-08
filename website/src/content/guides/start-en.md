@@ -17,9 +17,11 @@ Choose a device on the [Get Ion page](/download). Have your server address, user
 
 ## Windows
 
-1. Choose the build that matches your Windows architecture on the Get Ion page and follow its installation or extraction instructions. Open Ion and choose a local shell, such as PowerShell, in Settings.
+1. Choose the build matching your Windows architecture. The recommended current-user EXE installer needs no administrator permissions. Alternatively, extract the ZIP into a dedicated writable program folder. Open Ion and choose a local shell, such as PowerShell, in Settings.
 2. Open the vault or connection manager from the sidebar. Create or unlock the vault, then add a host with its address, username, and authentication method.
 3. Verify the server fingerprint on the first connection. Once connected, open SFTP Files from the toolbar.
+
+Open **More actions → Check for updates** to review a new version and choose to download it. Downloads continue in the background when the update window closes; restart to install when convenient. Automatic checks fetch version metadata only and can be disabled under **Settings → General → Software updates**.
 
 ## iOS
 

@@ -30,7 +30,10 @@
                     </StackPanel>
             </TitleBar.RightHeader>
         </TitleBar>
-        <InfoBar Grid.Row="1" x:Name="Notice" IsOpen="False" Visibility="Collapsed" IsClosable="True" Margin="12,4"/>
+        <StackPanel Grid.Row="1">
+            <InfoBar x:Name="Notice" IsOpen="False" Visibility="Collapsed" IsClosable="True" Margin="12,4"/>
+            <InfoBar x:Name="UpdateNotice" IsOpen="False" Visibility="Collapsed" IsClosable="True" Margin="12,4"/>
+        </StackPanel>
         <Grid Grid.Row="2" x:Name="Body">
             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
             <Border x:Name="Sidebar" Width="248" BorderThickness="0,0,1,0" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" Background="{ThemeResource LayerFillColorDefaultBrush}">

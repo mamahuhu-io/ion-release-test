@@ -7,7 +7,7 @@ section: "privacy"
 order: 0
 ---
 
-_更新于 2026 年 11 月 30 日 · 由 Mamahuhu 提供 · 联系：[support@mamahuhu.io](mailto:support@mamahuhu.io)_
+_更新于 2026 年 12 月 8 日 · 由 Mamahuhu 提供 · 联系：[support@mamahuhu.io](mailto:support@mamahuhu.io)_
 
 ## 应用隐私与遥测
 
@@ -173,7 +173,7 @@ python3 dist/macos/diagnostics.py purge
 
 ## 自动更新
 
-官方 macOS 和 Windows 直接下载版可从构建时指定的 Ion GitHub 仓库检查和下载更新；请求会经过 GitHub 及其下载 CDN。macOS 使用 Sparkle，Windows 由用户手动检查并确认安装。更新请求包含网络协议所需的信息，不上传终端内容、连接、密码或保险库数据。未配置更新源的开发构建不可在线更新。Ion 不访问 Ghostty 更新服务。
+官方 macOS 和 Windows 直接下载版可从构建时指定的 Ion GitHub 仓库检查和下载更新；请求会经过 GitHub 及其下载 CDN。macOS 使用 Sparkle，Windows 默认在启动后检查一次版本信息，可在设置中关闭；下载和重启安装均由用户确认。更新请求包含网络协议所需的信息，不上传终端内容、连接、密码或保险库数据。未配置更新源的开发构建不可在线更新。Ion 不访问 Ghostty 更新服务。
 
 ## AI 功能
 
