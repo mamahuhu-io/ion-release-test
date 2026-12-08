@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.4.3
+
+This release includes the latest Windows installer/update work, signed Android
+release packaging and macOS DMG signing diagnostics. It is also an acceptance
+candidate for updating the official GitHub 1.4.0 release directly to 1.4.3.
+
+- Include Windows per-user installers, update progress and cached downloads.
+- Include the signed Android APK release workflow and package verification.
+- Retain macOS DMG signing diagnostics and retry bounded signing attempts.
+- Set the default core, macOS, Android and Nix package versions to 1.4.3.
+- Keep the existing repository update feeds and signing keys so the installed
+  1.4.0 release can discover the newer stable release without intermediate installs.
+
+Manual acceptance: install the official 1.4.0 release, check for updates, install
+1.4.3 and restart. Verify the displayed version, existing settings and vault access,
+then check for updates again. These are expected results to verify, not a claim
+that an interactive installation has already been tested.
+
 ## 1.4.1
 
 This release is an online-update acceptance candidate for upgrading the signed
