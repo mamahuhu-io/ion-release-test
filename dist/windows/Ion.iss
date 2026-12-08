@@ -107,7 +107,7 @@ begin
       exit;
     end;
   end;
-  PreviousPayload := ExpandConstant('{app}\.Ion-setup-backup-') + GetDateTimeString('yyyymmddhhnnss', '', '');
+  PreviousPayload := ExpandConstant('{app}\.Ion-setup-backup-') + GetDateTimeString('yyyymmddhhnnss', #0, #0);
   if DirExists(PreviousPayload) or not RenameFile(Payload, PreviousPayload) then begin
     Result := 'Could not prepare Ion for installation. Close all Ion windows and retry.';
     exit;

@@ -204,6 +204,7 @@ jobs:
     timeout-minutes: 120
     environment: release
     strategy:
+      fail-fast: false
       matrix:
         architecture: [x64, arm64]
     env:
@@ -278,8 +279,12 @@ jobs:
           $setup = "$env:RUNNER_TEMP/ion-assets-x64/Ion-v$env:RELEASE_VERSION-windows-x64-setup.exe"
           try {
             foreach ($attempt in 1..2) {
-              $installed = Start-Process $setup -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait -PassThru
-              if ($installed.ExitCode -ne 0) { throw "Installer failed: $($installed.ExitCode)" }
+              $log = Join-Path $env:RUNNER_TEMP "ion-setup-$attempt.log"
+              $installed = Start-Process $setup -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', ('/LOG="' + $log + '"') -Wait -PassThru
+              if ($installed.ExitCode -ne 0) {
+                Get-Content $log
+                throw "Installer failed: $($installed.ExitCode)"
+              }
               dotnet run --project test/updates/Ion.UpdateTests.csproj -- --audit-installed $root `
                 $env:RELEASE_REPOSITORY $env:UPDATE_PUBLIC_KEY "$env:RELEASE_VERSION.$env:RELEASE_BUILD" x64
               if ($LASTEXITCODE) { throw 'Installed layout audit failed' }
@@ -288,6 +293,14 @@ jobs:
             if ($removed.ExitCode -ne 0 -or (Test-Path (Join-Path $root 'app'))) { throw 'Uninstall did not remove the payload' }
             if ([IO.File]::ReadAllText($sentinel) -ne 'preserve-user-data') { throw 'Uninstall modified user data' }
           } finally { Remove-Item -Force $sentinel -ErrorAction SilentlyContinue }
+      - name: Retain installer failure diagnostics
+        if: failure() && matrix.architecture == 'x64'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: windows-x64-installer-diagnostics
+          path: ${{ runner.temp }}/ion-setup-*.log
+          if-no-files-found: ignore
+          retention-days: 7
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: windows-${{ matrix.architecture }}-release
