@@ -20,7 +20,7 @@ export HOMEBREW_NO_AUTO_UPDATE=1
 # Keep the runner's installed tools instead of upgrading their entire dependency
 # trees, which can trigger lengthy source builds on Intel runners.
 missing_formulae=()
-for formula in nushell cmake gettext openssl@3 pandoc; do
+for formula in cmake gettext openssl@3; do
     if ! brew list --versions "$formula" >/dev/null 2>&1; then
         missing_formulae+=("$formula")
     fi
@@ -28,6 +28,32 @@ done
 if (( ${#missing_formulae[@]} > 0 )); then
     brew install "${missing_formulae[@]}"
 fi
+# Official prebuilt tools avoid pulling compiler toolchains into the build host.
+case "$(uname -m)" in
+    arm64)
+        nu_arch=aarch64; pandoc_arch=arm64
+        nu_hash=1d0e642ef3bff22113a82749a0fa24a0126f4fea0db46a5909e56e94a4b57527
+        pandoc_hash=58d6593884fec9d4424b641b92503c316d9c36decb2891ff8d73ae74dd3b6304 ;;
+    x86_64)
+        nu_arch=x86_64; pandoc_arch=x86_64
+        nu_hash=f44a99227d1fd19d7da9b4a60adbe32bf45700dc25f1a3cb08e4979dee0c1b2f
+        pandoc_hash=891708579061e7b1c1a6ce0df30ebb3cb2b6d0ca045ed3c8554ab830c1e0c270 ;;
+    *) echo 'Unsupported runner architecture' >&2; exit 1 ;;
+esac
+curl --fail --location --retry 3 --connect-timeout 30 --max-time 600 --output "$RUNNER_TEMP/ion-nu.tar.gz" \
+    "https://github.com/nushell/nushell/releases/download/0.117.0/nu-0.117.0-$nu_arch-apple-darwin.tar.gz"
+printf '%s  %s\n' "$nu_hash" "$RUNNER_TEMP/ion-nu.tar.gz" | shasum -a 256 --check
+mkdir -p "$RUNNER_TEMP/ion-tools/bin"
+tar -xzf "$RUNNER_TEMP/ion-nu.tar.gz" --strip-components=1 -C "$RUNNER_TEMP/ion-tools/bin" "nu-0.117.0-$nu_arch-apple-darwin/nu"
+curl --fail --location --retry 3 --connect-timeout 30 --max-time 600 --output "$RUNNER_TEMP/ion-pandoc.zip" \
+    "https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-$pandoc_arch-macOS.zip"
+printf '%s  %s\n' "$pandoc_hash" "$RUNNER_TEMP/ion-pandoc.zip" | shasum -a 256 --check
+unzip -q "$RUNNER_TEMP/ion-pandoc.zip" -d "$RUNNER_TEMP/ion-pandoc"
+install -m 755 "$RUNNER_TEMP/ion-pandoc/pandoc-3.14-$pandoc_arch/bin/pandoc" "$RUNNER_TEMP/ion-tools/bin/pandoc"
+export PATH="$RUNNER_TEMP/ion-tools/bin:$PATH"
+printf '%s\n' "$RUNNER_TEMP/ion-tools/bin" >> "$GITHUB_PATH"
+nu --version
+pandoc --version
 printf '%s\n' "$(brew --prefix openssl@3)/bin" >> "$GITHUB_PATH"
 printf '%s\n' "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
 if command -v python3.12 >/dev/null; then
