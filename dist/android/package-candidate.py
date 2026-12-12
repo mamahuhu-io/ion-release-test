@@ -38,7 +38,7 @@ output.mkdir(parents=True, exist_ok=False)
 for source, name in files.items():
     shutil.copy2(ROOT / source, output / name)
 shutil.copy2(ROOT / 'android/README.md', output / 'README.md')
-shutil.copy2(ROOT / 'docs/android-candidate-validation.md', output / 'VALIDATION.md')
+shutil.copy2(ROOT / 'docs/android-validation.md', output / 'VALIDATION.md')
 metadata = {
     'versionName': version_name,
     'versionCode': version_code,

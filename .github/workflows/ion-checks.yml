@@ -35,6 +35,8 @@ jobs:
             python3 test/public-source-checks.py --without-docs
             python3 dist/source_inventory.py --verify-inputs
           fi
+      - name: Check public-source guard regressions
+        run: python3 test/public-source-checks-tests.py
       - name: Check release signing guards offline
         run: |
           python3 test/macos/release-signing-tests.py
@@ -49,3 +51,44 @@ jobs:
           python3 test/macos/ios-platform-tests.py
           python3 test/macos/ios-cloud-configuration-tests.py
           python3 test/macos/ios-remote-home-checks.py
+
+  windows-localization:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: windows/global.json
+      - name: Check source extraction and catalog guard regressions
+        run: |
+          dotnet run --project windows/tools/LocalizationSource/LocalizationSource.csproj -- --self-test
+          python3 test/windows/localization-inventory-tests.py
+      - name: Check authored Windows UI resource references
+        run: python3 windows/tools/localization_inventory.py --check-catalogs
+      - name: Check embedded resources, formatting and saved language continuity
+        run: dotnet run --project test/windows/settings-language/SettingsLanguage.csproj
+
+  source-secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install pinned secret scanner
+        env:
+          GOBIN: ${{ runner.temp }}/ion-audit-tools
+          GOSUMDB: sum.golang.org
+        run: go install github.com/zricethezav/gitleaks/v8@v8.24.2
+      - name: Scan available history without exposing secret values
+        run: >-
+          "$RUNNER_TEMP/ion-audit-tools/gitleaks" git
+          --no-banner --redact=100 --log-opts=--all
+          --report-format=json --report-path="$RUNNER_TEMP/ion-history-redacted.json"

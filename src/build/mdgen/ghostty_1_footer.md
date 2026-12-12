@@ -9,10 +9,10 @@ _\$HOME/Library/Application Support/io.mamahuhu.ion/config_
 : **On macOS**, location of the default configuration file. This location takes
 precedence over the XDG environment locations.
 
-_\$LOCALAPPDATA/ion/config_
-
-: **On Windows**, if _\$XDG_CONFIG_HOME_ is not set, _\$LOCALAPPDATA_ will be searched
-for configuration files.
+The native Windows WinUI app uses
+`%LOCALAPPDATA%\Ion\Windows\settings.json` by default, or the directory selected
+with `--data-dir`. It has its own settings model; the configuration-file options
+in this manual describe the shared core and macOS/GTK host integration.
 
 # ENVIRONMENT
 
@@ -32,10 +32,6 @@ for configuration files.
 
 : **MACOS ONLY** default location for configuration files. This location takes
 precedence over the XDG environment locations.
-
-**LOCALAPPDATA**
-
-: **WINDOWS ONLY:** alternate location to search for configuration files.
 
 **ION_LOG**
 

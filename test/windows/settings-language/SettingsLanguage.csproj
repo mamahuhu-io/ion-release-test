@@ -12,6 +12,9 @@
     <Compile Include="../../../windows/Ion.Platform/TerminalThemes.cs" Link="Platform/TerminalThemes.cs" />
     <Compile Include="../../../windows/Ion.Platform/LocalShell.cs" Link="Platform/LocalShell.cs" />
     <Compile Include="../../../windows/Ion.Tests/SettingsLanguageDefaultsChecks.cs" Link="SettingsLanguageDefaultsChecks.cs" />
+    <Compile Include="../../../windows/Ion.Tests/LocalizationChecks.cs" Link="LocalizationChecks.cs" />
+    <Compile Include="../../../windows/Ion.Platform/SSHConnectionErrors.cs" Link="Platform/SSHConnectionErrors.cs" />
+    <Compile Include="../../../windows/Ion.Platform/SessionTitles.cs" Link="Platform/SessionTitles.cs" />
     <EmbeddedResource Include="../../../windows/Ion.Platform/Resources/themes.json" LogicalName="Ion.Platform.Resources.themes.json" />
     <EmbeddedResource Include="../../../windows/Ion.Platform/Resources/Localization/*.json" LogicalName="Ion.Platform.Resources.Localization.%(Filename)%(Extension)" />
   </ItemGroup>

@@ -1,11 +1,9 @@
 # Localizing Ion: The Contributors' Guide
 
-Ion uses the `gettext` library/framework for localization, which has the
-distinct benefit of being able to be consumed directly by our two main
-app runtimes: macOS and GTK (Linux). The core would ideally remain agnostic
-to localization efforts, as not all consumers of libghostty would be interested
-in localization support. Thus, implementors of app runtimes are left responsible
-for any localization that they may add.
+Ion uses platform-owned localization resources. The shared terminal core does
+not select a UI language or translate terminal output and user-provided data.
+GTK uses gettext; Apple, Windows and Android use their own resource systems.
+See the [language policy](../docs/documentation-policy.md) before editing messages.
 
 ## GTK
 
@@ -90,7 +88,69 @@ C functions that can be called either by Zig code directly, or by the GTK builde
 > that offer no-op symbols for the translation functions, or by using a build of
 > `libintl` that works for them.
 
-## macOS
+## macOS and iOS
 
-> [!NOTE]
-> The localization system is not yet implemented for macOS.
+Edit `macos/Sources/Localization/<locale>.lproj/Localizable.strings` and, for
+localized application metadata, `InfoPlist.strings`. `L10n` in
+`macos/Sources/Helpers/L10n.swift` selects native resources. Preserve existing
+source keys and format placeholders; changing a key requires updating its callers
+and every supported resource catalog together. Do not edit generated gettext
+catalogs to change Apple application messages.
+
+Run the source checks from the repository root:
+
+```sh
+python3 test/macos/apple-localization-checks.py
+```
+
+Native runtime tests live in `macos/Tests/AppleLocalizationRuntimeTests.swift`.
+Check the actual macOS/iOS candidate for fallback, plural/format arguments,
+long text, accessibility and saved language choices; source checks alone do not
+establish UI acceptance.
+
+## Windows
+
+Edit `windows/Ion.Platform/Resources/Localization/<locale>.json`. The owning
+`UILanguage` implementation handles keys, legacy bilingual messages, formatting
+and English fallback. Preserve key identity and placeholder indices across all
+catalogs. Existing bilingual callers are compatibility inputs, not permission to
+add unlocalized diagnostics.
+
+```sh
+python3 windows/tools/localization_inventory.py --check-catalogs
+```
+
+The audit requires a .NET 10 SDK (see `windows/global.json`); set `ION_DOTNET`
+when the executable is not on PATH. It parses C# with the SDK's Roslyn parser,
+checks literal and interpolated resource keys against every catalog, and reports
+unresolved resource selectors. CI rejects missing/empty keys, unequal catalogs,
+placeholder mismatches and unresolved selectors. Do not suppress missing keys or
+infer translations automatically from Apple resource matches.
+
+Keep new messages in all supported catalogs. English fallback remains a runtime
+safety measure for unknown keys; it is not a substitute for translations. Native
+layout and translation quality still require UI review.
+
+Run the portable settings/language checks in
+[the Windows test guide](../test/windows/README.md), then verify the native app
+selector, restart behavior and layout on Windows. Apple catalog matches shown
+by the inventory are review candidates, not automatic translations.
+
+## Android
+
+Edit `android/localization/en.json` and `zh.json`; English values are the default
+resources. Keep source keys, interpolation placeholders and translated values in
+sync. `android/scripts/generate-localizations.py` generates Android XML resources
+and Kotlin key mappings under `android/app/build/generated/localization/` during
+the Gradle build. Do not edit generated files or bulk-rename Chinese source keys.
+
+From the repository root, with the Android toolchain installed:
+
+```sh
+android/gradlew -p android :data:testDebugUnitTest :app:lintRelease :app:assembleQa
+```
+
+Check English fallback, system-language selection, non-Latin input, font scaling
+and page navigation on an isolated QA installation. See
+[Android development](../android/README.md) and
+[Android validation](../docs/android-validation.md).

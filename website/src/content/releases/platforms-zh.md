@@ -19,4 +19,4 @@ iPhone 和 iPad 的 SSH 终端采用适合移动屏幕的字体排版，可在�
 
 macOS、Windows、iPhone 和 iPad 内置 HTTPS WebDAV 保险库同步。终端核心升级至 Ghostty 1.4.0。
 
-[查看保险库同步指南](/zh/docs/sync) · [查看三端入门指南](/zh/docs/getting-started)
+[查看保险库同步指南](/zh/docs/sync) · [查看各平台入门指南](/zh/docs/getting-started)

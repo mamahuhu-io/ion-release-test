@@ -55,7 +55,10 @@ Content lives in `src/content/` with schema-validated locale, route, and section
 | Open-source notices                  | `../docs/open-source-notices.md`, original license files                                                                      |
 | Brand icon                           | `../macos/Assets.xcassets/AppIconImage.imageset/`                                                                             |
 
-The English and Chinese privacy pages are maintained in `src/content/legal/privacy-en.md` and `privacy-zh.md`. Review both alongside `../docs/privacy-policy.md` and the mobile policy whenever data handling changes. Other guides are intentionally user-oriented summaries, not automatic publication of internal engineering documents. The root `docs/` directory is not copied to public assets.
+The English and Chinese privacy pages are maintained in `src/content/legal/privacy-en.md` and `privacy-zh.md`. Review both alongside `../docs/privacy-policy.md` and the mobile policy whenever data handling changes. Other guides are intentionally user-oriented summaries, not automatic publication of internal engineering documents. The root `docs/` directory is not copied to public assets. Android is a preview
+remote SSH client with signed APK build tooling; its download slot stays empty
+until a publisher URL and APK identity are verified. An iOS setup guide does not
+by itself establish an App Store or TestFlight listing.
 
 Original license texts are copied into `public/licenses`; `pnpm test` checks byte-for-byte agreement with their sources. No external fonts, analytics, cookies, forms, or external image services are used. The terminal illustration contains fictitious hostnames and files and is explicitly labeled as an illustration.
 
@@ -65,7 +68,7 @@ Original license texts are copied into `public/licenses`; `pnpm test` checks byt
 - Supply actual verified version, build, architectures, minimum OS, immutable artifact URLs, size, SHA-256, and release notes before enabling downloads.
 - The app's version-slug and commit/compare release-note routes are not fabricated. Generate pages for the real published versions (including aliases required by `UpdateViewModel.swift`) when connecting release infrastructure.
 - No Sparkle feeds are generated or enabled here. Their publishing lifecycle remains separate from the website.
-- Review the English policy against the canonical Chinese source and fill in the actual hosting/CDN/access-log privacy behavior.
+- Review the Chinese policy against the authoritative English policy and fill in the actual hosting/CDN/access-log privacy behavior.
 - Remove the local-preview `noindex, nofollow` guard when publishing. Review canonical URLs and social metadata at that point.
 - Add independent path-filtered CI only when requested; build output is `website/dist`, separate from the repository's existing `dist/` scripts.
 
@@ -81,7 +84,7 @@ Run `pnpm test` after building to check theme initialization, persistence, syste
 
 ## Extension content
 
-The extension guides describe macOS extension points and custom implementations. Ion includes WebDAV on macOS, Windows and iOS. `/docs/extensions` covers usage; `/docs/custom-extensions` covers development (Chinese versions under `/zh`). Sources: `extensions/text-highlighter/README.md`, `extensions/sync-protocol/README.md`, highlighter protocol v1 and current macOS loader/settings code. The maintained implementations and host code determine current support. No plugin binaries are published by the website.
+The extension guides describe macOS extension points and custom implementations. Ion includes WebDAV on macOS, Windows, iOS and Android. `/docs/extensions` covers usage; `/docs/custom-extensions` covers development (Chinese versions under `/zh`). Sources: `extensions/text-highlighter/README.md`, `extensions/sync-protocol/README.md`, highlighter protocol v1 and current macOS loader/settings code. The maintained implementations and host code determine current support. No plugin binaries are published by the website.
 
 ## Screenshot assets
 

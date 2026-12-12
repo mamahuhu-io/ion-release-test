@@ -79,9 +79,15 @@ export const platforms: readonly Platform[] = [
     guide: "ios",
     downloads: [],
   },
+  {
+    id: "android",
+    name: "Android",
+    summary: {
+      zh: "预览版远程 SSH 客户端，支持加密保险库和 WebDAV 同步；通过同签名 APK 手动升级。",
+      en: "Preview remote SSH client with an encrypted vault and WebDAV sync; upgrades use a compatible signed APK.",
+    },
+    systems: "Android 9+ · ARM64 / x86_64",
+    guide: "android",
+    downloads: [],
+  },
 ];
-
-export const androidRoadmap = {
-  name: "Android",
-  status: { zh: "正在进行中", en: "In progress" },
-} as const;

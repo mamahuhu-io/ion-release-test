@@ -98,3 +98,6 @@ For a manually prepared source tree without `.git`, use
 `python3 test/public-source-checks.py --snapshot` in a clean directory before
 building. See [test utilities](test/README.md) for retained automated, native and
 manual checks, and [documentation](docs/README.md) for public guides and contracts.
+
+For language rules and a complete-history secret scan, see the
+[public source audit](docs/public-source-audit.md). Keep audit reports private.

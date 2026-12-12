@@ -1,10 +1,14 @@
 # Ion vault sync extension protocol v1
 
-Status: host protocol and loader (batch B), plus the independent official WebDAV
-transport and host Keychain API (batch C), are implemented.
-Account configuration / join / recovery / switching UI is implemented in batch D;
-real-service and release acceptance remain batch E. The included local fixture is not a WebDAV
-client or a cloud backup service.
+Applies to custom executable vault-sync providers on macOS. The host implements
+protocol framing, executable trust, credential storage and target setup/join/
+recovery/switching UI. A provider still needs real-server and release acceptance.
+The included local fixture is a test transport, not a cloud backup service.
+
+Ion's built-in HTTPS WebDAV transport uses the shared runtime on macOS, Windows,
+iOS and Android; it does not require installing a separate executable. This
+protocol describes the macOS custom-provider boundary. See the
+[built-in WebDAV contract](../../docs/webdav-shared-core-contract-v1.md).
 
 The schema's `$id` is a logical identifier, not a hosted schema download endpoint.
 Use the local [JSON Schema](vault-sync-v1.schema.json) and [fixtures](fixtures).
@@ -59,7 +63,7 @@ The capability object declares `protocol: "ion-vault-sync"`, `version: 1`, stabl
 authentication methods (`none` or `password`), all three operations (`probe`,
 `fetch`, `save`), and true `conditional_create` / `conditional_replace` flags.
 Declarations describe the program contract, not proof that a configured server
-implements conditional writes; batch C must verify those against the real service.
+implements conditional writes; the provider must verify those against the real service.
 
 `icloud-v1` is reserved for Ion's built-in backend.
 `io.mamahuhu.ion.sync.webdav` is reserved for the official WebDAV executable.
@@ -74,15 +78,15 @@ All requests contain `protocol`, `version`, `id`, `operation`, `target`,
 
 `target` contains exactly:
 
-| Key | Meaning |
-| --- | --- |
-| `profile_id` | Local target UUID; not a server-side user ID |
-| `provider_id` | The verified executable's provider ID |
-| `endpoint` | HTTPS URL, no userinfo, query or fragment |
-| `username` | Service account name; may be empty for `none` authentication |
-| `directory` | Absolute remote directory beginning with `/` |
-| `namespace` | `development` or `production`; never share their sync objects |
-| `authentication` | `none` or `password`, supported by the capability document |
+| Key              | Meaning                                                       |
+| ---------------- | ------------------------------------------------------------- |
+| `profile_id`     | Local target UUID; not a server-side user ID                  |
+| `provider_id`    | The verified executable's provider ID                         |
+| `endpoint`       | HTTPS URL, no userinfo, query or fragment                     |
+| `username`       | Service account name; may be empty for `none` authentication  |
+| `directory`      | Absolute remote directory beginning with `/`                  |
+| `namespace`      | `development` or `production`; never share their sync objects |
+| `authentication` | `none` or `password`, supported by the capability document    |
 
 This first protocol revision uses a fixed configuration shape; it does not support
 plugin-generated UI or arbitrary executable configuration scripts. Future Git or
@@ -90,7 +94,9 @@ other transports may require an explicitly negotiated configuration/protocol rev
 
 `credentials` is null for `none`, otherwise `{"password":"..."}`. Never infer the
 vault password from it. The host's local target configuration stores no passwords.
-Keychain-backed service credential storage and UI are deferred to batch C/D.
+The macOS host stores confirmed service credentials separately in Keychain.
+Its target setup UI reads/writes them through `SSHSyncCredentialStore`; the
+selected provider receives only credentials authorized for the current request.
 
 - `probe`: `data` and `condition` are null. A real transport must test safe
   conditional writes using disposable objects in the configured directory,
@@ -125,7 +131,7 @@ in integer seconds from 1 to 86400. Supported codes: `offline`, `authentication`
 `timeout`, `permission`, `invalid`, `unsupported`, `unsafe_create`, `unsafe_replace`,
 `unsafe_conditions`. The last three identify failed server-side conditional-write
 protection; they block sync and use fixed host-owned explanations. They require
-the matching updated host (introduced with official provider 0.1.1). Older hosts
+a host that recognizes these codes. Older hosts
 reject unknown codes safely as incompatible data. No arbitrary error text is accepted.
 
 Return `remote_changed` for conditional write conflicts, including a competing
@@ -135,16 +141,16 @@ write. For HTTP, use a strong ETag with If-Match for replacement and If-None-Mat
 
 ## Limits and lifecycle
 
-| Resource | Host limit |
-| --- | --- |
-| Executable | 64 MiB |
-| Capability stdout | 256 KiB / 10 seconds |
+| Resource                | Host limit                      |
+| ----------------------- | ------------------------------- |
+| Executable              | 64 MiB                          |
+| Capability stdout       | 256 KiB / 10 seconds            |
 | Request / response JSON | 64 MiB each, bounded during I/O |
-| Raw ciphertext | 32 MiB |
-| Raw revision | 64 KiB, nonempty |
-| stderr | 64 KiB, discarded |
-| Operation process time | 120 seconds |
-| Termination grace | up to 2 seconds, then SIGKILL |
+| Raw ciphertext          | 32 MiB                          |
+| Raw revision            | 64 KiB, nonempty                |
+| stderr                  | 64 KiB, discarded               |
+| Operation process time  | 120 seconds                     |
+| Termination grace       | up to 2 seconds, then SIGKILL   |
 
 The host rejects invalid Base64, booleans masquerading as integers, duplicate keys,
 excessive nesting/collections and out-of-range values before using responses.
@@ -191,4 +197,4 @@ joining its existing vault. Selection by itself does not upload the vault.
 
 ## Shared JSON validation cases
 
-`json-validation-cases.json` contains 17 small structural cases shared by the host scanner and the independent WebDAV provider tests. The strict sync profile uses depth 16, 1,024 nodes, 64 array entries, 16 fields per object and 128 UTF-8 bytes per key. The host highlighter separately retains depth 32, 200,000 nodes and 40,000 array entries; its business schema and byte limits remain independent. No runtime library is shared across the process boundary.
+`json-validation-cases.json` contains 17 small structural cases used for protocol parser compatibility tests. The strict sync profile uses depth 16, 1,024 nodes, 64 array entries, 16 fields per object and 128 UTF-8 bytes per key. The host highlighter separately retains depth 32, 200,000 nodes and 40,000 array entries; its business schema and byte limits remain independent. No runtime library is shared across the process boundary.

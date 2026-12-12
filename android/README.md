@@ -89,7 +89,9 @@ Package already-built unsigned outputs into a **new** destination:
 python3 dist/android/package-candidate.py --output /absolute/new/output-directory
 ```
 
-This collects APK/AAB, mappings, validation notes, build metadata and SHA-256 sums.
+This collects APK/AAB, private debugging mappings, a validation procedure, build
+metadata and SHA-256 sums. Keep this developer candidate bundle private; publish
+only the reviewed APK and public metadata produced by the release workflow.
 It does not upload, publish, sign a production release or modify user application data.
 
 ## Isolated integration tests
@@ -113,18 +115,19 @@ The fixture generates short-lived self-signed TLS material and synthetic SSH key
 Test TLS trust is explicitly injected; a separate test verifies production trust rejects
 that self-signed certificate. Stop the fixture after the run.
 
-See `docs/android-candidate-validation.md` for actual acceptance evidence and remaining
-real-device/store-release requirements. A successful build is not store publication.
+See [Android validation](../docs/android-validation.md) for repeatable checks and
+real-device/store-release requirements. Record results for each exact candidate;
+this guide does not certify acceptance. A successful build is not store publication.
 
 ## Local production signing
 
-A dedicated Ion release identity was created on this Mac at
-`~/Library/Application Support/Ion/AndroidSigning/` for the requested phone release.
-The directory is mode 0700; keystore/configuration are 0600 and never enter Git or
-release artifacts. Back up the complete directory securely to retain update continuity.
-`dist/android/build-release.py` reuses this identity (or a complete externally supplied
-`ION_ANDROID_*` configuration). It refuses to replace a missing or orphaned identity.
-The explicit `--create-signing` flag creates an identity only on first setup.
+`dist/android/build-release.py` reads a complete `ION_ANDROID_*` environment
+configuration or reuses the publisher's private local signing configuration outside
+the checkout. Keep the signing directory at mode 0700 and files at 0600, and back
+up the identity securely to preserve upgrade continuity. The script refuses to
+replace a missing or orphaned identity. The explicit `--create-signing` flag is
+for first setup of a new publisher identity only; it must not replace an existing
+Ion identity. Official builds must match `release-certificate.sha256`.
 
 ```sh
 python3 dist/android/build-release.py
@@ -136,7 +139,7 @@ This produces `app-release.apk` and a signed AAB. QA remains separately developm
 
 **Build Android APK** (`.github/workflows/android-release.yml`) builds a production-signed universal APK independently. The unified release workflow also calls it and includes the `.apk` in GitHub Release assets after signature/identity/native-payload validation. No Apple/Windows credentials are needed for the independent workflow.
 
-Configure the existing Android production keystore and its three credentials in the GitHub `release` environment; see [完整配置步骤 / Actions setup](../docs/android-github-actions.md). Never generate a new signing identity for each workflow run. The existing certificate fingerprint is public and pinned in `release-certificate.sha256`.
+Configure the existing Android production keystore and its three credentials in the GitHub `release` environment; see [Actions setup](../docs/android-github-actions.md). Never generate a new signing identity for each workflow run. The existing certificate fingerprint is public and pinned in `release-certificate.sha256`.
 
 CI passes `-PionVersionName=X.Y.Z`, `-PionVersionCode=BUILD` and `-PionRequireReleaseSigning=true`. Independent builds default BUILD to the first-parent commit count, or accept an explicit increasing code. Universal APKs contain ARM64 and x86_64 and support Android 9+. End users download the APK asset from Releases; Actions artifact ZIPs are for build retrieval/testing. The workflow does not install to connected phones or publish to Google Play.
 

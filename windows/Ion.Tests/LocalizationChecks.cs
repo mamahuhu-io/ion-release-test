@@ -22,6 +22,10 @@ static class LocalizationChecks
             {
                 var catalog=UILanguage.Catalog(language.Id);
                 Check(catalog.Count==english.Count&&english.Keys.All(catalog.ContainsKey)&&catalog.Values.All(v=>!string.IsNullOrWhiteSpace(v)),"resource catalog coverage "+language.Id);
+                Check(UILanguage.Legacy("重启并更新", "Restart and update", language.Id) == catalog["legacy.Restart and update"], "update action uses selected catalog " + language.Id);
+                Check(UILanguage.Legacy("此构建不支持在线更新。", "Online updates are unavailable in this build.", language.Id) == catalog["legacy.Online updates are unavailable in this build."], "unconfigured update status uses selected catalog " + language.Id);
+                Check(UILanguage.Legacy("信任高亮扩展？", "Trust this highlighter?", language.Id) == catalog["legacy.Trust this highlighter?"], "extension trust uses selected catalog " + language.Id);
+                Check(UILanguage.F($"{3} 种语言", $"{3} languages", language.Id) == string.Format(System.Globalization.CultureInfo.CurrentCulture, catalog["format.{0} languages"], 3), "highlighter count uses selected format " + language.Id);
                 Check(english.All(pair=>UILanguage.Placeholders(pair.Value).SequenceEqual(UILanguage.Placeholders(catalog[pair.Key]))),"resource placeholders "+language.Id);
                 var templates=catalog.Where(pair=>pair.Key.StartsWith("format.",StringComparison.Ordinal)).ToArray();
                 Check(templates.Length>0 && templates.All(pair=>

@@ -37,3 +37,10 @@ branding. See [product boundaries](docs/product-boundaries.md),
 
 Changes to translations are described in [the localization guide](po/README_TRANSLATORS.md).
 Contributions must preserve applicable licenses and third-party attribution.
+
+## Language and documentation
+
+Write documentation, explanatory code comments, API descriptions, test names and
+maintainer-facing diagnostics in English. Put translated UI messages in the
+localization system; retain multilingual input and Unicode test fixtures. Follow
+the [documentation and language policy](docs/documentation-policy.md).

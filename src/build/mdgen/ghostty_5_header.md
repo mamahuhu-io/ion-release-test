@@ -6,7 +6,9 @@
 
 # DESCRIPTION
 
-Ion supports a configuration file and a graphical settings interface on macOS.
+This manual describes the shared configuration used by macOS and GTK builds.
+Ion also provides graphical settings on macOS. The Windows WinUI and mobile
+clients use their own settings models; these options do not describe their UI.
 The configuration file can be placed
 at `$XDG_CONFIG_HOME/ion/config`, which defaults to `~/.config/ion/config`
 if the [XDG environment is not set](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html).

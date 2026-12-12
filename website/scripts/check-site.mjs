@@ -232,7 +232,15 @@ for (const file of htmlFiles) {
 const policy = await readFile(join(root, "zh/privacy/index.html"), "utf8");
 assert.ok(
   policy.includes("SFTP 文件服务") && policy.includes("自动更新"),
-  "Canonical Chinese policy must be rendered",
+  "Chinese policy translation must be rendered",
+);
+const englishPolicy = await readFile(join(root, "privacy/index.html"), "utf8");
+assert.ok(
+  englishPolicy.includes("Android") &&
+    englishPolicy.includes("Keystore") &&
+    policy.includes("Android") &&
+    policy.includes("Keystore"),
+  "Both privacy languages must cover Android credential storage",
 );
 for (const prefix of ["", "zh/"]) {
   const home = await readFile(join(root, prefix, "index.html"), "utf8");

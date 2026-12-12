@@ -20,12 +20,26 @@ not part of the public test suite or production build graph.
 | `p6-ui/`                                    | Preparation and automation for production vault-sync UI acceptance                                       | Interactive Windows session and disposable fixture; [shared runbook](../macos/p6-ui/README.md) |
 | `test_dll_init.c`                           | Upstream DLL CRT initialization regression                                                               | Windows and the matching libghostty DLL                                                        |
 
-From the repository root, the portable language regression is:
+From the repository root, with a .NET 10 SDK, run:
 
 ```sh
-cd test/windows/settings-language
-dotnet run --project SettingsLanguage.csproj
+python3 windows/tools/localization_inventory.py --check-catalogs
+python3 test/windows/localization-inventory-tests.py
+dotnet run --project windows/tools/LocalizationSource/LocalizationSource.csproj -- --self-test
+dotnet run --project test/windows/settings-language/SettingsLanguage.csproj
 ```
+
+Set `ION_DOTNET` for the source audit if `dotnet` is not on PATH. The SDK's C#
+parser extracts literal messages, interpolation templates (including format and
+alignment), and constant resource selectors. The audit compares source usage
+with every resource catalog, so the same missing key in all languages fails.
+Unresolved selectors require review rather than silently bypassing the check.
+
+The portable runtime check loads all ten embedded catalogs, verifies format
+syntax and argument preservation, exercises update/trust/count messages, and
+checks saved-language continuity in fresh temporary directories. It does not
+launch WinUI or access a normal user profile. Native Windows layout and long
+translated strings remain separate acceptance checks.
 
 ## Upstream DLL initialization check
 

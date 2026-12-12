@@ -368,6 +368,11 @@ jobs:
             cat "$RUNNER_TEMP/latest-error" >&2
             exit 1
           fi
-          gh release create "v$RELEASE_VERSION" --draft --target "$RELEASE_COMMIT" --title "Ion $RELEASE_VERSION" --generate-notes
+          notes_args=(--generate-notes)
+          notes_file="dist/updates/release-notes/$RELEASE_VERSION.md"
+          if test -f "$notes_file"; then
+            notes_args=(--notes-file "$notes_file")
+          fi
+          gh release create "v$RELEASE_VERSION" --draft --target "$RELEASE_COMMIT" --title "Ion $RELEASE_VERSION" "${notes_args[@]}"
           gh release upload "v$RELEASE_VERSION" release-assets/*
           gh release edit "v$RELEASE_VERSION" --draft=false --latest

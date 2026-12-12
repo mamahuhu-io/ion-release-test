@@ -1,5 +1,5 @@
 ---
-import { androidRoadmap, href, platforms, type Locale } from "../data/site";
+import { href, platforms, type Locale } from "../data/site";
 import type { CollectionEntry } from "astro:content";
 interface Props {
   locale: Locale;
@@ -18,10 +18,10 @@ const questions = zh
   ? [
       [
         "桌面版和移动版各适合做什么？",
-        "Mac 和 Windows 上可以使用本地终端、SSH 和 SFTP。iPhone 和 iPad 适合远程 SSH，命令在你连接的服务器上执行。",
+        "Mac 和 Windows 上可以使用本地终端、SSH 和 SFTP。iPhone、iPad 和 Android 适合远程 SSH，命令在你连接的服务器上执行。",
       ],
       [
-        "三端如何使用同一份主机列表？",
+        "设备间如何使用同一份主机列表？",
         "在每台设备上选择同一个 HTTPS WebDAV 目标，并加入同一份加密 SSH 保险库。各设备上的本地私钥需要分别配置。",
       ],
       [
@@ -44,7 +44,7 @@ const questions = zh
   : [
       [
         "What can I do on desktop and mobile?",
-        "On Mac and Windows, use your local shell, SSH, and SFTP. On iPhone and iPad, use SSH to run commands on the server you connect to.",
+        "On Mac and Windows, use your local shell, SSH, and SFTP. On iPhone, iPad and Android, use SSH to run commands on the server you connect to.",
       ],
       [
         "How do I use the same host list across devices?",
@@ -92,6 +92,13 @@ const questions = zh
           </div>
           <p class="platform-system">{platform.systems}</p>
           <p class="platform-summary">{platform.summary[locale]}</p>
+          {platform.downloads.length === 0 && (
+            <p class="platform-availability">
+              {zh
+                ? "经核实的下载入口将会显示在这里。"
+                : "Verified downloads will be listed here when available."}
+            </p>
+          )}
           <div class="platform-links">
             {platform.downloads.map((download) => (
               <div>
@@ -120,10 +127,7 @@ const questions = zh
         </article>
       ))}
     </section>
-    <p class="wrap planned-platform">
-      <strong>{androidRoadmap.name}</strong>
-      <span class="pill">{androidRoadmap.status[locale]}</span>
-    </p>
+
     <div class="wrap download-resources">
       <a class="quiet-link" href={href(locale, "docs/release-notes")}>
         {zh ? "版本记录" : "Release notes"} ↗

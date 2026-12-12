@@ -12,6 +12,7 @@ From the repository root:
 
 ```sh
 python3 test/public-source-checks.py
+python3 test/public-source-checks-tests.py
 python3 dist/source_inventory.py --check
 python3 .github/scripts/check-product-identity.py
 python3 test/product-identity-tests.py
@@ -64,3 +65,6 @@ configuration rather than relying on the developer's real home directory.
 
 See the [release checklist](../docs/release-checklist.md) for final platform,
 installation, upgrade, language and security acceptance requirements.
+
+For language rules and a complete-history secret scan, see the
+[public source audit](../docs/public-source-audit.md). Keep audit reports private.

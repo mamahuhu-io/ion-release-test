@@ -1,0 +1,76 @@
+# Reviewed exact historical findings for Gitleaks v8.24.2. No directory-wide exemptions.
+# New commits/locations get new fingerprints and must be reviewed again.
+# These exceptions classify secret-scan matches only; historical privacy review remains required.
+
+# Format delimiters in the key parser and deliberately malformed private-key test input; no usable key payload.
+1af5d96a24d3d88055199d7c7dff0048198a391f:android/platform/src/main/java/io/mamahuhu/ion/platform/PrivateKeyInspector.kt:private-key:38
+1af5d96a24d3d88055199d7c7dff0048198a391f:android/platform/src/main/java/io/mamahuhu/ion/platform/PrivateKeyInspector.kt:private-key:97
+70bcfd50a6a370471ce7e6f82f4b99b9e5929230:test/macos/ios-private-key-format-tests.swift:private-key:34
+
+# Terminal flag enum assignments; not API keys.
+7619a83566294ef9e127e6438a408d5e97000f11:src/terminal/snapshot/terminal.zig:generic-api-key:1043
+0288bec3cf314af00fb1b8425b32fc578fb23019:src/terminal/snapshot/terminal.zig:generic-api-key:998
+
+# Historical source-file SHA-256 records; not credential values.
+1ee938bc06e58f22240f19b5d5fc75873ee200f4:docs/validation/webdav-p1-etag-2026-11-10.json:generic-api-key:25
+de7399806aa4cababb817cd495c179e3c8684dc4:docs/validation/webdav-p0-compatibility-2026-11-10.json:generic-api-key:69
+db8c5053e54cceb2a7769fbb992391f2f26fadf9:docs/validation/webdav-etag-baseline-2026-11-10.json:generic-api-key:25
+70bcfd50a6a370471ce7e6f82f4b99b9e5929230:docs/validation/ios-private-key-2026-10-21.json:generic-api-key:159
+70bcfd50a6a370471ce7e6f82f4b99b9e5929230:docs/validation/ios-private-key-2026-10-21.json:generic-api-key:160
+70bcfd50a6a370471ce7e6f82f4b99b9e5929230:docs/validation/ios-icloud-ssh-2026-10-21.json:generic-api-key:110
+70bcfd50a6a370471ce7e6f82f4b99b9e5929230:docs/validation/ios-icloud-ssh-2026-10-21.json:generic-api-key:111
+70bcfd50a6a370471ce7e6f82f4b99b9e5929230:docs/validation/ios-icloud-ssh-2026-10-21.json:generic-api-key:120
+70bcfd50a6a370471ce7e6f82f4b99b9e5929230:docs/validation/ios-icloud-ssh-2026-10-21.json:generic-api-key:125
+a4762ef33bfc3cb8b32d38cb495ca73e47b8c315:docs/validation/release-signing-2026-10-18.json:generic-api-key:118
+a068fbdbd0781ccdd9ef3c5e2ef1c1cc4d25b6b6:docs/validation/ssh-vault-local-auth-2026-10-18.json:generic-api-key:82
+
+# Fixed synthetic shell-handshake nonce in an isolated test.
+0b834dd976eeff01d32e265440ae2ac2dec43a71:test/windows/ssh-bridge/auto_directory_shell_checks.py:generic-api-key:48
+
+# Public application entitlement identifiers; not Keychain secrets.
+44d9af2d9148cecf3c73d3c191e14cb346d2f627:docs/validation/ios-unlock-forensic-2026-10-22.json:generic-api-key:20
+70bcfd50a6a370471ce7e6f82f4b99b9e5929230:docs/validation/settings-layout-language-feedback-2026-10-22.json:generic-api-key:140
+
+# Deterministic encrypted vault test vector; not a live account or private production vault.
+ad8088fe39863c5965aee5c1e328d27ecbedec46:test/macos/ssh-vault-v1-vector.json:generic-api-key:11
+
+# Shell references to environment variables and output filenames; no resolved credential value.
+2a698d13f7a190ee2bad03b566b9613ca4b2d672:.github/workflows/release-tag.yml:generic-api-key:259
+2a698d13f7a190ee2bad03b566b9613ca4b2d672:.github/workflows/release-tip.yml:generic-api-key:354
+2a698d13f7a190ee2bad03b566b9613ca4b2d672:.github/workflows/release-tip.yml:generic-api-key:599
+2a698d13f7a190ee2bad03b566b9613ca4b2d672:.github/workflows/release-tip.yml:generic-api-key:796
+38e8e54f98a8d5574962cfd34649d0740643a6ff:.jjconflict-base-0/.github/workflows/release-tag.yml:generic-api-key:259
+38e8e54f98a8d5574962cfd34649d0740643a6ff:.jjconflict-base-0/.github/workflows/release-tip.yml:generic-api-key:513
+38e8e54f98a8d5574962cfd34649d0740643a6ff:.jjconflict-base-0/.github/workflows/release-tip.yml:generic-api-key:758
+38e8e54f98a8d5574962cfd34649d0740643a6ff:.jjconflict-base-0/.github/workflows/release-tip.yml:generic-api-key:955
+38e8e54f98a8d5574962cfd34649d0740643a6ff:.jjconflict-side-0/.github/workflows/release-tag.yml:generic-api-key:259
+38e8e54f98a8d5574962cfd34649d0740643a6ff:.jjconflict-side-0/.github/workflows/release-tip.yml:generic-api-key:513
+38e8e54f98a8d5574962cfd34649d0740643a6ff:.jjconflict-side-0/.github/workflows/release-tip.yml:generic-api-key:758
+38e8e54f98a8d5574962cfd34649d0740643a6ff:.jjconflict-side-0/.github/workflows/release-tip.yml:generic-api-key:955
+38e8e54f98a8d5574962cfd34649d0740643a6ff:.jjconflict-side-1/.github/workflows/release-tag.yml:generic-api-key:259
+38e8e54f98a8d5574962cfd34649d0740643a6ff:.jjconflict-side-1/.github/workflows/release-tip.yml:generic-api-key:513
+38e8e54f98a8d5574962cfd34649d0740643a6ff:.jjconflict-side-1/.github/workflows/release-tip.yml:generic-api-key:758
+38e8e54f98a8d5574962cfd34649d0740643a6ff:.jjconflict-side-1/.github/workflows/release-tip.yml:generic-api-key:955
+9d81a5f5ec430d3595db591fec80aa2fbfafdd45:.github/workflows/release-tag.yml:generic-api-key:239
+9d81a5f5ec430d3595db591fec80aa2fbfafdd45:.github/workflows/release-pr.yml:generic-api-key:157
+9d81a5f5ec430d3595db591fec80aa2fbfafdd45:.github/workflows/release-tip.yml:generic-api-key:277
+9d81a5f5ec430d3595db591fec80aa2fbfafdd45:.github/workflows/release-pr.yml:generic-api-key:311
+9d81a5f5ec430d3595db591fec80aa2fbfafdd45:.github/workflows/release-tip.yml:generic-api-key:483
+9d81a5f5ec430d3595db591fec80aa2fbfafdd45:.github/workflows/release-tip.yml:generic-api-key:660
+
+# Terminal key-binding test strings; not API keys.
+2a698d13f7a190ee2bad03b566b9613ca4b2d672:src/input/Binding.zig:generic-api-key:4812
+38e8e54f98a8d5574962cfd34649d0740643a6ff:.jjconflict-base-0/src/input/Binding.zig:generic-api-key:4812
+38e8e54f98a8d5574962cfd34649d0740643a6ff:.jjconflict-side-0/src/input/Binding.zig:generic-api-key:4812
+38e8e54f98a8d5574962cfd34649d0740643a6ff:.jjconflict-side-1/src/input/Binding.zig:generic-api-key:4812
+7dd903588b5ddcab6c67256b6590b869b71af9a8:src/input/Binding.zig:generic-api-key:4697
+
+# Upstream font-patcher dictionary key; not a credential.
+2a698d13f7a190ee2bad03b566b9613ca4b2d672:vendor/nerd-fonts/font-patcher.py:generic-api-key:1811
+38e8e54f98a8d5574962cfd34649d0740643a6ff:.jjconflict-base-0/vendor/nerd-fonts/font-patcher.py:generic-api-key:1811
+38e8e54f98a8d5574962cfd34649d0740643a6ff:.jjconflict-side-0/vendor/nerd-fonts/font-patcher.py:generic-api-key:1811
+38e8e54f98a8d5574962cfd34649d0740643a6ff:.jjconflict-side-1/vendor/nerd-fonts/font-patcher.py:generic-api-key:1811
+1775b75f2ce24027089de090541db59d264696e9:vendor/nerd-fonts/font-patcher.py:generic-api-key:1811
+
+# Public corpus download URL, byte-identical to the public Ghostty file at commit 4d37853f6c3fe79069e8408d42a936e9bb13411f.
+4d37853f6c3fe79069e8408d42a936e9bb13411f:benchmark-sources.txt:generic-api-key:10

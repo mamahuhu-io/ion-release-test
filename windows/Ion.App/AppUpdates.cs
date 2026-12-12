@@ -79,6 +79,12 @@ public partial class App
     async Task CheckUpdate(bool automatic)
     {
         if (checkingUpdate || restoringUpdate || closing) return;
+        if (!ReleaseUpdate.Configured)
+        {
+            updateStatus = T("此构建不支持在线更新。", "Online updates are unavailable in this build.");
+            RenderUpdate();
+            return;
+        }
         checkingUpdate = true; updatePercent = null;
         using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(updateLifetime.Token);
         updateCancellation = cancellation;

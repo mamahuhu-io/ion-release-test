@@ -7,9 +7,9 @@ section: "privacy"
 order: 0
 ---
 
-_Updated December 8, 2026 · Provided by Mamahuhu · Contact: [support@mamahuhu.io](mailto:support@mamahuhu.io)_
+_Updated December 12, 2026 · Provided by Mamahuhu · Contact: [support@mamahuhu.io](mailto:support@mamahuhu.io)_
 
-This policy covers macOS, Windows, iPhone, and iPad. The sections on system OpenSSH and macOS diagnostics packaging describe the Mac app; online updates cover both desktop platforms. The mobile app is a remote SSH client.
+This policy covers macOS, Windows, iPhone/iPad and Android. The sections on system OpenSSH and macOS diagnostics packaging describe the Mac app; online updates cover both desktop platforms. Both mobile clients run commands on remote SSH servers.
 
 ## Our default
 
@@ -17,13 +17,50 @@ Ion is local-first. It does not automatically upload telemetry, crash reports, l
 
 ## Local data on macOS
 
-Ion stores configuration, caches, local crash files, user-generated diagnostics packages, and application logs in macOS Unified Logging. Normal operation does not read or modify Ghostty user configuration, cache, state, or crash directories.
+Ion stores configuration, caches, local crash files and user-generated diagnostics
+packages in its data directories. Application logs use macOS Unified Logging. Normal operation does not read or modify Ghostty user configuration, cache, state, or crash directories.
 
 Ion does not automatically collect terminal screens, scrollback, command history, shell environment variables, clipboard content, keys, passwords, tokens, or cookies as telemetry or diagnostics.
 
 ## Local data on Windows
 
 Ion stores settings, host trust records, and the encrypted SSH vault in its local application data directory. If you save your WebDAV service password, Ion protects it locally with DPAPI for your current Windows user. Application logs record lifecycle events, error types, and session performance. In normal operation, logs omit terminal input and output, shell profile arguments, and environment variables. You can review diagnostics before choosing whether to copy and share them.
+
+## Android
+
+The Android preview stores hosts, organization, recent connections and settings
+in app-private storage. Without a vault, host metadata is local plaintext;
+saved secrets and imported private-key material are protected locally using
+Android Keystore-backed encryption. A configured vault and exported vault
+backups are encrypted. Optional biometric/device authentication protects local
+unlocking; Ion does not receive biometric templates or the device passcode.
+Keep the vault password and recovery material independently of device unlock.
+
+SSH sends authentication exchanges and terminal input only to the selected
+server; commands execute there. Public-key authentication uses signatures and
+does not send the private key. First-use fingerprint confirmation and changed-key
+blocking protect host trust. Server operators control their logs and retention.
+
+Optional WebDAV sends encrypted vault data only to the configured HTTPS server.
+The service password is encrypted locally using Android Keystore and stays out
+of the vault sync payload. Login passwords and key passphrases sync only with
+explicit per-host credential sharing. Private keys, local trust records and
+terminal history remain device-local. The provider can observe request metadata
+such as IP addresses, times and sizes, and controls remote logs and backups.
+
+Clipboard and file import/export are user-initiated. Optional background SSH
+connections use a foreground service with a persistent notification; notification
+permission, OEM power policies, network changes and process death may interrupt
+them. This does not promise background vault sync. Android uses manual signed
+APK upgrades and has no in-app update feed.
+
+The app disables Android automatic backup and device transfer for its local
+application data. User-exported files and remote copies are separate. Clearing
+app data or uninstalling may destroy local keys and data; first export an
+encrypted backup and retain its password/recovery material. Keep local-only
+private keys separately. Disabling sync or removing the app does not delete
+remote vaults, exported files or server logs. Ion cannot recover a lost vault
+password or recovery key.
 
 ## SSH and the macOS vault
 
@@ -61,7 +98,7 @@ Local network access reaches your selected servers. File access is for applicati
 
 ## Optional WebDAV sync
 
-Ion for macOS, Windows, iPhone, and iPad can connect to an HTTPS WebDAV service you select. When sync is enabled, Ion writes the encrypted vault to the selected directory. The service operator manages server logs, backups, and retention. Turning sync off stops local data exchange and leaves the remote copy in place.
+Ion for macOS, Windows, iPhone/iPad and Android can connect to an HTTPS WebDAV service you select. When sync is enabled, Ion writes the encrypted vault to the selected directory. The service operator manages server logs, backups, and retention. Turning sync off stops local data exchange and leaves the remote copy in place.
 
 ## Optional iCloud sync on Apple devices
 

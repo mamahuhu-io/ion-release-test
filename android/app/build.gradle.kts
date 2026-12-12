@@ -20,7 +20,7 @@ android {
                 (providers.gradleProperty("ionAbis").orNull ?: "arm64-v8a,x86_64").split(",")
         }
         versionCode = providers.gradleProperty("ionVersionCode").orNull?.toInt() ?: 4
-        versionName = providers.gradleProperty("ionVersionName").orNull ?: "1.4.3"
+        versionName = providers.gradleProperty("ionVersionName").orNull ?: "1.4.4"
         require(versionCode in 1..2100000000) { "Invalid Android version code" }
         require(
             Regex("(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)").matches(versionName!!)

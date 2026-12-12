@@ -1,50 +1,54 @@
 # Changelog
 
-## 1.4.3
+This file records Ion source changes. Version headings and source dates do not
+establish public availability, signed artifact acceptance or successful upgrades.
+Use verified platform links on the Ion website and the corresponding published
+release notes for distribution dates, checksums and supported artifacts. See
+[release status](docs/release-status.md) and the [release checklist](docs/release-checklist.md).
 
-This release includes the latest Windows installer/update work, signed Android
-release packaging and macOS DMG signing diagnostics. It is also an acceptance
-candidate for updating the official GitHub 1.4.0 release directly to 1.4.3.
+## Unreleased
 
+## 1.4.4 — Source candidate (2026-12-12)
+
+- Set cross-platform source version metadata to 1.4.4.
+- Improve Windows UI translations and localized update messages.
+- Standardize English documentation and contribution guidance.
+- Replace local implementation reports with repeatable public validation guides.
+- Clarify platform-specific configuration, localization, sync and privacy behavior.
+- Add public-source language checks and reviewed history secret scanning.
+
+## 1.4.3 — Source candidate (2026-12-08)
+
+- Set default core, macOS, Android and Nix package versions to 1.4.3.
 - Include Windows per-user installers, update progress and cached downloads.
-- Include the signed Android APK release workflow and package verification.
-- Retain macOS DMG signing diagnostics and retry bounded signing attempts.
-- Set the default core, macOS, Android and Nix package versions to 1.4.3.
-- Keep the existing repository update feeds and signing keys so the installed
-  1.4.0 release can discover the newer stable release without intermediate installs.
+- Include production-signed Android APK build and verification workflows.
+- Retain macOS DMG signing diagnostics and bounded signing retries.
+- Preserve existing update feed and key configuration for direct upgrades from
+  compatible earlier builds; installed-client acceptance is a separate gate.
 
-Manual acceptance: install the official 1.4.0 release, check for updates, install
-1.4.3 and restart. Verify the displayed version, existing settings and vault access,
-then check for updates again. These are expected results to verify, not a claim
-that an interactive installation has already been tested.
+## 1.4.2 — Source candidate (2026-12-08)
 
-## 1.4.1
+- Set cross-platform source version metadata to 1.4.2.
+- Include the Windows installer backup-timestamp correction and release-build
+  dependency preparation fixes.
+- Include the Android signing/verification workflow and Windows installer/update
+  work present at this source milestone. Later candidates retain these changes.
 
-This release is an online-update acceptance candidate for upgrading the signed
-GitHub 1.4.0 release to 1.4.1. It changes application version metadata and release
-notes, without changing the vault format or adding new application features.
+## 1.4.1 — Source candidate (2026-12-08)
 
-- Publish a newer macOS Sparkle build and signed Windows update manifests through
-  the same GitHub repository and signing keys used by 1.4.0.
-- Update the default core, macOS app and Nix package versions to 1.4.1.
-- For manual acceptance, install the official 1.4.0 release, check for updates,
-  install 1.4.1, restart and verify the displayed version and existing settings.
-  Completing this manual upgrade remains a separate acceptance step.
+- Update default core, macOS and Nix package versions to 1.4.1.
+- Prepare existing Sparkle and Windows signed-update flows for old-to-new
+  installation acceptance, without changing the vault format.
 
-## 1.4.0
+## 1.4.0 — Source preparation (2026-12-01)
 
-The first signed test release includes notarized macOS Universal ZIP/DMG files,
-Windows x64/ARM64 archives, signed update metadata and SHA-256 checksums.
+- Prepare macOS Universal ZIP/DMG packaging, Windows x64/ARM64 archives, signed
+  update metadata and checksum generation.
+- Add English development, contribution, security and release-process guides,
+  source dependency inventory and third-party attribution entry points.
+- Default new Windows settings to the system UI language with English fallback;
+  preserve explicit choices and legacy implicit Chinese preferences.
 
-### Source preparation
-
-- English development, contribution, security and release-process documentation.
-- Source dependency inventory and third-party attribution entry points.
-- New Windows settings follow the system UI language with English fallback;
-  existing explicit language choices and legacy implicit Chinese settings are retained.
-
-### Before release
-
-Record the selected version, date, commit, build, supported platforms, download
-checksums, known limitations and actual candidate acceptance here or in the
-corresponding published release notes. Follow the [release checklist](docs/release-checklist.md).
+Source dates identify repository milestones, not publication dates. Record actual
+install/upgrade results against each exact candidate separately. An upstream
+Ghostty tag is not an Ion binary release record.

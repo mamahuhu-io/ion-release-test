@@ -8,8 +8,9 @@ diagnostics, and future AI-assisted engineering workflows.
 
 ## Availability
 
-Ion is preparing its public source and release process. This checkout does not
-announce a stable public binary release. Desktop and mobile feature sets differ;
+This checkout contains source and release tooling; it does not announce a stable
+public binary release. See [release status](docs/release-status.md) for the
+distinction between source milestones and verified distribution channels. Desktop and mobile feature sets differ;
 see [platform support](docs/platform-support.md) for source status, minimum targets
 and acceptance requirements.
 
@@ -19,7 +20,7 @@ and acceptance requirements.
 | Windows 11, ARM64 / x64          | Preview                                     | [Windows guide](windows/README.md)                  |
 | iOS / iPadOS 17+                 | Preview remote SSH client                   | [iOS archive guide](dist/ios/README.md)             |
 | Linux / FreeBSD                  | GTK source; no validated Ion binary channel | [Development guide](HACKING.md)                     |
-| Android                          | Development / roadmap                       | No public installer                                 |
+| Android 9+, ARM64 / x86_64       | Preview remote SSH client                   | [Android guide](android/README.md)                  |
 
 Verified public downloads will be linked from [the Ion website](https://ion.mamahuhu.io).
 See [documentation](docs/README.md), [changes](CHANGELOG.md),
@@ -95,6 +96,7 @@ prettier -w .
 - Shared Zig core: `src/`
 - macOS and iOS app: `macos/`
 - Windows app: `windows/`
+- Android app: `android/`
 - GTK app for Linux and FreeBSD: `src/apprt/gtk`
 - Product, architecture, and user documentation: `docs/`
 - Public website and guides: `website/`

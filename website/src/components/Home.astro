@@ -1,6 +1,6 @@
 ---
 import Terminal from "./Terminal.astro";
-import { androidRoadmap, href, platforms, type Locale } from "../data/site";
+import { href, platforms, type Locale } from "../data/site";
 
 const { locale } = Astro.props as { locale: Locale };
 const zh = locale === "zh";
@@ -74,9 +74,8 @@ const marqueeItems = zh
     <li>Windows</li>
     <li>iPhone</li>
     <li>iPad</li>
-    <li class="soon">
-      {androidRoadmap.name}
-      <span>{androidRoadmap.status[locale]}</span>
+    <li>
+      Android <span>{zh ? "预览版" : "Preview"}</span>
     </li>
   </ul>
 </section>
@@ -311,20 +310,6 @@ const marqueeItems = zh
           </a>
         </li>
       ))}
-      <li data-reveal>
-        <div class="platform-row is-planned">
-          <span class="platform-name">{androidRoadmap.name}</span>
-          <span class="platform-detail">
-            <span class="platform-systems">
-              {zh ? "即将到来" : "Coming next"}
-            </span>
-            {zh
-              ? "Android 版本正在开发中。"
-              : "An Android app is in development."}
-          </span>
-          <span class="pill">{androidRoadmap.status[locale]}</span>
-        </div>
-      </li>
     </ul>
   </div>
 </section>

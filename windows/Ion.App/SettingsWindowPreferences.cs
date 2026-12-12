@@ -47,7 +47,6 @@ sealed partial class SettingsWindow
         Toggle(integration,L("命令标题与忙碌状态","Command titles and activity"),L("关闭仅隐藏命令标题与转圈，目录与文件跟随继续工作。","Turning this off hides command titles/activity; directory reports and file following remain active."),()=>draft.Terminal.CommandTitles,v=>draft.Terminal=draft.Terminal with{CommandTitles=v},"commandTitles");
         Toggle(integration,L("新页签继承本地目录","Inherit local directory in new tabs"),L("仅信任存在的本机文件目录；远端目录不作为本地目录。失败时使用 Shell 配置。","Existing local file directories only; never remote paths. Falls back to the shell profile."),()=>draft.Terminal.InheritTabDirectory,v=>draft.Terminal=draft.Terminal with{InheritTabDirectory=v},"inheritTab");
         Toggle(integration,L("新分屏继承本地目录","Inherit local directory in splits"),L("本地分屏继承目录；远程分屏保持原有重连方式。","Local splits inherit directories; remote splits retain reconnection behavior."),()=>draft.Terminal.InheritSplitDirectory,v=>draft.Terminal=draft.Terminal with{InheritSplitDirectory=v},"inheritSplit");
-        integration.Children.Add(new Border{Padding=new Thickness(0,12,0,12),Child=Text(L("当前主窗口没有独立的新窗口创建流程，因此不显示无效的新窗口目录开关。字体回退列表和本机身份解锁另做专项。","There is no separate new-window creation flow. Font fallback lists and local identity unlock remain separate tasks."),true)});
     }
     void CheckDiskSettings()
     {

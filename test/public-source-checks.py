@@ -21,6 +21,8 @@ required = [
     "docs/release-checklist.md", "docs/release-supply-chain.md", "docs/signing-setup.md",
     "docs/open-source-notices.md", "docs/dependency-inventory.json", "docs/README.md",
     "test/README.md", "test/windows/README.md", "test/webdav/README.md",
+    "docs/documentation-policy.md", "docs/public-source-audit.md",
+    "docs/android-validation.md", "docs/windows-installation-and-updates.md",
 ]
 failures = [f"Missing public entry point: {name}" for name in required
             if not (args.without_docs and name.startswith("docs/")) and not (ROOT / name).is_file()]
@@ -47,6 +49,11 @@ credential = re.compile(
     r"\bxox[baprs]-[A-Za-z0-9-]{20,}|\bsk_live_[A-Za-z0-9]{20,}|"
     r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----\r?\n[A-Za-z0-9+/]{40,}"
 )
+han = re.compile(r"[\u3400-\u9fff\U00020000-\U0002fa1f]")
+comment_roots = ("macos/Sources/", "windows/Ion.App/", "windows/Ion.Platform/",
+                 "windows/Ion.Core/", "ion-core/", "android/app/src/main/",
+                 "android/platform/src/main/", "android/data/src/main/")
+
 for path in files:
     relative = path.relative_to(ROOT)
     if relative.parts[0] == "internal":
@@ -66,6 +73,28 @@ for path in files:
             line = text.count("\n", 0, match.start()) + 1
             failures.append(f"Review {label}: {relative}:{line} (value withheld)")
     if path.suffix == ".md":
+        translated = relative.as_posix().startswith("website/src/content/") and path.stem.endswith("-zh")
+        if translated and not path.with_name(path.stem.removesuffix("-zh") + "-en.md").is_file():
+            failures.append(f"Website translation needs an English source: {relative}")
+        original_notice = relative.parts[0] in {"licenses", "vendor"} or "LICENSE" in path.name.upper()
+        if not translated and not original_notice:
+            # Retain newlines so diagnostics identify the original source line.
+            prose_lines = []
+            fence = None
+            for line in text.splitlines():
+                marker = re.match(r"^\s*(`{3,}|~{3,})", line)
+                if marker:
+                    run = marker.group(1)
+                    if fence is None:
+                        fence = run
+                    elif run[0] == fence[0] and len(run) >= len(fence):
+                        fence = None
+                    prose_lines.append("")
+                else:
+                    prose_lines.append("" if fence else re.sub(r"`+[^`]*`+", "", line))
+            for number, line in enumerate(prose_lines, 1):
+                if han.search(line):
+                    failures.append(f"Use English documentation prose: {relative}:{number}")
         # Ignore fenced examples; check ordinary relative Markdown file links.
         prose = re.sub(r"```[\s\S]*?```", "", text)
         for target in re.findall(r"(?<!!)\[[^\]]+\]\(([^\s)]+)\)", prose):
@@ -77,6 +106,14 @@ for path in files:
                 continue
             if not resolved.exists():
                 failures.append(f"Broken relative documentation link: {relative}: {target}")
+    if relative.as_posix().startswith(comment_roots) and path.suffix in {".swift", ".kt", ".cs", ".zig", ".py", ".sh"}:
+        for number, line in enumerate(text.splitlines(), 1):
+            if not re.match(r"^\s*(?://|/\*|\*|#(?: |$))", line):
+                continue
+            # Quoted Unicode examples are necessary in terminal/input code.
+            explanation = re.sub(r"`[^`]*`|\"[^\"]*\"|'[^']*'", "", line)
+            if han.search(explanation):
+                failures.append(f"Use English explanatory comments: {relative}:{number}")
     if path.suffix in {".csproj", ".props", ".targets"}:
         try:
             project = ET.fromstring(text)
@@ -98,5 +135,5 @@ for path in files:
 
 if failures:
     raise SystemExit("\n".join(failures))
-print(f"Public source entry points, relative documentation links and common secret/context patterns: OK ({len(files)} files)")
+print(f"Public source entry points, English prose/comments, relative documentation links and common secret/context patterns: OK ({len(files)} files)")
 print("History, arbitrary secret formats, images and release artifacts require separate review.")

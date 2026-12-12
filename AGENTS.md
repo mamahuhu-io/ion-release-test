@@ -34,6 +34,16 @@ A file for [guiding coding agents](https://agents.md/).
 - macOS app: `macos/`
 - GTK (Linux and FreeBSD) app: `src/apprt/gtk`
 
+## Language and Documentation
+
+- Use English for documentation, explanatory comments, API descriptions, test
+  names and maintainer-facing diagnostics.
+- Preserve translations, multilingual/Unicode test data and original third-party
+  notices. Do not translate user-provided content.
+- Keep progress reports, local environment details and candidate evidence in
+  ignored private archives. Public docs describe current behavior or repeatable
+  procedures. See [documentation policy](docs/documentation-policy.md).
+
 ## Issue and PR Guidelines
 
 Do not create issues or pull requests as part of routine development. Keep work
