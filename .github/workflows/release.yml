@@ -139,7 +139,7 @@ jobs:
           python3 dist/updates/verify_sparkle.py "$RUNNER_TEMP/ion-assets/appcasts/stable/appcast.xml" "$RUNNER_TEMP/ion-assets" "$ION_SPARKLE_PUBLIC_KEY"
           cp "$RUNNER_TEMP/ion-assets/appcasts/stable/appcast.xml" "$RUNNER_TEMP/ion-assets/appcast.xml"
           find "$RUNNER_TEMP/ion-macos" -name '*.dmg' -exec cp '{}' "$RUNNER_TEMP/ion-assets/" \;
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: macos-release
           path: |
@@ -161,7 +161,7 @@ jobs:
           key: ${{ steps.zig-cache.outputs.cache-primary-key }}
       - name: Retain notarization failure diagnostics only
         if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: macos-notary-diagnostics
           path: ${{ runner.temp }}/ion-macos/**/logs/notary/*.json
@@ -193,7 +193,7 @@ jobs:
           python3 windows/scripts/build-ssh-native.py arm64
           python3 windows/scripts/build-ssh-native.py x64
           python3 windows/scripts/build-ssh-bridge.py
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: windows-native
           path: windows/artifacts/*/bin/*
@@ -295,13 +295,13 @@ jobs:
           } finally { Remove-Item -Force $sentinel -ErrorAction SilentlyContinue }
       - name: Retain installer failure diagnostics
         if: failure() && matrix.architecture == 'x64'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: windows-x64-installer-diagnostics
           path: ${{ runner.temp }}/ion-setup-*.log
           if-no-files-found: ignore
           retention-days: 7
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: windows-${{ matrix.architecture }}-release
           path: ${{ runner.temp }}/ion-assets-${{ matrix.architecture }}/*
@@ -333,7 +333,7 @@ jobs:
           /usr/bin/python3 dist/updates/validate_release.py release-assets --repository "$RELEASE_REPOSITORY" \
             --version "$RELEASE_VERSION" --build "$RELEASE_BUILD" \
             --sparkle-key "$SPARKLE_PUBLIC_KEY" --windows-key "$WINDOWS_PUBLIC_KEY"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ion-validated-release
           path: release-assets/*
