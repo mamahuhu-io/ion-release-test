@@ -6,6 +6,12 @@ Use verified platform links on the Ion website and the corresponding published
 release notes for distribution dates, checksums and supported artifacts. See
 [release status](docs/release-status.md) and the [release checklist](docs/release-checklist.md).
 
+## 1.4.5 — Source candidate (2026-12-12)
+
+- Set cross-platform source version metadata to 1.4.5.
+- Retain pinned macOS build tools and retrying dependency downloads for repeatable releases.
+- Retain the Windows updater, installer and signed Android APK release flow.
+
 ## 1.4.4 — Source candidate (2026-12-12)
 
 - Require confirmation for unsafe iOS pastes and cancel pending approval when the app becomes inactive.

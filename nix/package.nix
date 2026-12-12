@@ -31,7 +31,7 @@
 in
   stdenv.mkDerivation (finalAttrs: {
     pname = "ion";
-    version = "1.4.4";
+    version = "1.4.5";
 
     # We limit source like this to try and reduce the amount of rebuilds as possible
     # thus we only provide the source that is needed for the build
