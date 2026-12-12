@@ -44,7 +44,14 @@ extension Ghostty {
                     return true
                 },
                 read_clipboard_cb: { _, _, _, _, _, _ in GHOSTTY_CLIPBOARD_READ_UNSUPPORTED },
-                confirm_read_clipboard_cb: { _, _, _, _ in },
+                confirm_read_clipboard_cb: { userdata, confirmation, state, request in
+                    guard let userdata else { return }
+                    let context = Unmanaged<SurfaceView.CallbackContext>.fromOpaque(userdata).takeUnretainedValue()
+                    // Explicit paste enters from UIKit on the main thread.
+                    MainActor.assumeIsolated {
+                        context.view?.confirmPaste(confirmation, state: state, request: request)
+                    }
+                },
                 write_clipboard_cb: { _, _, _, _, _ in },
                 close_surface_cb: { _, _ in }
             )

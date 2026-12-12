@@ -452,18 +452,24 @@ final class SSHVault: ObservableObject {
         try Self.validate(payload)
         return SSHVaultBackupPreview(hosts: payload.hosts.count, groups: payload.catalog.groups.count, digest: Data(SHA256.hash(data: bytes)))
     }
-    func restore(from source: URL, password: String, replaceExisting: Bool = false, expectedDigest: Data? = nil) async throws {
+    func restore(from source: URL, password: String, replaceExisting: Bool = false, expectedDigest: Data? = nil,
+                 prepare: ((inout SSHVaultPayload) throws -> Void)? = nil) async throws {
         guard !exists || replaceExisting else { throw SSHCatalogError.invalid(L10n.tr("Confirm replacement of the local vault. An encrypted copy will be retained.")) }
         guard let size = try source.resourceValues(forKeys: [.fileSizeKey]).fileSize, size <= 32 * 1024 * 1024 else { throw SSHVaultError.invalidFormat }
         let bytes = try Data(contentsOf: source), original = exists ? try read() : nil, token = generation
         if let expectedDigest, Data(SHA256.hash(data: bytes)) != expectedDigest { throw SSHVaultError.changed }
         let raw = try await Task.detached { try SSHVaultCrypto.unlock(bytes, password: password) }.value
-        let value = try SSHVaultCrypto.decode(bytes)
-        let restored = try JSONDecoder().decode(SSHVaultPayload.self, from: SSHVaultCrypto.open(value.ciphertext, key: SymmetricKey(data: raw), id: value.id, kind: "payload"))
+        var value = try SSHVaultCrypto.decode(bytes)
+        var restored = try JSONDecoder().decode(SSHVaultPayload.self, from: SSHVaultCrypto.open(value.ciphertext, key: SymmetricKey(data: raw), id: value.id, kind: "payload"))
+        try prepare?(&restored)
+        restored.sync?.enabled = false
         try Self.validate(restored)
+        // Prepare the complete restored state before the only replacement write.
+        value.ciphertext = try SSHVaultCrypto.seal(JSONEncoder().encode(restored), key: SymmetricKey(data: raw), id: value.id, kind: "payload")
+        let replacement = try JSONEncoder().encode(value)
         guard generation == token, (exists ? try read() : nil) == original else { throw SSHVaultError.changed }
         if let original { try Self.write(original, to: url.appendingPathExtension("before-restore-" + UUID().uuidString)) }
-        try Self.write(bytes, to: url); lock(); try accept(raw, bytes: bytes)
+        try Self.write(replacement, to: url); lock(); try accept(raw, bytes: replacement)
     }
     func onLock(_ id: UUID, action: @escaping () -> Void) { lockHandlers[id] = action }
     func removeLockHandler(_ id: UUID) { lockHandlers.removeValue(forKey: id) }

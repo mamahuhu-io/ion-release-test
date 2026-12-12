@@ -269,7 +269,16 @@ public partial class App : Application
     void Run(Action action) { try { action(); } catch (Exception ex) { ShowError(ex.Message); paths.Log("operation-failed", new { type = ex.GetType().Name }); } }
     void ShowError(string text) { message.Title = T("提示", "Notice"); message.Message = text; message.Severity = InfoBarSeverity.Warning; message.IsOpen = true; }
     void ScheduleSave() { if (!initialized || closing || readOnly) return; saveTimer.Stop(); saveTimer.Start(); }
-    AppSettings Capture() => settings with { Workspaces = settings.RestoreWorkspace ? Workspaces.Where(w => !w.IsRemote).Select(w => w.State).ToArray() : [], ActiveTab = settings.RestoreWorkspace ? Math.Max(0, Workspaces.Where(w => !w.IsRemote).ToList().IndexOf(CurrentWorkspace!)) : 0 };
+    AppSettings Capture()
+    {
+        if (!settings.RestoreWorkspace) return settings with { Workspaces = [], ActiveTab = 0 };
+        var retained = Workspaces.Select(w => (Workspace: w, State: w.RestorableState)).Where(w => w.State != null).ToArray();
+        return settings with
+        {
+            Workspaces = retained.Select(w => w.State!).ToArray(),
+            ActiveTab = Math.Max(0, Array.FindIndex(retained, w => ReferenceEquals(w.Workspace, CurrentWorkspace)))
+        };
+    }
     bool SaveWorkspace()
     {
         if (readOnly || closing) return true;
@@ -295,7 +304,7 @@ public partial class App : Application
     async Task CloseTab(TabViewItem item)
     {
         if (dialogOpen || item.Tag is not WorkspaceView workspace) return;
-        if(tabs.TabItems.Count==1&&settingsWindow?.BlocksAppClose==true&&!await settingsWindow.RequestClose())return;
+        if (tabs.TabItems.Count == 1) { await CloseWindow(); return; }
         await CloseFilePanel();
         if (settings.Terminal.NeedsClose(workspace.Running,workspace.Views.Any(p=>p.MayBeRunningCommand),FilesBusy) && !await Confirm(T("将结束此标签全部会话并取消其文件任务，保留恢复记录。", "End all sessions and file tasks in this tab, retaining recovery journals?"))) return;
         if (tabs.TabItems.Count == 1 && !SaveWorkspace())return;

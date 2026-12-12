@@ -102,6 +102,7 @@ constructor(
     private var retrySeconds = 15L
     private var lockTimer: Job? = null
     private var retryAfterElapsed = 0L
+    private var automaticSyncPaused = false
     private var lastUserActivity = elapsed()
 
     init {
@@ -260,6 +261,7 @@ constructor(
                                         )
                                 )
                                     retrySync(e.retryAfter)
+                                else automaticSyncPaused = true
                                 trf("WebDAV %1\$s，本地修改已保留", e.code)
                             }
                             is javax.crypto.AEADBadTagException -> tr("密码不正确或数据已损坏，原文件已保留")
@@ -475,7 +477,9 @@ constructor(
         choices: Map<String, Boolean> = emptyMap(),
         keepLocalHeader: Boolean? = null,
         automatic: Boolean = false,
-    ) =
+    ) {
+        if (busy || automatic && automaticSyncPaused) return
+        if (!automatic) automaticSyncPaused = false
         work(
             success = {
                 conflicts = emptyList()
@@ -492,6 +496,7 @@ constructor(
         ) {
             sync.synchronize(choices, keepLocalHeader)
         }
+    }
 
     fun pauseSync() = work {
         autoSync?.cancel()

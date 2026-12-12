@@ -76,6 +76,28 @@ struct SSHVaultSyncTests {
         return ((first, a), (second, b))
     }
 
+    @Test func mobileAutomaticSyncWaitsForManualRecoveryAfterAuthenticationFailure() async throws {
+        let root = try temporary(); defer { try? FileManager.default.removeItem(at: root) }
+        let store = MobileHostStore(url: root.appendingPathComponent("hosts.json"))
+        let backend = SyncTestCloud()
+        let payload = SSHVaultPayload(catalog: .init(), hosts: [],
+            sync: SSHVaultSyncState(enabled: true, backend: "icloud-v1", account: backend.identity))
+        _ = try await store.vault.create(payload, password: password)
+        let sync = MobileCloudSync(store: store, backend: backend)
+        backend.accountError = SSHSyncFailure(kind: .authentication)
+        await sync.synchronize(automatic: true)
+        let calls = backend.accountCalls
+        backend.accountError = nil
+        await sync.synchronize(automatic: true)
+        #expect(backend.accountCalls == calls && backend.writes == 0)
+        await sync.synchronize()
+        #expect(backend.accountCalls > calls && backend.writes == 1)
+        let recoveredCalls = backend.accountCalls
+        await sync.synchronize(automatic: true)
+        #expect(backend.accountCalls > recoveredCalls)
+        sync.suspend()
+    }
+
     @Test func tenConvergedChecksDoNotRewriteVaultOrBackup() async throws {
         let root = try temporary(); defer { try? FileManager.default.removeItem(at: root) }
         let cloud = SyncTestCloud(), ((repo, sync), _) = try await pair(root, cloud: cloud)

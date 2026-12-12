@@ -343,11 +343,9 @@ final class SSHHostRepository {
     }
 
     func restoreBackup(from url: URL, password: String, replace: Bool, expectedDigest: Data? = nil) async throws {
-        try await vault.restore(from: url, password: password, replaceExisting: replace, expectedDigest: expectedDigest)
-        try vault.update { value in
-            value.sync?.enabled = false
+        try await vault.restore(from: url, password: password, replaceExisting: replace, expectedDigest: expectedDigest) { value in
             for index in value.catalog.hosts.indices where value.catalog.hosts[index].origin == .managed {
-                value.catalog.hosts[index].source = store.managedConfigURL.standardizedFileURL.path
+                value.catalog.hosts[index].source = self.store.managedConfigURL.standardizedFileURL.path
             }
         }
         try catalog.load()

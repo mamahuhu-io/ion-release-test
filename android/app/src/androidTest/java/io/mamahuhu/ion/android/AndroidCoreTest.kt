@@ -25,6 +25,47 @@ class AndroidCoreTest {
     }
 
     @Test
+    fun restoringBackupDisablesSyncDurablyAndRetainsBackupBytes() {
+        val source = HostRepository(isolated())
+        source.create("restore-sync-test-password")
+        source.commit(source.snapshot().put("sync", JSONObject().put("enabled", true)))
+        val backup = source.exportBackup()
+        val context = isolated()
+        val restored = HostRepository(context)
+        restored.restoreBackup(backup, "restore-sync-test-password")
+        assertFalse(restored.snapshot().getJSONObject("sync").getBoolean("enabled"))
+        restored.lock()
+        val reopened = HostRepository(context)
+        reopened.unlock("restore-sync-test-password")
+        assertFalse(reopened.snapshot().getJSONObject("sync").getBoolean("enabled"))
+        assertArrayEquals(backup, source.exportBackup())
+    }
+
+    @Test
+    fun screenModifiersWorkForKeyEventsAndAreConsumedOnce() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync {
+            val terminal = TerminalBuffer()
+            try {
+                val sent = mutableListOf<String>()
+                val view = TerminalView(ApplicationProvider.getApplicationContext())
+                view.buffer = terminal
+                view.send = { sent.add(it.toString(Charsets.UTF_8)) }
+                view.controlModifier = true
+                view.onKeyDown(android.view.KeyEvent.KEYCODE_C, android.view.KeyEvent(0, android.view.KeyEvent.KEYCODE_C))
+                assertEquals("\u0003", sent.last())
+                assertFalse(view.controlModifier)
+                view.altModifier = true
+                view.onKeyDown(android.view.KeyEvent.KEYCODE_DPAD_UP, android.view.KeyEvent(0, android.view.KeyEvent.KEYCODE_DPAD_UP))
+                assertFalse(view.altModifier)
+                view.onKeyDown(android.view.KeyEvent.KEYCODE_A, android.view.KeyEvent(0, android.view.KeyEvent.KEYCODE_A))
+                assertEquals("a", sent.last())
+                view.onKeyDown(android.view.KeyEvent.KEYCODE_FORWARD_DEL, android.view.KeyEvent(0, android.view.KeyEvent.KEYCODE_FORWARD_DEL))
+                assertEquals("\u001b[3~", sent.last())
+            } finally { terminal.close() }
+        }
+    }
+
+    @Test
     fun delayedConnectionCannotOverwriteEditsOrResurrectDeletedHosts() {
         val repo = HostRepository(isolated())
         val host = Host(hostname = "before.test", username = "deploy")

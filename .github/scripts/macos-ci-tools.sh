@@ -17,7 +17,17 @@ if ! xcrun metal --version; then
     xcrun metal --version
 fi
 export HOMEBREW_NO_AUTO_UPDATE=1
-brew install nushell cmake gettext openssl@3 pandoc
+# Keep the runner's installed tools instead of upgrading their entire dependency
+# trees, which can trigger lengthy source builds on Intel runners.
+missing_formulae=()
+for formula in nushell cmake gettext openssl@3 pandoc; do
+    if ! brew list --versions "$formula" >/dev/null 2>&1; then
+        missing_formulae+=("$formula")
+    fi
+done
+if (( ${#missing_formulae[@]} > 0 )); then
+    brew install "${missing_formulae[@]}"
+fi
 printf '%s\n' "$(brew --prefix openssl@3)/bin" >> "$GITHUB_PATH"
 printf '%s\n' "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
 if command -v python3.12 >/dev/null; then

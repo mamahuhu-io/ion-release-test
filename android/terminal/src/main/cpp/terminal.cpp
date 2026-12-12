@@ -72,6 +72,42 @@ GhosttyKey key(jint k) {
       return GHOSTTY_KEY_ARROW_LEFT;
     case 8:
       return GHOSTTY_KEY_ARROW_RIGHT;
+    case 9:
+      return GHOSTTY_KEY_DELETE;
+    case 10:
+      return GHOSTTY_KEY_HOME;
+    case 11:
+      return GHOSTTY_KEY_END;
+    case 12:
+      return GHOSTTY_KEY_PAGE_UP;
+    case 13:
+      return GHOSTTY_KEY_PAGE_DOWN;
+    case 14:
+      return GHOSTTY_KEY_INSERT;
+    case 15:
+      return GHOSTTY_KEY_F1;
+    case 16:
+      return GHOSTTY_KEY_F2;
+    case 17:
+      return GHOSTTY_KEY_F3;
+    case 18:
+      return GHOSTTY_KEY_F4;
+    case 19:
+      return GHOSTTY_KEY_F5;
+    case 20:
+      return GHOSTTY_KEY_F6;
+    case 21:
+      return GHOSTTY_KEY_F7;
+    case 22:
+      return GHOSTTY_KEY_F8;
+    case 23:
+      return GHOSTTY_KEY_F9;
+    case 24:
+      return GHOSTTY_KEY_F10;
+    case 25:
+      return GHOSTTY_KEY_F11;
+    case 26:
+      return GHOSTTY_KEY_F12;
     default:
       return GHOSTTY_KEY_UNIDENTIFIED;
   }

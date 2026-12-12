@@ -505,8 +505,17 @@ class HostRepository(context: Context) {
                 throw error
             }
         try {
+            next.optJSONObject("sync")?.put("enabled", false)
+            e.put(
+                "ciphertext",
+                VaultCrypto.encode(
+                    VaultCrypto.seal(next.toString().toByteArray(), raw, e.getString("id"), "payload")
+                ),
+            )
+            val restoredBytes = e.toString().toByteArray()
             preserveBeforeReplacement(e, raw)
-            atomic(vault, bytes)
+            atomic(vault, restoredBytes)
+            saved = restoredBytes
         } catch (error: Exception) {
             raw.fill(0)
             throw error
@@ -515,7 +524,6 @@ class HostRepository(context: Context) {
         key = raw
         envelope = e
         payload = next
-        saved = bytes.copyOf()
         generation++
         plain.delete()
     }

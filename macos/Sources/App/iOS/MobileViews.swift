@@ -188,7 +188,7 @@
         guard phase == .active else { return }
         while !Task.isCancelled {
           if showingTerminal && connectionStatus == .connected { store.vault.activity() }
-          await store.cloud.synchronize()
+          await store.cloud.synchronize(automatic: true)
           do { try await Task.sleep(for: .seconds(30)) } catch { return }
         }
       }

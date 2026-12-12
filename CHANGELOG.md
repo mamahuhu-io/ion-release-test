@@ -6,9 +6,14 @@ Use verified platform links on the Ion website and the corresponding published
 release notes for distribution dates, checksums and supported artifacts. See
 [release status](docs/release-status.md) and the [release checklist](docs/release-checklist.md).
 
-## Unreleased
-
 ## 1.4.4 — Source candidate (2026-12-12)
+
+- Require confirmation for unsafe iOS pastes and cancel pending approval when the app becomes inactive.
+- Preserve Windows local panes in mixed SSH workspaces and protect unfinished vault operations when closing the last tab.
+- Pause synchronization when restoring Apple or Android vault backups, preparing the complete restored state before replacement.
+- Keep automatic mobile synchronization paused after failures that require user action until a manual retry succeeds.
+- Align Android keyboard modifier handling and clear cancelled macOS preview-highlighting status in every language.
+
 
 - Set cross-platform source version metadata to 1.4.4.
 - Improve Windows UI translations and localized update messages.

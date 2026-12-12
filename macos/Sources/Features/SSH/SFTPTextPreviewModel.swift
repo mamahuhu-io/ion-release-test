@@ -37,6 +37,7 @@ final class SFTPTextPreviewModel: ObservableObject {
     let highlighter: SFTPHighlighterSettings
     private var syntaxTask: Task<Void, Never>?
     private var syntaxGeneration = UUID()
+    private var syntaxLoading = false
     private var highlighterChanges: AnyCancellable?
     private var unalignedLayout = SFTPTextLayout()
     private var loadTask: Task<Void, Never>?
@@ -82,11 +83,13 @@ final class SFTPTextPreviewModel: ObservableObject {
 
     func refreshSyntax() {
         syntaxTask?.cancel(); syntaxGeneration = UUID(); localSyntax = nil; remoteSyntax = nil; syntaxLabel = L10n.tr("Plain text")
+        syntaxLoading = false
         guard syntaxEnabled, let snapshot = highlighter.snapshot else { syntaxStatus = L10n.tr("Optional highlighter is disabled or needs verification."); return }
         guard let content else { syntaxStatus = L10n.tr("No text loaded."); return }
         let language = syntaxLanguage, id = syntaxGeneration
         let filename = (request.remote.displayName as NSString).lastPathComponent
         syntaxLabel = L10n.tr("Coloring…"); syntaxStatus = L10n.tr("Analyzing the loaded snapshot locally.")
+        syntaxLoading = true
         syntaxTask = Task { [weak self] in
             do {
                 var local: SFTPHighlighterDocument?, remote: SFTPHighlighterDocument?, notes: [String] = []
@@ -100,12 +103,14 @@ final class SFTPTextPreviewModel: ObservableObject {
                 }
                 guard let self, self.syntaxGeneration == id, !Task.isCancelled else { return }
                 self.localSyntax = local; self.remoteSyntax = remote; self.syntaxTask = nil
+                self.syntaxLoading = false
                 let languages = Set([local?.language, remote?.language].compactMap { $0 }).sorted()
                 self.syntaxLabel = languages.isEmpty ? L10n.tr("Plain text") : languages.joined(separator: "/")
                 self.syntaxStatus = notes.joined(separator: " · ")
             } catch {
                 guard let self, self.syntaxGeneration == id, !Task.isCancelled else { return }
                 self.syntaxTask = nil; self.syntaxLabel = L10n.tr("Plain text"); self.syntaxStatus = error.localizedDescription
+                self.syntaxLoading = false
                 if case SFTPHighlighterError.changed = error { self.highlighter.identityChanged(generation: snapshot.generation) }
             }
         }
@@ -154,7 +159,11 @@ final class SFTPTextPreviewModel: ObservableObject {
     func cancelLoading() { cancel(); message = L10n.tr("Preview loading cancelled.") }
     func cancel() {
         syntaxGeneration = UUID(); syntaxTask?.cancel(); syntaxTask = nil
-        if syntaxLabel == "Coloring…" { syntaxLabel = L10n.tr("Plain text") }
+        if syntaxLoading {
+            syntaxLabel = L10n.tr("Plain text")
+            syntaxStatus = L10n.tr("Cancelled")
+        }
+        syntaxLoading = false
         generation = UUID(); loadTask?.cancel(); loadTask = nil
         diffGeneration = UUID(); diffTask?.cancel(); diffTask = nil
         isLoading = false; isComparing = false

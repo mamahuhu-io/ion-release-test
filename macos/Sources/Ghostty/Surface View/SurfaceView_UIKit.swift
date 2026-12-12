@@ -88,6 +88,8 @@ extension Ghostty {
         private var panActive = false
         private var panTravel: CGFloat = 0
         private var touchOrigin: CGPoint?
+        private var pendingPaste: (state: UnsafeMutableRawPointer?, data: Data, alert: UIAlertController)?
+        private var backgroundObserver: NSObjectProtocol?
 
         func updateSessionMetadata() {
             guard let surface else { return }
@@ -137,6 +139,9 @@ extension Ghostty {
             }
             self.surface = surface
             configureScrolling()
+            backgroundObserver = NotificationCenter.default.addObserver(
+                forName: UIApplication.willResignActiveNotification, object: nil, queue: .main
+            ) { [weak self] _ in self?.finishPaste(confirmed: false) }
         }
 
         required init?(coder: NSCoder) {
@@ -146,7 +151,9 @@ extension Ghostty {
         deinit {
             indicatorFade?.cancel()
             momentumTimer?.invalidate()
+            if let backgroundObserver { NotificationCenter.default.removeObserver(backgroundObserver) }
             guard let surface = self.surface else { return }
+            if let pendingPaste { ghostty_surface_deny_clipboard_request(surface, pendingPaste.state) }
             // Keep the callback context alive while Ghostty stops its worker threads.
             withExtendedLifetime(callbackContext) { ghostty_surface_free(surface) }
         }
@@ -185,7 +192,7 @@ extension Ghostty {
 
         override func didMoveToWindow() {
             super.didMoveToWindow()
-            guard let window else { return }
+            guard let window else { finishPaste(confirmed: false); return }
             contentScaleFactor = window.screen.scale
             setNeedsLayout()
             _ = becomeFirstResponder()
@@ -395,8 +402,60 @@ extension Ghostty {
 
         override func paste(_ sender: Any?) {
             guard let surface, let text = UIPasteboard.general.string else { return }
-            // Use the core paste path so bracketed-paste handling is preserved.
-            text.withCString { ghostty_surface_text(surface, $0, UInt(text.utf8.count)) }
+            text.withCString { ghostty_surface_paste_text(surface, $0, UInt(text.utf8.count)) }
+        }
+
+        func confirmPaste(_ confirmation: UnsafePointer<ghostty_clipboard_confirm_s>?,
+                          state: UnsafeMutableRawPointer?, request: ghostty_clipboard_request_e) {
+            guard let surface else { return }
+            guard request == GHOSTTY_CLIPBOARD_REQUEST_PASTE, let confirmation,
+                  confirmation.pointee.contents_len == 1, let representations = confirmation.pointee.contents,
+                  String(cString: representations.pointee.mime) == "text/plain",
+                  pendingPaste == nil, window != nil, !isHidden,
+                  UIApplication.shared.applicationState == .active else {
+                ghostty_surface_deny_clipboard_request(surface, state)
+                return
+            }
+            var responder: UIResponder? = self
+            while let current = responder, !(current is UIViewController) { responder = current.next }
+            guard let presenter = responder as? UIViewController, presenter.presentedViewController == nil else {
+                ghostty_surface_deny_clipboard_request(surface, state)
+                return
+            }
+            // Snapshot borrowed bytes now; approving must never reread the clipboard.
+            let content = representations.pointee
+            let data = content.len == 0 ? Data() : Data(bytes: content.data, count: content.len)
+            let alert = UIAlertController(title: L10n.tr("Warning: Potentially Unsafe Paste"),
+                message: String(decoding: data.prefix(4096), as: UTF8.self), preferredStyle: .alert)
+            pendingPaste = (state, data, alert)
+            alert.addAction(UIAlertAction(title: L10n.tr("Cancel"), style: .cancel) { [weak self] _ in
+                self?.finishPaste(confirmed: false)
+            })
+            alert.addAction(UIAlertAction(title: L10n.tr("Paste"), style: .destructive) { [weak self] _ in
+                self?.finishPaste(confirmed: true)
+            })
+            presenter.present(alert, animated: true)
+        }
+
+        private func finishPaste(confirmed: Bool) {
+            guard let pending = pendingPaste, let surface else { return }
+            pendingPaste = nil
+            if !confirmed || window == nil || UIApplication.shared.applicationState != .active {
+                ghostty_surface_deny_clipboard_request(surface, pending.state)
+                pending.alert.dismiss(animated: false)
+                return
+            }
+            pending.data.withUnsafeBytes { bytes in
+                "text/plain".withCString { mime in
+                    var content = ghostty_clipboard_content_s(mime: mime,
+                        data: bytes.baseAddress?.assumingMemoryBound(to: CChar.self), len: bytes.count)
+                    withUnsafePointer(to: &content) { pointer in
+                        var completion = ghostty_clipboard_complete_s(contents: pointer, contents_len: 1,
+                            available: nil, available_len: 0, confirmed: true, remember: false)
+                        ghostty_surface_complete_clipboard_request(surface, &completion, pending.state)
+                    }
+                }
+            }
         }
 
         override func canPerformAction(_ action: Selector, withSender sender: Any?) -> Bool {

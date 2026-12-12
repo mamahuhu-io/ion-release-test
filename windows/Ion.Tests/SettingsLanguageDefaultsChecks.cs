@@ -57,6 +57,12 @@ static class SettingsLanguageDefaultsChecks
             var mixedPaths=new AppPaths(Path.Combine(root,"case-insensitive"));
             var mixed=JsonSerializer.SerializeToNode(baseline,SettingsStore.Json)!.AsObject();mixed.Remove("Language");mixed["language"]="ja";File.WriteAllText(mixedPaths.Settings,mixed.ToJsonString());
             Check(new SettingsStore(mixedPaths).Load().Value.Language=="ja","case-insensitive saved language is an explicit preference");
+            var layout = new WorkspaceState { Profiles = ["powershell", "cmd", "powershell"], ActivePane = 2, Direction = "rows", Title = "Local work", AutomaticTitle = false };
+            var local = layout.LocalOnly([false, true, false])!;
+            Check(local.Profiles.SequenceEqual(new[] { "powershell", "powershell" }) && local.ActivePane == 1 && local.Direction == "rows" && local.Title == layout.Title && local.AutomaticTitle == false, "mixed workspace preserves local panes and active identity");
+            Check((layout with { ActivePane = 1 }).LocalOnly([false, true, false])!.ActivePane == 0, "remote active pane selects a retained local neighbor");
+            Check(layout.LocalOnly([true, true, true]) == null, "remote-only workspace is not automatically reconnected");
+            Check(layout.LocalOnly([false, false, false]) == layout, "local-only workspace remains unchanged");
             Console.WriteLine("LANGUAGE_DEFAULT_CHECKS="+count);
         }
         finally{if(Directory.Exists(root))Directory.Delete(root,true);}

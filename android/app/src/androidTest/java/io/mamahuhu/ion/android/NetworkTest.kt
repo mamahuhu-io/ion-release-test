@@ -17,6 +17,7 @@ import javax.net.ssl.X509TrustManager
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import org.json.JSONObject
 import okhttp3.OkHttpClient
 import org.junit.Assert.*
 import org.junit.Test
@@ -57,6 +58,40 @@ class NetworkTest {
         return WebDavClient(
             OkHttpClient.Builder().sslSocketFactory(tls.socketFactory, manager).build()
         )
+    }
+
+    @Test
+    fun automaticAuthenticationFailureWaitsForManualRetry(): Unit = runBlocking {
+        val context = isolated()
+        val app = object : IonApplication() { init { attachBaseContext(context) } }
+        val requests = java.util.concurrent.atomic.AtomicInteger()
+        val network = WebDavClient(OkHttpClient.Builder().addInterceptor { chain ->
+            requests.incrementAndGet()
+            okhttp3.Response.Builder().request(chain.request()).protocol(okhttp3.Protocol.HTTP_1_1)
+                .code(401).message("Synthetic authentication failure")
+                .body(okhttp3.ResponseBody.create(null, byteArrayOf())).build()
+        }.build())
+        lateinit var model: AppModel
+        val owner = androidx.lifecycle.ViewModelStore()
+        InstrumentationRegistry.getInstrumentation().runOnMainSync {
+            model = AppModel(app, network, 100)
+            owner.put("pause", model)
+        }
+        try {
+            model.repository.create("automatic-sync-pause-password")
+            model.repository.commit(model.repository.snapshot().put("sync", JSONObject().put("enabled", true)))
+            model.sync.configure("https://sync.example.test/", "/", "fixture", "test-only-password")
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { model.refresh() }
+            withTimeout(10_000) { while (requests.get() == 0 || model.busy) delay(20) }
+            val first = requests.get()
+            delay(500)
+            assertEquals(first, requests.get())
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { model.synchronize() }
+            withTimeout(10_000) { while (requests.get() == first || model.busy) delay(20) }
+            assertTrue(requests.get() > first)
+        } finally {
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { owner.clear() }
+        }
     }
 
     @Test

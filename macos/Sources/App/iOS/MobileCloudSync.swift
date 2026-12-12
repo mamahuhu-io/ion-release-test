@@ -465,11 +465,12 @@
         do { try await Task.sleep(for: .seconds(1)) } catch { return }
         guard let self else { return }
         self.scheduled = nil
-        await self.synchronize()
+        await self.synchronize(automatic: true)
       }
     }
-    func synchronize() async {
-      guard foreground, enabled, !vault.syncEditing, recoveryKey == nil else { return }
+    func synchronize(automatic: Bool = false) async {
+      guard foreground, enabled, !vault.syncEditing, recoveryKey == nil,
+        !automatic || !autoPaused else { return }
       if let retryAfter, retryAfter > Date() {
         status = L10n.tr("\(provider.label) 请求稍后重试，本机修改已保留。")
         return

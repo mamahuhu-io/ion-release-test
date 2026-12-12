@@ -437,6 +437,28 @@ struct SSHVaultTests {
         #expect(files.contains { $0.contains("before-restore-") })
     }
 
+    @Test func restoreDisablesSyncBeforeReplacingAndPreparationFailurePreservesOldVault() async throws {
+        let (root, repo, _) = try fixture(), (otherRoot, other, _) = try fixture()
+        defer { try? FileManager.default.removeItem(at: root); try? FileManager.default.removeItem(at: otherRoot) }
+        try await seed(repo); _ = try await repo.migrate(password: password)
+        try await seed(other); _ = try await other.migrate(password: password)
+        try other.vault.update { $0.sync = SSHVaultSyncState(enabled: true, backend: "icloud-v1", account: "Development:test-account") }
+        let backup = otherRoot.appendingPathComponent("sync-backup.json")
+        try other.vault.backup(to: backup)
+        let before = try repo.vault.encryptedSnapshot()
+        await #expect(throws: SSHVaultError.self) {
+            try await repo.vault.restore(from: backup, password: password, replaceExisting: true) { _ in
+                throw SSHVaultError.changed
+            }
+        }
+        #expect(try repo.vault.encryptedSnapshot() == before)
+        try await repo.restoreBackup(from: backup, password: password, replace: true)
+        #expect(repo.vault.payload?.sync?.enabled == false)
+        repo.vault.lock(); try await repo.vault.unlock(password: password)
+        #expect(repo.vault.payload?.sync?.enabled == false)
+        #expect(try Data(contentsOf: backup) == other.vault.encryptedSnapshot())
+    }
+
     @Test func pbkdf2MatchesIndependentSHA256Vector() throws {
         let key = try SSHVaultCrypto.derive("password", salt: Data("0123456789abcdef".utf8), iterations: 100000)
         let hex = key.withUnsafeBytes { Data($0).map { String(format: "%02x", $0) }.joined() }

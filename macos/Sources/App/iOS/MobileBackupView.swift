@@ -137,7 +137,6 @@
           store.cloud.suspend()
           try await store.vault.restore(from: staged, password: password,
             replaceExisting: store.vault.exists, expectedDigest: preview.digest)
-          try store.vault.update(recordActivity: false) { $0.sync?.enabled = false }
           store.cloud.suspend()
           store.reloadVault()
           clear()

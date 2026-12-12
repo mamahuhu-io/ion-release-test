@@ -98,6 +98,7 @@ sealed class WorkspaceView : Grid, IDisposable
     internal Grid PaneLayout=>body;
     public void ApplySettings(AppSettings value) { foreach (var p in panes) p.ApplySettings(value); settings = value;UpdateBorders(); }
     public WorkspaceState State => new() { Title = manualTitle ?? fallbackTitle, Profiles = panes.Select(p => p.ProfileId).ToArray(), Direction = Direction, ActivePane = ActivePane, AutomaticTitle = AutomaticTitle };
+    public WorkspaceState? RestorableState => State.LocalOnly(panes.Select(p => p.IsRemote).ToArray());
     public void SetActive(bool active) { visible = active; foreach (var p in panes) p.SetActive(active); }
     public void Dispose() { if (disposed) return; disposed = true; foreach (var p in panes) p.Dispose(); panes.Clear(); }
 }

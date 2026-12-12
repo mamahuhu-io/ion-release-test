@@ -35,14 +35,29 @@ class TerminalView(context: Context) : View(context) {
     var altModifier = false
     var modifierUsed: () -> Unit = {}
 
-    private fun committed(text: String) {
+    private fun committed(text: String, hardwareControl: Boolean = false, hardwareAlt: Boolean = false) {
         var bytes =
-            if (controlModifier && text.length == 1 && text[0].code in 32..127)
+            if ((controlModifier || hardwareControl) && text.length == 1 && text[0].code in 32..127)
                 byteArrayOf((text[0].code and 31).toByte())
             else text.toByteArray()
-        if (altModifier) bytes = byteArrayOf(27) + bytes
+        if (altModifier || hardwareAlt) bytes = byteArrayOf(27) + bytes
         send(bytes)
-        if (controlModifier || altModifier) modifierUsed()
+        consumeModifiers()
+    }
+
+    private fun consumeModifiers() {
+        if (!controlModifier && !altModifier) return
+        controlModifier = false
+        altModifier = false
+        modifierUsed()
+    }
+
+    private fun sendSpecial(code: Int, event: KeyEvent? = null) {
+        val mods = (if (controlModifier || event?.isCtrlPressed == true) 2 else 0) or
+            (if (altModifier || event?.isAltPressed == true) 4 else 0) or
+            (if (event?.isShiftPressed == true) 1 else 0)
+        buffer?.key(code, mods)?.let(send)
+        consumeModifiers()
     }
 
     var resized: (Int, Int) -> Unit = { _, _ -> }
@@ -293,14 +308,17 @@ class TerminalView(context: Context) : View(context) {
                     val start = (ime.length - beforeLength).coerceAtLeast(0)
                     ime.delete(start, ime.length)
                     invalidate()
-                } else repeat(beforeLength.coerceAtMost(256)) { buffer?.key(2)?.let(send) }
+                } else {
+                    repeat(beforeLength.coerceIn(0, 256)) { sendSpecial(2) }
+                    repeat(afterLength.coerceIn(0, 256)) { sendSpecial(9) }
+                }
                 return true
             }
 
             override fun sendKeyEvent(event: KeyEvent): Boolean = dispatchKeyEvent(event)
 
             override fun performEditorAction(actionCode: Int): Boolean {
-                buffer?.key(1)?.let(send)
+                sendSpecial(1)
                 return true
             }
         }
@@ -317,25 +335,22 @@ class TerminalView(context: Context) : View(context) {
                 KeyEvent.KEYCODE_DPAD_DOWN -> 6
                 KeyEvent.KEYCODE_DPAD_LEFT -> 7
                 KeyEvent.KEYCODE_DPAD_RIGHT -> 8
+                KeyEvent.KEYCODE_FORWARD_DEL -> 9
+                KeyEvent.KEYCODE_MOVE_HOME -> 10
+                KeyEvent.KEYCODE_MOVE_END -> 11
+                KeyEvent.KEYCODE_PAGE_UP -> 12
+                KeyEvent.KEYCODE_PAGE_DOWN -> 13
+                KeyEvent.KEYCODE_INSERT -> 14
+                in KeyEvent.KEYCODE_F1..KeyEvent.KEYCODE_F12 -> 15 + keyCode - KeyEvent.KEYCODE_F1
                 else -> 0
             }
         if (special != 0) {
-            buffer
-                ?.key(
-                    special,
-                    (if (event.isCtrlPressed || controlModifier) 2 else 0) or
-                        (if (event.isAltPressed || altModifier) 4 else 0) or
-                        (if (event.isShiftPressed) 1 else 0),
-                )
-                ?.let(send)
+            sendSpecial(special, event)
             return true
         }
         val cp = event.unicodeChar
         if (cp != 0 && cp and android.view.KeyCharacterMap.COMBINING_ACCENT == 0) {
-            val text =
-                if (event.isCtrlPressed && cp in 64..127) byteArrayOf((cp and 31).toByte())
-                else String(Character.toChars(cp)).toByteArray()
-            send(if (event.isAltPressed) byteArrayOf(27) + text else text)
+            committed(String(Character.toChars(cp)), event.isCtrlPressed, event.isAltPressed)
             return true
         }
         return super.onKeyDown(keyCode, event)

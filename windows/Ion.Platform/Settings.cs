@@ -34,6 +34,17 @@ public sealed record WorkspaceState
     public string[] Profiles { get; init; } = ["powershell"];
     public string Direction { get; init; } = "columns";
     public int ActivePane { get; init; }
+
+    public WorkspaceState? LocalOnly(IReadOnlyList<bool> remote)
+    {
+        if (remote.Count != Profiles.Length) throw new ArgumentException("Pane identities do not match the workspace.", nameof(remote));
+        var indices = Enumerable.Range(0, Profiles.Length).Where(i => !remote[i]).ToArray();
+        if (indices.Length == 0) return null;
+        if (indices.Length == Profiles.Length) return this;
+        int active = Array.IndexOf(indices, ActivePane);
+        if (active < 0) active = Math.Max(0, indices.Count(i => i < ActivePane) - 1);
+        return this with { Profiles = indices.Select(i => Profiles[i]).ToArray(), ActivePane = active };
+    }
 }
 
 public sealed record AppSettings
