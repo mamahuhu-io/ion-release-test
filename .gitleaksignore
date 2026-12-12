@@ -74,3 +74,15 @@ ad8088fe39863c5965aee5c1e328d27ecbedec46:test/macos/ssh-vault-v1-vector.json:gen
 
 # Public corpus download URL, byte-identical to the public Ghostty file at commit 4d37853f6c3fe79069e8408d42a936e9bb13411f.
 4d37853f6c3fe79069e8408d42a936e9bb13411f:benchmark-sources.txt:generic-api-key:10
+
+# Initial public-export history: reviewed parser delimiters and malformed-key input,
+# keybinding/terminal-flag assignments, the public AES-GCM test vector, a synthetic
+# shell nonce and an upstream glyph dictionary key. No live credentials.
+1457f03a214755d04421cdf81fc053afeb552e5b:android/platform/src/main/java/io/mamahuhu/ion/platform/PrivateKeyInspector.kt:private-key:38
+1457f03a214755d04421cdf81fc053afeb552e5b:android/platform/src/main/java/io/mamahuhu/ion/platform/PrivateKeyInspector.kt:private-key:97
+1457f03a214755d04421cdf81fc053afeb552e5b:src/input/Binding.zig:generic-api-key:4889
+1457f03a214755d04421cdf81fc053afeb552e5b:src/terminal/snapshot/terminal.zig:generic-api-key:1043
+1457f03a214755d04421cdf81fc053afeb552e5b:test/macos/ios-private-key-format-tests.swift:private-key:34
+1457f03a214755d04421cdf81fc053afeb552e5b:test/macos/ssh-vault-v1-vector.json:generic-api-key:11
+1457f03a214755d04421cdf81fc053afeb552e5b:test/windows/ssh-bridge/auto_directory_shell_checks.py:generic-api-key:48
+1457f03a214755d04421cdf81fc053afeb552e5b:vendor/nerd-fonts/font-patcher.py:generic-api-key:1811

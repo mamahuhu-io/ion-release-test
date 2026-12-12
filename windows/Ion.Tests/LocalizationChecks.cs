@@ -39,7 +39,8 @@ static class LocalizationChecks
             }
             UILanguage.Current="ja";Check(UILanguage.L("取消","Cancel")=="キャンセル"&&UILanguage.L("任意用户内容","Unconverted Windows message")=="Unconverted Windows message","legacy bridge uses seed or English without translating user text");
             UILanguage.Current="en-US";Check(UILanguage.Format("language.target","{user value}").Contains("{user value}"),"format arguments are data, not executable templates");
-            var paths=new AppPaths(root);var store=new SettingsStore(paths);var initial=store.Load().Value with{Language="en-US",Appearance=new(){FontSize=18},SftpPanelWidth=420};store.Save(initial);
+            var paths=new AppPaths(root);var store=new SettingsStore(paths);var initial=store.Load().Value with{Language="en-US",Appearance=new(){FontSize=18},SftpPanelWidth=420,
+                Profiles=[new(){Id="powershell",Executable=Environment.ProcessPath!,Directory=Path.GetTempPath()}]};store.Save(initial);
             var document=JsonNode.Parse(File.ReadAllText(paths.Settings))!.AsObject();document["FutureField"]=new JsonObject{["preserve"]="USER VALUE"};File.WriteAllText(paths.Settings,document.ToJsonString());
             var before=JsonNode.Parse(File.ReadAllText(paths.Settings))!.AsObject();var preference=new UILanguagePreferences(store,()=>initial);var staleDraft=initial with{Appearance=new(){FontSize=27},SftpPanelWidth=600};
             preference.Select("ja");var after=JsonNode.Parse(File.ReadAllText(paths.Settings))!.AsObject();var savedLanguage=after["Language"]!.GetValue<string>();after["Language"]=before["Language"]!.DeepClone();
