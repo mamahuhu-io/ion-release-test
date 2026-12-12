@@ -26,7 +26,7 @@ jobs:
       RELEASE_VERSION: ${{ inputs.version }}
       RELEASE_COMMIT: ${{ github.sha }}
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
       - name: Verify stable version, build and tag before signing
@@ -62,7 +62,7 @@ jobs:
       ION_XCODE_VERSION: ${{ vars.ION_XCODE_VERSION || '26.6' }}
       RELEASE_VERSION: ${{ inputs.version }}
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
           submodules: recursive
@@ -181,7 +181,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           submodules: recursive
           persist-credentials: false
@@ -215,7 +215,7 @@ jobs:
       UPDATE_PRIVATE_KEY: ${{ secrets.ION_WINDOWS_UPDATE_PRIVATE_KEY }}
       UPDATE_ARCH: ${{ matrix.architecture }}
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -317,7 +317,7 @@ jobs:
       SPARKLE_PUBLIC_KEY: ${{ vars.ION_SPARKLE_PUBLIC_KEY }}
       WINDOWS_PUBLIC_KEY: ${{ vars.ION_WINDOWS_UPDATE_PUBLIC_KEY }}
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Install release validation dependencies
         run: sudo apt-get update && sudo apt-get install --yes python3-cryptography
       - name: Prepare Android package verification tools
@@ -352,7 +352,7 @@ jobs:
       RELEASE_BUILD: ${{ needs.preflight.outputs.build }}
       RELEASE_COMMIT: ${{ github.sha }}
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: ion-validated-release
